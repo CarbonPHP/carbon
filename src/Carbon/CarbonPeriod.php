@@ -2378,6 +2378,11 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
 
     public function __unserialize(array $data): void
     {
+        // Setters return a modified copy once an immutable period is constructed,
+        // so the flag is only restored after the values are set on the current instance.
+        $constructed = $this->constructed;
+        $this->constructed = false;
+
         try {
             $values = array_combine(
                 array_map(
@@ -2386,6 +2391,10 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
                 ),
                 $data,
             );
+
+            if (\is_bool($values['constructed'] ?? null)) {
+                $constructed = $values['constructed'];
+            }
 
             if (isset($values['dateClass'])) {
                 NotACarbonClassException::expectCarbonInterface($values['dateClass']);
@@ -2434,7 +2443,7 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
                     'start' => 'startDate',
                     'interval' => $this->setDateInterval(...),
                     'end' => 'endDate',
-                    'key' => null,
+                    'key', 'constructed' => null,
                     'include_start_date' => function (bool $included): void {
                         $this->excludeStartDate(!$included);
                     },
@@ -2484,6 +2493,8 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
 
             parent::__unserialize($data);
             // @codeCoverageIgnoreEnd
+        } finally {
+            $this->constructed = $constructed;
         }
     }
 

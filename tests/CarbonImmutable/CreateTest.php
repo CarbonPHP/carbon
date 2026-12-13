@@ -299,6 +299,26 @@ class CreateTest extends AbstractTestCase
         $this->assertSame($expected, Carbon::parseFromLocale($time, $locale)->format('Y-m-d H:i'));
     }
 
+    #[TestWith(['ca', '1r de maig de 2026', '2026-05-01'])]
+    #[TestWith(['ca', '2n de maig de 2026', '2026-05-02'])]
+    #[TestWith(['en', '5th of March 2026', '2026-03-05'])]
+    #[TestWith(['eo', '5a de marto 2026', '2026-03-05'])]
+    #[TestWith(['es', '1º de mayo de 2026', '2026-05-01'])]
+    #[TestWith(['es', '11º de mayo de 2026', '2026-05-11'])]
+    #[TestWith(['fr', '1er mai 2026', '2026-05-01'])]
+    #[TestWith(['pt', '1º de maio de 2026', '2026-05-01'])]
+    public function testParseFromLocaleWithOrdinalDay(string $locale, string $time, string $expected)
+    {
+        $this->assertSame($expected, Carbon::parseFromLocale($time, $locale)->format('Y-m-d'));
+    }
+
+    public function testParseFromLocaleWithSuffixWhichIsNotTheDayOrdinal()
+    {
+        $this->expectException(InvalidFormatException::class);
+
+        Carbon::parseFromLocale('1x de mayo de 2026', 'es');
+    }
+
     public function testParseFromLocaleWithDayNameAndMonthName()
     {
         $date = Carbon::parseFromLocale('mar 4 ago \'26 00:00', 'es');

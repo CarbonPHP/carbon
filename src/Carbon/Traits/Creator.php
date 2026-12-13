@@ -255,6 +255,15 @@ trait Creator
         $month = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*';
         $weekday = '(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*';
 
+        // "1º de mayo" is translated to "1º of May", "1r de maig" to "1r of May", "1er mai" to "1er May"
+        $text = preg_replace_callback(
+            "/(?<![\p{L}\d])(\d{1,2})[^\d\s]+(?= (?:(?:$words) )?$month\b)/iu",
+            static fn (array $match): string => self::isDayOrdinal($match[0], (int) $match[1], $locale)
+                ? $match[1]
+                : $match[0],
+            $text,
+        ) ?? $text;
+
         return preg_replace([
             // "5 de marzo de 2026" is translated to "5 of March of 2026", "5-a de marto" to "5-a de March",
             // and "mart di 05, 2026" to "March di 05, 2026"
@@ -268,6 +277,16 @@ trait Creator
             // "5. marts 2026 kl. 15:04", "5 Maret 2026 pukul 15.04", "5. März, 15:04 Uhr"
             "/ (?:$words)(?= \d{1,2}[:.]\d{2}\b)|(?<=\d[:.]\d{2}) (?:$words)(?=[\s,]|$)/iu",
         ], [' ', '', '', '', ''], $text) ?? $text;
+    }
+
+    /**
+     * Check if the text is the ordinal of the given day of month in the given locale, such as "1º" in Spanish.
+     */
+    private static function isDayOrdinal(string $text, int $day, string $locale): bool
+    {
+        return $day >= 1 && $day <= 31 && mb_strtolower($text) === mb_strtolower(
+            static::translateWith(Translator::get($locale), 'ordinal', [':number' => $day, ':period' => 'D']),
+        );
     }
 
     /**

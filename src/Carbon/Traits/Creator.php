@@ -251,31 +251,31 @@ trait Creator
      */
     private static function removeJoinWords(string $text, string $locale): string
     {
-        $month = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*';
-
-        // "5 de marzo de 2026" is translated to "5 of March of 2026"
-        $text = preg_replace("/(?<=\d) (?:of|de) (?=$month\b)|\b$month\K (?:of|de) (?=\d{4}\b)/i", ' ', $text);
         $words = self::getJoinWords($locale);
+        $month = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*';
+        $weekday = '(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*';
 
-        if ($words === '') {
-            return $text;
-        }
-
-        // "5. marts 2026 kl. 15:04", "5 Maret 2026 pukul 15.04", "5. März, 15:04 Uhr"
-        return preg_replace(
+        return preg_replace([
+            // "5 de marzo de 2026" is translated to "5 of March of 2026", "5-a de marto" to "5-a de March",
+            // and "mart di 05, 2026" to "March di 05, 2026"
+            "/(?<=\d) ?(?:$words) (?=$month\b)|\b$month\K (?:$words) (?=\d{4}\b|\d{1,2}\b(?![:.]\d))/iu",
+            // "torsdag d. 5. marts", "ĵaŭdo, la 5-a de marto"
+            "/\b$weekday,?\K (?:$words)(?= \d)/iu",
+            // PHP reads "5 March, 2026" as "5 March 20:26"
+            "/\b$month\K,(?= \d{4}\b)/iu",
+            // "5. marts 2026 kl. 15:04", "5 Maret 2026 pukul 15.04", "5. März, 15:04 Uhr"
             "/ (?:$words)(?= \d{1,2}[:.]\d{2}\b)|(?<=\d[:.]\d{2}) (?:$words)(?=[\s,]|$)/iu",
-            '',
-            $text,
-        ) ?? $text;
+        ], [' ', '', '', ''], $text) ?? $text;
     }
 
     /**
-     * Get, as a regular expression, the words a locale writes in its date formats, such as "kl."
-     * in "D. MMMM YYYY [kl.] HH:mm".
+     * Get, as a regular expression, the words a locale writes in its date formats, such as "de"
+     * in "D [de] MMMM [de] YYYY" or "kl." in "D. MMMM YYYY [kl.] HH:mm".
      */
     private static function getJoinWords(string $locale): string
     {
-        $words = [];
+        // "de" stays as is in the locales which do not translate it to "of", and "del" is often written for years
+        $words = ['of', 'de', 'del'];
 
         foreach (Translator::get($locale)->getMessages()[$locale]['formats'] ?? [] as $format) {
             if (\is_string($format) && preg_match_all('/\[([^\]]+)]/u', $format, $matches)) {

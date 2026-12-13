@@ -247,17 +247,28 @@ class CreateTest extends AbstractTestCase
     }
 
     #[TestWith(['ca', '5 de març de 2026'])]
+    #[TestWith(['da', 'torsdag d. 5. marts 2026 kl. 15:04', '2026-03-05 15:04'])]
+    #[TestWith(['en', '5 of March of 2026'])]
+    #[TestWith(['eo', 'ĵaŭdo, la 5-a de marto, 2026 15:04', '2026-03-05 15:04'])]
     #[TestWith(['es', '5 de marzo de 2026'])]
+    #[TestWith(['es', '5 de marzo del 2026'])]
     #[TestWith(['es', 'jueves, 5 de marzo de 2026 15:04', '2026-03-05 15:04'])]
     #[TestWith(['es', 'jueves 5 de marzo', '2026-03-05 00:00'])]
     #[TestWith(['es', 'primer lunes de marzo de 2026', '2026-03-02 00:00'])]
+    #[TestWith(['fur', '05 di març dal 2026'])]
     #[TestWith(['gl', '5 de marzo de 2026'])]
+    #[TestWith(['kea', 'kinta-fera, 5 di Marsu di 2026 15:04', '2026-03-05 15:04'])]
+    #[TestWith(['pap', 'mart di 05, 2026'])]
     #[TestWith(['pt_BR', '5 de março de 2026 15:04', '2026-03-05 15:04'])]
     public function testParseFromLocaleWithWordsBetweenDayMonthAndYear(string $locale, string $time, string $expected = '2026-03-05 00:00')
     {
         Carbon::setTestNow('2026-01-26 00:00:00');
 
-        $this->assertSame($expected, Carbon::parseFromLocale($time, $locale)->format('Y-m-d H:i'));
+        $date = Carbon::parseFromLocale($time, $locale);
+
+        $this->assertSame($expected, $date->format('Y-m-d H:i'));
+        // "d." must not be read as a military time zone
+        $this->assertSame(date_default_timezone_get(), $date->tzName);
     }
 
     #[TestWith(['ca', 'dijous 5 de març de 2026 a les 15:04'])]

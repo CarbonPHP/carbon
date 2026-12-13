@@ -260,6 +260,22 @@ class CreateTest extends AbstractTestCase
         $this->assertSame($expected, Carbon::parseFromLocale($time, $locale)->format('Y-m-d H:i'));
     }
 
+    #[TestWith(['ca', 'dijous 5 de març de 2026 a les 15:04'])]
+    #[TestWith(['gsw', 'Dunschtig, 5. März 2026, 15:04 Uhr'])]
+    #[TestWith(['id', 'Kamis, 5 Maret 2026 pukul 15.04'])]
+    #[TestWith(['mi', '5 Poutū-te-rangi 2026 i 15:04'])]
+    #[TestWith(['nb', 'torsdag 5. mars 2026 kl. 15:04'])]
+    #[TestWith(['oc', '5 de març de 2026 a 15:04'])]
+    #[TestWith(['pt_BR', '5 de março de 2026 às 15:04'])]
+    public function testParseFromLocaleWithWordsAroundTime(string $locale, string $time)
+    {
+        $date = Carbon::parseFromLocale($time, $locale);
+
+        $this->assertSame('2026-03-05 15:04', $date->format('Y-m-d H:i'));
+        // "a" or "i" must not be read as a military time zone
+        $this->assertSame(date_default_timezone_get(), $date->tzName);
+    }
+
     public function testParseFromLocaleWithDayNameAndMonthName()
     {
         $date = Carbon::parseFromLocale('mar 4 ago \'26 00:00', 'es');

@@ -239,13 +239,55 @@ trait Creator
         ?string $locale = null,
         DateTimeZone|string|int|null $timezone = null,
     ): static {
+        $locale = $locale ?: static::getLocale();
         $text = static::translateTimeString($time, $locale, static::DEFAULT_LOCALE);
-
-        // "5 de marzo de 2026" is translated to "5 of March of 2026", but PHP only reads "5 March 2026"
-        $month = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*';
-        $text = preg_replace("/(?<=\d) (?:of|de) (?=$month\b)|\b$month\K (?:of|de) (?=\d{4}\b)/i", ' ', $text);
+        $text = self::removeJoinWords($text, $locale);
 
         return static::rawParse(str_replace("'", '', $text), $timezone);
+    }
+
+    /**
+     * Remove the words that only join the parts of a date, as PHP only reads "5 March 2026".
+     */
+    private static function removeJoinWords(string $text, string $locale): string
+    {
+        $month = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*';
+
+        // "5 de marzo de 2026" is translated to "5 of March of 2026"
+        $text = preg_replace("/(?<=\d) (?:of|de) (?=$month\b)|\b$month\K (?:of|de) (?=\d{4}\b)/i", ' ', $text);
+        $words = self::getJoinWords($locale);
+
+        if ($words === '') {
+            return $text;
+        }
+
+        // "5. marts 2026 kl. 15:04", "5 Maret 2026 pukul 15.04", "5. März, 15:04 Uhr"
+        return preg_replace(
+            "/ (?:$words)(?= \d{1,2}[:.]\d{2}\b)|(?<=\d[:.]\d{2}) (?:$words)(?=[\s,]|$)/iu",
+            '',
+            $text,
+        ) ?? $text;
+    }
+
+    /**
+     * Get, as a regular expression, the words a locale writes in its date formats, such as "kl."
+     * in "D. MMMM YYYY [kl.] HH:mm".
+     */
+    private static function getJoinWords(string $locale): string
+    {
+        $words = [];
+
+        foreach (Translator::get($locale)->getMessages()[$locale]['formats'] ?? [] as $format) {
+            if (\is_string($format) && preg_match_all('/\[([^\]]+)]/u', $format, $matches)) {
+                array_push($words, ...array_map('trim', $matches[1]));
+            }
+        }
+
+        $words = array_unique(array_filter($words, 'strlen'));
+        // Longest first, so "a les" is removed rather than only "a"
+        usort($words, static fn (string $word, string $other): int => mb_strlen($other) <=> mb_strlen($word));
+
+        return implode('|', array_map(static fn (string $word): string => preg_quote($word, '/'), $words));
     }
 
     /**

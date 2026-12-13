@@ -263,9 +263,11 @@ trait Creator
             "/\b$weekday,?\K (?:$words)(?= \d)/iu",
             // PHP reads "5 March, 2026" as "5 March 20:26"
             "/\b$month\K,(?= \d{4}\b)/iu",
+            // "5 марта 2026 г." is translated to "5 March 2026 г.", and "5 марта 2026 года" to "5 March 2026 years"
+            "/\b$month \d{4}\K ?(?:$words|years?)(?=[\s,]|$)/iu",
             // "5. marts 2026 kl. 15:04", "5 Maret 2026 pukul 15.04", "5. März, 15:04 Uhr"
             "/ (?:$words)(?= \d{1,2}[:.]\d{2}\b)|(?<=\d[:.]\d{2}) (?:$words)(?=[\s,]|$)/iu",
-        ], [' ', '', '', ''], $text) ?? $text;
+        ], [' ', '', '', '', ''], $text) ?? $text;
     }
 
     /**
@@ -278,8 +280,17 @@ trait Creator
         $words = ['of', 'de', 'del'];
 
         foreach (Translator::get($locale)->getMessages()[$locale]['formats'] ?? [] as $format) {
-            if (\is_string($format) && preg_match_all('/\[([^\]]+)]/u', $format, $matches)) {
+            if (!\is_string($format)) {
+                continue;
+            }
+
+            if (preg_match_all('/\[([^\]]+)]/u', $format, $matches)) {
                 array_push($words, ...array_map('trim', $matches[1]));
+            }
+
+            // Words not in brackets can't be made of Latin letters, which are tokens, such as "г." in "D MMMM YYYY г."
+            if (preg_match_all('/[^\x00-\x7F\s]+\.?/u', preg_replace('/\[[^\]]*]/u', '', $format), $matches)) {
+                array_push($words, ...$matches[0]);
             }
         }
 

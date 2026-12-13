@@ -278,6 +278,7 @@ class CreateTest extends AbstractTestCase
     #[TestWith(['nb', 'torsdag 5. mars 2026 kl. 15:04'])]
     #[TestWith(['oc', '5 de març de 2026 a 15:04'])]
     #[TestWith(['pt_BR', '5 de março de 2026 às 15:04'])]
+    #[TestWith(['th', '5 มีนาคม 2026 เวลา 15:04'])]
     public function testParseFromLocaleWithWordsAroundTime(string $locale, string $time)
     {
         $date = Carbon::parseFromLocale($time, $locale);
@@ -285,6 +286,17 @@ class CreateTest extends AbstractTestCase
         $this->assertSame('2026-03-05 15:04', $date->format('Y-m-d H:i'));
         // "a" or "i" must not be read as a military time zone
         $this->assertSame(date_default_timezone_get(), $date->tzName);
+    }
+
+    #[TestWith(['be', '5 сакавіка 2026 г.'])]
+    #[TestWith(['hy', '5 մարտի 2026 թ., 15:04', '2026-03-05 15:04'])]
+    #[TestWith(['ru', '5 марта 2026 г.'])]
+    #[TestWith(['ru', '5 марта 2026г.'])]
+    #[TestWith(['ru', '5 марта 2026 года'])]
+    #[TestWith(['ru', 'четверг, 5 марта 2026 г., 15:04', '2026-03-05 15:04'])]
+    public function testParseFromLocaleWithWordsAfterYear(string $locale, string $time, string $expected = '2026-03-05 00:00')
+    {
+        $this->assertSame($expected, Carbon::parseFromLocale($time, $locale)->format('Y-m-d H:i'));
     }
 
     public function testParseFromLocaleWithDayNameAndMonthName()

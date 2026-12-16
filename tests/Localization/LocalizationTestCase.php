@@ -16,6 +16,7 @@ namespace Tests\Localization;
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterval;
+use Carbon\TranslatorStrongTypeInterface;
 use InvalidArgumentException;
 use Tests\AbstractTestCase;
 
@@ -358,6 +359,11 @@ abstract class LocalizationTestCase extends AbstractTestCase
                     $test = str_replace('{class}', $class, $test);
                     $result = eval("use Carbon\CarbonInterval; return $test;");
                     $expected = static::CASES[$index];
+                    if (\is_array($expected)) {
+                        // Only the strong translator can read closure-based translation entries.
+                        $expected = $expected[$class::getTranslator() instanceof TranslatorStrongTypeInterface ? 1 : 0];
+                    }
+
                     $locale = static::LOCALE;
                     $key = preg_replace('/^([^_]+)_.*$/', '$1', static::LOCALE);
                     if (isset(static::LOCALES[$key])) {

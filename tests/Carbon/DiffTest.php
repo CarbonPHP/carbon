@@ -154,6 +154,20 @@ class DiffTest extends AbstractTestCase
         $this->assertVeryClose(1 - 5 / 24 / 31, $second->diffInMonths($first));
     }
 
+    public function testDiffInMonthsWhenAddingMonthsOverflowsPastTheEnd()
+    {
+        // Jan 29 + 1 month overflows to Mar 1 03:51, which is after the end date, so less than a whole month elapsed
+        $first = Carbon::parse('2014-01-29 03:51:00', 'UTC');
+        $second = Carbon::parse('2014-03-01 00:49:00', 'UTC');
+
+        $this->assertSame(0, (int) $first->diffInMonths($second));
+        $this->assertLessThan(1, $first->diffInMonths($second));
+        $this->assertGreaterThan(0.99, $first->diffInMonths($second));
+        $this->assertSame(0, (int) $second->diffInMonths($first));
+        $this->assertGreaterThan(-1, $second->diffInMonths($first));
+        $this->assertSame(1.0, $first->diffInMonths(Carbon::parse('2014-03-01 03:51:00', 'UTC')));
+    }
+
     public function testDiffInMonthsNegativeNoSign()
     {
         $dt = Carbon::createFromDate(2000, 1, 1);

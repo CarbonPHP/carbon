@@ -247,6 +247,11 @@ trait Difference
         /** @var Carbon|CarbonImmutable $floorEnd */
         $floorEnd = $start->avoidMutation()->addMonths($monthsDiff);
 
+        // Adding months can overflow past the end (e.g. Jan 29 + 1 month = Mar 1), then fewer whole months fit
+        while ($monthsDiff > 0 && $floorEnd > $end) {
+            $floorEnd = $start->avoidMutation()->addMonths(--$monthsDiff);
+        }
+
         if ($floorEnd >= $end) {
             return $sign * $monthsDiff;
         }

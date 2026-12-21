@@ -281,6 +281,70 @@ class GettersTest extends AbstractTestCase
         $this->assertTrue($range2->overlaps($range1));
     }
 
+    public function testCalculateEndWithAnchoredMonths()
+    {
+        $period = static::$periodClass::monthly('2024-01-31', recurrences: 3);
+        $end = $period->calculateEnd();
+
+        $this->assertSame('2024-03-31', $end->toDateString());
+        $this->assertInstanceOf(CarbonImmutable::class, $end);
+        $this->assertTrue($period->overlaps('2024-02-28', '2024-03-01'));
+    }
+
+    public function testCalculateEndWithMoreThanTenThousandDynamicDates()
+    {
+        $period = static::$periodClass::monthly('2024-01-31', recurrences: 10_001);
+
+        $this->assertSame('2857-05-31', $period->calculateEnd()->toDateString());
+    }
+
+    public function testCalculateEndWithInvertedStepAndExcludedStart()
+    {
+        $period = static::$periodClass::create(
+            '2024-03-31',
+            CarbonInterval::monthWithAnchorDay(31)->invert(),
+            2,
+            CarbonPeriod::EXCLUDE_START_DATE,
+        );
+
+        $this->assertSame('2024-01-31', $period->calculateEnd()->toDateString());
+    }
+
+    public function testCalculateEndWithInfiniteDynamicPeriod()
+    {
+        $period = static::$periodClass::create('2024-01-31', CarbonInterval::monthWithAnchorDay(31), INF);
+
+        $this->assertTrue($period->calculateEnd()->isEndOfTime());
+        $this->assertTrue($period->invertDateInterval()->calculateEnd()->isStartOfTime());
+    }
+
+    public function testCalculateEndDoesNotStepPastTheLastRecurrence()
+    {
+        $calls = 0;
+        $interval = new CarbonInterval(static function ($date) use (&$calls) {
+            $calls++;
+
+            return $date->addDay();
+        });
+        $period = static::$periodClass::create('2024-01-01', $interval, 0, CarbonPeriod::EXCLUDE_START_DATE);
+
+        $this->assertSame('2024-01-01', $period->calculateEnd()->toDateString());
+        $this->assertSame(0, $calls);
+        $this->assertSame('2024-01-04', $period->setRecurrences(3)->calculateEnd()->toDateString());
+        $this->assertSame(3, $calls);
+    }
+
+    public function testCalculateEndWithFilteredStepPreservesCurrentDate()
+    {
+        $period = static::$periodClass::monthly('2024-01-31', recurrences: 3)
+            ->filter(static fn ($date) => $date->month !== 2);
+        $period->rewind();
+        $period->next();
+
+        $this->assertSame('2024-04-30', $period->calculateEnd()->toDateString());
+        $this->assertSame('2024-03-31', $period->current()->toDateString());
+    }
+
     public function testOverlapsErrorForNullEnd()
     {
         $periodClass = static::$periodClass;

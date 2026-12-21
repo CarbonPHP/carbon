@@ -47,6 +47,7 @@ use ReturnTypeWillChange;
 use RuntimeException;
 use Throwable;
 use Time\Duration;
+use WeakMap;
 
 // @codeCoverageIgnoreStart
 require PHP_VERSION < 8.2
@@ -259,9 +260,9 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
     /**
      * Recognize built-in steps without keeping their closures alive.
      *
-     * @var \WeakMap<Closure, true>|null
+     * @var WeakMap<Closure, true>|null
      */
-    private static ?\WeakMap $cycleSteps = null;
+    private static ?WeakMap $cycleSteps = null;
 
     /**
      * Date class of iteration items.
@@ -506,7 +507,7 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
         if (\in_array(static::class, [self::class, CarbonPeriodImmutable::class], true)
             && ($step = $this->dateInterval->getStep())
         ) {
-            self::$cycleSteps ??= new \WeakMap();
+            self::$cycleSteps ??= new WeakMap();
             self::$cycleSteps[$step] = true;
         }
 
@@ -1730,14 +1731,12 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
             $this->validationResult,
         ];
 
-        if ($lastOnly) {
-            $result = [];
+        $result = $lastOnly ? [] : iterator_to_array($this);
 
+        if ($lastOnly) {
             foreach ($this as $date) {
                 $result[0] = $date;
             }
-        } else {
-            $result = iterator_to_array($this);
         }
 
         [$this->key, $this->carbonCurrent, $this->validationResult] = $state;

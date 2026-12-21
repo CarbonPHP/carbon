@@ -356,6 +356,15 @@ class SettersTest extends AbstractTestCase
         $d->tz = 'America/Toronto';
     }
 
+    public function testSetFractionalHourOffset()
+    {
+        $date = Carbon::parse('2000-01-01 12:00:00', 'UTC');
+        $result = $date->set('offsetMinutes', 330);
+
+        $this->assertSame('17:30:00 +05:30', $result->format('H:i:s P'));
+        $this->assertSame('12:00:00 +00:00', $date->format('H:i:s P'));
+    }
+
     public function testSetTimezoneUsingDateTimeZone()
     {
         $d = Carbon::now();

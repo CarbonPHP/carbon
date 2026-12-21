@@ -20,6 +20,7 @@ use Carbon\CarbonPeriod;
 use Carbon\CarbonPeriodImmutable;
 use Carbon\Exceptions\EndLessPeriodException;
 use DateTimeInterface;
+use PHPUnit\Framework\Attributes\RequiresPhp;
 use Tests\AbstractTestCase;
 use Tests\CarbonPeriod\Fixtures\CarbonPeriodFactory;
 
@@ -165,6 +166,90 @@ class ToArrayTest extends AbstractTestCase
         $period = CarbonPeriodFactory::withEvenDaysFilter(static::$periodClass);
 
         $this->assertEquals(new Carbon('2012-07-16'), $period->last());
+    }
+
+    #[RequiresPhp('>=8.2.0')]
+    public function testLastDoesNotRetainAllDates(): void
+    {
+        $periodClass = static::$periodClass;
+        $period = $periodClass::monthly('2024-01-31', recurrences: 2048);
+        $periodClass::monthly('2024-01-31', recurrences: 2)->last();
+
+        memory_reset_peak_usage();
+        $before = memory_get_usage();
+        $last = $period->last();
+        $peak = memory_get_peak_usage() - $before;
+
+        $this->assertSame('2194-08-31', $last->toDateString());
+        // Even a packed array of 2,048 Carbon dates takes well over 512 KiB.
+        $this->assertLessThan(512 * 1024, $peak);
+    }
+
+    public function testLastPreservesIterationPosition(): void
+    {
+        $periodClass = static::$periodClass;
+        $period = $periodClass::create('2024-01-01', '2 days', '2024-01-09')->excludeEndDate();
+        $period->rewind();
+        $period->next();
+
+        $this->assertSame('2024-01-07', $period->last()->toDateString());
+        $this->assertSame(1, $period->key());
+        $this->assertSame('2024-01-03', $period->current()->toDateString());
+        $period->next();
+        $this->assertSame('2024-01-05', $period->current()->toDateString());
+    }
+
+    public function testLastOfEndlessPeriod(): void
+    {
+        $periodClass = static::$periodClass;
+        $this->expectException(EndLessPeriodException::class);
+
+        $periodClass::create('2024-01-01', '1 day')->last();
+    }
+
+    public function testLastRespectsOverriddenToArray(): void
+    {
+        $period = new class('2024-01-01', '1 day', 5) extends CarbonPeriod {
+            public function toArray(): array
+            {
+                return array_reverse(parent::toArray());
+            }
+        };
+
+        $this->assertSame('2024-01-01', $period->last()->toDateString());
+    }
+
+    public function testLastPreservesArrayKeysWhenFilterAdvancesPeriod(): void
+    {
+        $periodClass = static::$periodClass;
+        $period = $periodClass::create('2024-01-01', '1 day', 5)
+            ->addFilter(static function ($date, $key, CarbonPeriod $period) {
+                if ($key === 1) {
+                    $period->next();
+                }
+
+                return true;
+            });
+
+        // The keys are 0, 2, 3, 4. last() reads index count - 1, i.e. 3.
+        $this->assertSame('2024-01-04', $period->last()->toDateString());
+    }
+
+    public function testLastAfterReplacingMonthlyStep(): void
+    {
+        $periodClass = static::$periodClass;
+        $period = $periodClass::monthly('2024-01-01', recurrences: 5);
+        $advance = true;
+        $period = $period->setDateInterval(new CarbonInterval(static function ($date) use (&$period, &$advance) {
+            if ($advance) {
+                $advance = false;
+                $period->next();
+            }
+
+            return $date->addDay();
+        }));
+
+        $this->assertSame('2024-01-03', $period->last()->toDateString());
     }
 
     public function testToArrayOfEmptyPeriod()

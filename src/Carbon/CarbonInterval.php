@@ -2395,7 +2395,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
         $sign = ($this->invert === 1) !== ($interval->invert === 1) ? self::NEGATIVE : self::POSITIVE;
         $this->years += $interval->y * $sign;
         $this->months += $interval->m * $sign;
-        $this->dayz += ($interval->days === false ? $interval->d : $interval->days) * $sign;
+        $this->dayz += $interval->d * $sign;
         $this->hours += $interval->h * $sign;
         $this->minutes += $interval->i * $sign;
         $this->seconds += $interval->s * $sign;

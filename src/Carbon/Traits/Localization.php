@@ -325,12 +325,16 @@ trait Localization
                     'minute',
                     'second',
                 ], $messages, $key) : [],
-                $mode & CarbonInterface::TRANSLATE_MERIDIEM ? $processList(array_map(function ($hour) use ($meridiem) {
+                $mode & CarbonInterface::TRANSLATE_MERIDIEM ? $processList(array_map(function ($hour) use ($meridiem, $key) {
                     if (\is_array($meridiem)) {
                         return $meridiem[$hour < static::HOURS_PER_DAY / 2 ? 0 : 1];
                     }
 
-                    return $meridiem($hour, 0, false);
+                    $word = $meridiem($hour, 0, false);
+                    // The word can change within the hour: 11:00 is 上午 and 11:30 is 中午 in Chinese
+                    $lastWord = $meridiem($hour, 59, false);
+
+                    return $key === 'to' || $word === $lastWord ? $word : "$word|$lastWord";
                 }, range(0, 23))) : [],
             );
         }
@@ -345,6 +349,7 @@ trait Localization
         );
         $monthNameCount = \count($monthTranslations);
         $dayNameCount = $mode & CarbonInterface::TRANSLATE_DAYS ? 2 * static::DAYS_PER_WEEK : 0;
+        $meridiemIndex = $mode & CarbonInterface::TRANSLATE_MERIDIEM ? \count($fromTranslations) - static::HOURS_PER_DAY : \PHP_INT_MAX;
         // Try the longest names first, so a name is not read as a shorter one it starts with
         $names = \array_slice($fromTranslations, 0, $monthNameCount + $dayNameCount);
         $length = static fn (string $name): int => \strlen(str_replace('\\.?', '', $name));
@@ -354,7 +359,7 @@ trait Localization
 
         return substr(preg_replace_callback(
             '/(?<=[\d\s+.\/,_-])('.implode('|', $words).')(?=[\d\s+.\/,_-])/iu',
-            function ($match) use ($fromTranslations, $toTranslations, $monthNameCount, $dayNameCount, $subject) {
+            function ($match) use ($fromTranslations, $toTranslations, $monthNameCount, $dayNameCount, $meridiemIndex, $subject) {
                 /**
                  * @var non-empty-string $chunk
                  * @var int<0, max>      $offset
@@ -362,6 +367,16 @@ trait Localization
                 [[$chunk, $offset]] = $match; // @phpstan-ignore offsetAccess.nonArray
 
                 $indexes = self::getMatchingWordIndexes($fromTranslations, $chunk);
+
+                // A word can be used both before and after noon or midnight, only the hour tells which one it is:
+                // दोपहर is from 10 AM to 5 PM in Hindi, and रात is from 8 PM to 4 AM
+                if ($indexes !== [] && $indexes[0] >= $meridiemIndex) {
+                    $hours = self::getHoursNextTo(substr($subject, 0, $offset), substr($subject, $offset + \strlen($chunk)));
+                    $indexes = array_values(array_filter(
+                        $indexes,
+                        static fn ($index) => \in_array(($index - $meridiemIndex) % 12, $hours, true),
+                    )) ?: $indexes;
+                }
 
                 // Right after a number, a word is not a day name: 15日 is the 15th in Japanese, and 日 is also Sunday
                 if ($indexes !== [] && ctype_digit($subject[$offset - 1])) {
@@ -391,6 +406,32 @@ trait Localization
             $subject,
             flags: PREG_OFFSET_CAPTURE,
         ), 1, -1);
+    }
+
+    /**
+     * Return the hour (modulo 12) written right before or after a word, as in "2:05 PM" and "PM 2:05",
+     * or both numbers if one of them can be a day, as in "2 PM 5 January".
+     *
+     * @return list<int>
+     */
+    private static function getHoursNextTo(string $before, string $after): array
+    {
+        if (preg_match('/(?<![\d:.])(\d{1,2})(?::\d{2}){1,2}(?:\.\d+)?\s*$/', $before, $match)
+            || preg_match('/^\s*(\d{1,2}):\d{2}/', $after, $match)) {
+            return [$match[1] % 12];
+        }
+
+        $hours = [];
+
+        if (preg_match('/(?<![\d.\/-])(0?\d|1[0-2])(?:\.\d{2}){0,2}\s*$/', $before, $match)) {
+            $hours[] = $match[1] % 12;
+        }
+
+        if (preg_match('/^\s*(0?\d|1[0-2])(?!\d)/', $after, $match)) {
+            $hours[] = $match[1] % 12;
+        }
+
+        return $hours;
     }
 
     private static function getMatchingWordIndexes(array $fromTranslations, string $search): array

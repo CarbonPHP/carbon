@@ -36,7 +36,7 @@ class RoundTest extends AbstractTestCase
         $this->assertCarbon($dt->copy()->round(10), 2315, 7, 18, 22, 42, 20, 0);
         $this->assertCarbon($dt->copy()->round(0.5), 2315, 7, 18, 22, 42, 17, 500000);
         $this->assertCarbon($dt->copy()->round(0.25), 2315, 7, 18, 22, 42, 17, 750000);
-        $this->assertCarbon($dt->copy()->round(3.8), 2315, 7, 18, 22, 42, 19, 800000);
+        $this->assertCarbon($dt->copy()->round(3.8), 2315, 7, 18, 22, 42, 19, 0);
 
         $this->assertCarbon($dt->copy()->floor(5), 2315, 7, 18, 22, 42, 15, 0);
         $this->assertCarbon($dt->copy()->floor()->floor(5), 2315, 7, 18, 22, 42, 15, 0);
@@ -45,7 +45,7 @@ class RoundTest extends AbstractTestCase
         $this->assertCarbon($dt->copy()->floor(10), 2315, 7, 18, 22, 42, 10, 0);
         $this->assertCarbon($dt->copy()->floor(0.5), 2315, 7, 18, 22, 42, 17, 500000);
         $this->assertCarbon($dt->copy()->floor(0.25), 2315, 7, 18, 22, 42, 17, 500000);
-        $this->assertCarbon($dt->copy()->floor(3.8), 2315, 7, 18, 22, 42, 15, 0);
+        $this->assertCarbon($dt->copy()->floor(3.8), 2315, 7, 18, 22, 42, 15, 200000);
 
         $this->assertCarbon($dt->copy()->ceil(5), 2315, 7, 18, 22, 42, 20, 0);
         $this->assertCarbon($dt->copy()->floor()->ceil(5), 2315, 7, 18, 22, 42, 20, 0);
@@ -54,7 +54,7 @@ class RoundTest extends AbstractTestCase
         $this->assertCarbon($dt->copy()->ceil(10), 2315, 7, 18, 22, 42, 20, 0);
         $this->assertCarbon($dt->copy()->ceil(0.5), 2315, 7, 18, 22, 42, 18, 0);
         $this->assertCarbon($dt->copy()->ceil(0.25), 2315, 7, 18, 22, 42, 17, 750000);
-        $this->assertCarbon($dt->copy()->ceil(3.8), 2315, 7, 18, 22, 42, 19, 800000);
+        $this->assertCarbon($dt->copy()->ceil(3.8), 2315, 7, 18, 22, 42, 19, 0);
     }
 
     public function testRoundWithStrings()
@@ -259,5 +259,22 @@ class RoundTest extends AbstractTestCase
         // A precision that stays inside its own unit is untouched.
         $this->assertCarbon($dt->copy()->roundMinutes(30), 2026, 1, 1, 14, 30, 0, 0);
         $this->assertCarbon($dt->copy()->roundSeconds(30), 2026, 1, 1, 14, 21, 0, 0);
+    }
+
+    public function testNumericPrecisionBetweenTwoUnits(): void
+    {
+        $dt = Carbon::parse('2026-01-01 14:10:40');
+
+        // 90 minutes is 1.5 hours, so the hours and the minutes have to be rounded together.
+        $this->assertCarbon($dt->copy()->floorMinutes(90), 2026, 1, 1, 13, 30, 0, 0);
+        $this->assertCarbon($dt->copy()->ceilMinutes(90), 2026, 1, 1, 15, 0, 0, 0);
+        $this->assertCarbon($dt->copy()->roundMinutes(90), 2026, 1, 1, 13, 30, 0, 0);
+        $this->assertCarbon($dt->copy()->floorHours(1.5), 2026, 1, 1, 13, 30, 0, 0);
+        $this->assertCarbon($dt->copy()->floorSeconds(90), 2026, 1, 1, 14, 10, 30, 0);
+        $this->assertCarbon($dt->copy()->ceilSeconds(90), 2026, 1, 1, 14, 12, 0, 0);
+        $this->assertCarbon(Carbon::parse('2026-01-01 10:11:48')->ceilSeconds(118), 2026, 1, 1, 10, 11, 48, 0);
+        $this->assertCarbon($dt->copy()->ceilHours(0.25), 2026, 1, 1, 14, 15, 0, 0);
+        $this->assertCarbon(Carbon::parse('2021-01-03')->ceilMonths(18), 2021, 7, 1, 0, 0, 0, 0);
+        $this->assertCarbon(Carbon::parse('2021-01-03')->ceilQuarters(6), 2021, 7, 1, 0, 0, 0, 0);
     }
 }

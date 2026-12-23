@@ -165,4 +165,10 @@ class RoundingTest extends AbstractTestCase
             Carbon::parse('2024-04-15T19:36:12')->ceil($interval1h)->format('H:i')
         );
     }
+
+    public function testRoundWeekOfIntervalIsABlockOfSevenDays()
+    {
+        $this->assertSame(35.0, CarbonInterval::days(40)->floorWeek()->totalDays);
+        $this->assertSame(42.0, CarbonInterval::days(40)->ceil('1 week')->totalDays);
+    }
 }

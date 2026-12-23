@@ -63,6 +63,14 @@ trait Rounding
         if ($normalizedUnit === 'week') {
             $normalizedUnit = 'day';
             $precision *= static::DAYS_PER_WEEK;
+
+            // A single week snaps to the start of the week, not to a block of
+            // 7 days counted from the first day of the month.
+            if ($precision == static::DAYS_PER_WEEK && \in_array($function, ['round', 'floor', 'ceil'], true)) {
+                $week = $this->avoidMutation()->{$function.'Week'}();
+
+                return $this->setDateFrom($week)->startOfDay();
+            }
         }
 
         if (isset($metaUnits[$normalizedUnit])) {

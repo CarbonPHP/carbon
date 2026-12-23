@@ -602,6 +602,7 @@ class CreateTest extends AbstractTestCase
         }
 
         $this->assertSame('14', Carbon::createFromLocaleIsoFormat('h A', 'hi', '2 दोपहर')->format('H'));
+        $this->assertSame('14:05', Carbon::createFromLocaleIsoFormat('H:mm A', 'hi', '14:05 दोपहर')->format('H:i'));
         $this->assertSame('रात 8:05', Carbon::translateTimeString('PM 8:05', 'en', 'hi'));
         $this->assertSame('दोपहर', Carbon::translateTimeString('PM', 'en', 'hi'));
     }

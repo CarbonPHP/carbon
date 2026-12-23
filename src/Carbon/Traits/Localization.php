@@ -418,7 +418,8 @@ trait Localization
     {
         if (preg_match('/(?<![\d:.])(\d{1,2})(?::\d{2}){1,2}(?:\.\d+)?\s*$/', $before, $match)
             || preg_match('/^\s*(\d{1,2}):\d{2}/', $after, $match)) {
-            return [$match[1] % 12];
+            // In 24-hour time the word adds nothing, and "14:05 PM" would be read as 02:05
+            return $match[1] > 12 ? [] : [$match[1] % 12];
         }
 
         $hours = [];

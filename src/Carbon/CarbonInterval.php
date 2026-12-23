@@ -1174,9 +1174,11 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      */
     public static function parseFromLocale(string $interval, ?string $locale = null): static
     {
+        $locale = $locale ?: static::getLocale();
+
         return static::fromString(Carbon::translateTimeString(
-            $interval,
-            $locale ?: static::getLocale(),
+            self::addImplicitCounts($interval, $locale),
+            $locale,
             CarbonInterface::DEFAULT_LOCALE,
             CarbonInterface::TRANSLATE_UNITS,
         ));
@@ -3319,6 +3321,56 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
         }
 
         return $interval;
+    }
+
+    /**
+     * Some locales write one or two units without any digit ("a year", "two years" as a single word),
+     * or with a digit that belongs to the unit translation. Write those counts out so they can be parsed.
+     */
+    private static function addImplicitCounts(string $interval, string $locale): string
+    {
+        $translator = Translator::get($locale);
+        $phrases = [];
+
+        foreach (['year', 'month', 'week', 'day', 'hour', 'minute', 'second'] as $unit) {
+            foreach ([1, 2] as $count) {
+                $phrase = static::translateWith($translator, $unit, [], $count);
+
+                // Only the phrases that lose their count once translated need to be replaced
+                if (
+                    mb_stripos($interval, $phrase) !== false &&
+                    !preg_match('/\d/', Carbon::translateTimeString(
+                        $phrase,
+                        $locale,
+                        CarbonInterface::DEFAULT_LOCALE,
+                        CarbonInterface::TRANSLATE_UNITS,
+                    ))
+                ) {
+                    // Space before words, so a hyphen joined to them (as in Hebrew) is not read as a minus sign
+                    $phrases[mb_strtolower($phrase)] ??= (preg_match('/^\d/', $phrase) ? '' : ' ')."$count $unit";
+                }
+            }
+        }
+
+        if ($phrases === []) {
+            return $interval;
+        }
+
+        // Try the longest phrases first, so a phrase is not read as a shorter one it contains
+        uksort($phrases, static fn (string $left, string $right): int => \strlen($right) <=> \strlen($left));
+        $pattern = implode('|', array_map(
+            static fn (string $phrase): string => preg_quote($phrase, '/'),
+            array_keys($phrases),
+        ));
+
+        // A phrase following a number is not replaced, as this number is its count
+        return preg_replace_callback(
+            '/(\d\h*)?(?<![\p{L}\p{M}])('.$pattern.')(?![\p{L}\p{M}])/iu',
+            static fn (array $match): string => $match[1] === ''
+                ? ($phrases[mb_strtolower($match[2])] ?? $match[0])
+                : $match[0],
+            $interval,
+        );
     }
 
     private static function standardizeUnit(string $unit): string

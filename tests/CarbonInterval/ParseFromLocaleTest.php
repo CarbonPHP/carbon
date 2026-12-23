@@ -118,6 +118,24 @@ class ParseFromLocaleTest extends AbstractTestCase
 
         // Example for the ticket (#1756)
         yield ['2 jours 3 heures', 'fr', new CarbonInterval(0, 0, 0, 2, 3, 0, 0)];
+
+        // counts written as a word, without any digit
+        yield ['שנה', 'he', new CarbonInterval(1)];
+        yield ['שנתיים', 'he', new CarbonInterval(2)];
+        yield ['שתי דקות', 'he', new CarbonInterval(0, 0, 0, 0, 0, 2)];
+        yield ['سنة', 'ar', new CarbonInterval(1)];
+        yield ['سنتين 4 أيام', 'ar', new CarbonInterval(2, 0, 0, 4)];
+        yield ['11 سنة', 'ar', new CarbonInterval(11)];
+        yield ['एक वर्ष', 'hi', new CarbonInterval(1)];
+        yield ['Urte bat', 'eu', new CarbonInterval(1)];
+
+        // the hyphen of the Hebrew "and" is not a minus sign
+        yield ['שנה ו -חודש', 'he', new CarbonInterval(1, 1)];
+        yield ['3 שבועות ו -יום', 'he', new CarbonInterval(0, 0, 3, 1)];
+
+        // counts that are part of the unit translation
+        yield ['1 ár', 'is', new CarbonInterval(1)];
+        yield ['1 ár 1 mánuður', 'is', new CarbonInterval(1, 1)];
     }
 
     #[TestWith(['1q', '1q', 'en'])]

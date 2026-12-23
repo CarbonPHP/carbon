@@ -1037,17 +1037,29 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
                 case 'millennium':
                     $years += $intValue * CarbonInterface::YEARS_PER_MILLENNIUM;
 
+                    if ($fraction) {
+                        $parts[] = [null, $fraction * CarbonInterface::YEARS_PER_MILLENNIUM, 'y'];
+                    }
+
                     break;
 
                 case 'century':
                 case 'centuries':
                     $years += $intValue * CarbonInterface::YEARS_PER_CENTURY;
 
+                    if ($fraction) {
+                        $parts[] = [null, $fraction * CarbonInterface::YEARS_PER_CENTURY, 'y'];
+                    }
+
                     break;
 
                 case 'decade':
                 case 'decades':
                     $years += $intValue * CarbonInterface::YEARS_PER_DECADE;
+
+                    if ($fraction) {
+                        $parts[] = [null, $fraction * CarbonInterface::YEARS_PER_DECADE, 'y'];
+                    }
 
                     break;
 
@@ -1058,11 +1070,19 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
                 case 'yrs':
                     $years += $intValue;
 
+                    if ($fraction) {
+                        $parts[] = [null, $fraction * CarbonInterface::MONTHS_PER_YEAR, 'mo'];
+                    }
+
                     break;
 
                 case 'quarter':
                 case 'quarters':
                     $months += $intValue * CarbonInterface::MONTHS_PER_QUARTER;
+
+                    if ($fraction) {
+                        $parts[] = [null, $fraction * CarbonInterface::MONTHS_PER_QUARTER, 'mo'];
+                    }
 
                     break;
 

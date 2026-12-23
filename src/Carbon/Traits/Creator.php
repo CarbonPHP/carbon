@@ -710,6 +710,8 @@ trait Creator
     ): ?static {
         $format = self::expandIsoLocaleFormats($format, $locale, $translator);
 
+        $time = self::replaceIsoFormatOrdinals($format, $time, $locale, $translator);
+
         [$format, $time] = self::resolveIsoFormatEras($format, $time, $locale, $translator);
 
         $dayOfYearUsed = false;
@@ -822,6 +824,73 @@ trait Creator
         }
 
         return $date;
+    }
+
+    /**
+     * Replace the ordinal numbers of $time matching the Do, Mo and DDDo tokens, written as the locale writes them
+     * in ->isoFormat() (such as "3rd", "3." or "3º"), by the numbers alone, so rawCreateFromFormat() can read them.
+     */
+    private static function replaceIsoFormatOrdinals(string $format, string $time, ?string $locale, ?TranslatorInterface $translator): string
+    {
+        // The "u" modifier below would fail with a format that is not valid UTF-8, it's left to the parser
+        if (!preg_match('/Do|Mo/', $format) || !preg_match('//u', $format)) {
+            return $time;
+        }
+
+        preg_match_all('/\\\\.|'.CarbonInterface::ISO_FORMAT_REGEXP.'|./su', $format, $matches);
+
+        // Wildcards ("?", "*" and letters that are not a token) can already be used to skip the ordinal mark
+        if (preg_grep('/^(?!'.CarbonInterface::ISO_FORMAT_REGEXP.'$)[?*A-Za-z]$/', $matches[0])) {
+            return $time;
+        }
+
+        $date = static::now()->setLocalTranslator($translator ?? Translator::get($locale));
+        $pattern = '';
+        $ordinals = [];
+
+        foreach ($matches[0] as $token) {
+            [$period, $maximum] = match ($token) {
+                'Do' => ['D', 31],
+                'Mo' => ['M', 12],
+                'DDDo' => ['DDD', 366],
+                default => [null, 0],
+            };
+
+            if ($period === null) {
+                // As for the parser, a space is optional ("Jan2026" can be left by the translation of a month name)
+                $pattern .= $token === ' ' ? '\\s*' : self::getIsoTokenPattern($token);
+
+                continue;
+            }
+
+            $numbers = [];
+
+            $length = \strlen((string) $maximum);
+
+            // Highest numbers first, so "31" is tried before "3", padded so the digits of a next token are not read with them
+            for ($number = $maximum; $number > 0; $number--) {
+                $ordinal = $date->translate('ordinal', [':number' => $number, ':period' => $period]);
+                $numbers[mb_strtolower($ordinal === 'ordinal' ? (string) $number : $ordinal)] = str_pad((string) $number, $length, '0', \STR_PAD_LEFT);
+            }
+
+            $ordinals[] = $numbers;
+            $written = array_map(static fn ($ordinal) => preg_quote((string) $ordinal, '/'), array_keys($numbers));
+            // A number without its ordinal mark stays accepted, but "13rd" must not be read as "1" then "3rd"
+            $pattern .= '(?<![0-9])('.implode('|', $written).'|[0-9]+)';
+        }
+
+        if (!$ordinals || !preg_match("/^$pattern\$/siu", $time, $captures, \PREG_OFFSET_CAPTURE)) {
+            return $time;
+        }
+
+        // Replace from the end so the offsets of the previous captures stay valid
+        for ($index = \count($ordinals); $index > 0; $index--) {
+            [$text, $offset] = $captures[$index];
+            $number = $ordinals[$index - 1][mb_strtolower($text)] ?? $text;
+            $time = substr_replace($time, $number, $offset, \strlen($text));
+        }
+
+        return $time;
     }
 
     /**

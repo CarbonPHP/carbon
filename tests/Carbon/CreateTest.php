@@ -555,6 +555,59 @@ class CreateTest extends AbstractTestCase
         ];
     }
 
+    #[TestWith(['en', 'MMMM Do YYYY', 'January 3rd 2026'])]
+    #[TestWith(['en', 'MMMM Do YYYY', 'January 3 2026'])]
+    #[TestWith(['en', 'YYYY Mo D', '2026 1st 3'])]
+    #[TestWith(['en', 'YYYY DDDo', '2026 3rd'])]
+    #[TestWith(['en', 'MMMM Do y N', 'January 3rd 2026 AD'])]
+    #[TestWith(['en', 'MMMM Do?? YYYY', 'January 3rd 2026'])]
+    #[TestWith(['en', 'Do* MMMM YYYY', '3rd January 2026'])]
+    #[TestWith(['en', 'DoMoYYYY', '3rd1st2026'])]
+    #[TestWith(['de', 'Do MMMM YYYY', '3. Januar 2026'])]
+    #[TestWith(['de', 'Do.MM.YYYY', '3..01.2026'])]
+    #[TestWith(['de', 'Do.MM.YYYY', '3.01.2026'])]
+    #[TestWith(['es', 'Do MMMM YYYY', '3º enero 2026'])]
+    #[TestWith(['ka', 'Do MMMM YYYY', 'მე-3 იანვარი 2026'])]
+    public function testCreateFromLocaleIsoFormatWithOrdinals(string $locale, string $format, string $time)
+    {
+        $date = Carbon::createFromLocaleIsoFormat("!$format", $locale, $time);
+
+        $this->assertSame('2026-01-03', $date->format('Y-m-d'));
+    }
+
+    #[TestWith(['de'])]
+    #[TestWith(['en'])]
+    #[TestWith(['fr'])]
+    #[TestWith(['ka'])]
+    #[TestWith(['ti'])]
+    #[TestWith(['uk'])]
+    #[TestWith(['zh'])]
+    public function testCreateFromLocaleIsoFormatOrdinalsRoundTrip(string $locale)
+    {
+        for ($day = 1; $day <= 31; $day++) {
+            $date = Carbon::create(2026, 1, $day)->locale($locale);
+
+            foreach (['Do MMMM YYYY', 'YYYY-Mo-DD', 'YYYY DDDo'] as $format) {
+                $time = $date->isoFormat($format);
+
+                $this->assertSame(
+                    $date->format('Y-m-d'),
+                    Carbon::createFromLocaleIsoFormat("!$format", $locale, $time)->format('Y-m-d'),
+                    $time,
+                );
+            }
+        }
+    }
+
+    #[TestWith(['January 3th 2026'])]
+    #[TestWith(['January 13rd 2026'])]
+    public function testCreateFromIsoFormatWithWrongOrdinalSuffix(string $time)
+    {
+        $this->expectException(InvalidFormatException::class);
+
+        Carbon::createFromIsoFormat('MMMM Do YYYY', $time);
+    }
+
     public function testCreateFromIsoFormatException()
     {
         $this->expectExceptionObject(new InvalidArgumentException(

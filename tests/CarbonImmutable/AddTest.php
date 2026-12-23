@@ -170,6 +170,39 @@ class AddTest extends AbstractTestCase
         $this->assertSame('2026-09-25 16:00:00', $dt->format('Y-m-d H:i:s'));
     }
 
+    public function testAddWeekdaysKeepsMicroseconds()
+    {
+        $format = 'Y-m-d H:i:s.u';
+        $date = Carbon::parse('2026-09-23 10:00:00.123456');
+
+        $this->assertSame('2026-09-24 10:00:00.123456', $date->addWeekday()->format($format));
+        $this->assertSame('2026-09-28 10:00:00.123456', $date->addWeekdays(3)->format($format));
+        $this->assertSame('2026-09-28 22:00:00.123456', $date->addWeekdays(3.5)->format($format));
+        $this->assertSame('2026-09-22 10:00:00.123456', $date->subWeekday()->format($format));
+        $this->assertSame('2026-09-18 10:00:00.123456', $date->subWeekdays(3)->format($format));
+        $this->assertSame(1.0, $date->diffInDays($date->addWeekday()));
+    }
+
+    public function testAddCustomWeekdaysKeepsMicroseconds()
+    {
+        $format = 'Y-m-d H:i:s.u';
+        $date = Carbon::parse('2026-09-23 10:00:00.123456');
+
+        $weekendDays = Carbon::getWeekendDays();
+        Carbon::setWeekendDays([
+            Carbon::FRIDAY,
+            Carbon::SATURDAY,
+        ]);
+
+        $added = $date->addWeekdays(3);
+        $subtracted = $date->subWeekdays(3);
+
+        Carbon::setWeekendDays($weekendDays);
+
+        $this->assertSame('2026-09-28 10:00:00.123456', $added->format($format));
+        $this->assertSame('2026-09-20 10:00:00.123456', $subtracted->format($format));
+    }
+
     public function testAddWeekdaysZero()
     {
         $this->assertSame(4, Carbon::createFromDate(2012, 1, 4)->addWeekdays(0)->day);

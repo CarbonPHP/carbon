@@ -331,6 +331,31 @@ class CreateTest extends AbstractTestCase
         }
     }
 
+    public function testParseRelativeDayNamesOfSeveralWords(): void
+    {
+        Carbon::setTestNow('2018-05-15 20:49:13');
+
+        $names = [
+            'fo' => ['Í gjár', 'Í dag', 'Í morgin'],
+            'id' => ['Kemarin', 'Hari ini', 'Besok'],
+            'jv' => ['Kala wingi', 'Dinten puniko', 'Mbenjang'],
+            'ms' => ['Semalam', 'Hari ini', 'Esok'],
+            'vi' => ['Hôm qua', 'Hôm nay', 'Ngày mai'],
+        ];
+
+        foreach ($names as $locale => [$yesterday, $today, $tomorrow]) {
+            $this->assertSame('2018-05-14', Carbon::parseFromLocale($yesterday, $locale)->format('Y-m-d'));
+            $this->assertSame('2018-05-15', Carbon::parseFromLocale($today, $locale)->format('Y-m-d'));
+            $this->assertSame('2018-05-16', Carbon::parseFromLocale($tomorrow, $locale)->format('Y-m-d'));
+            $this->assertSame($today, Carbon::translateTimeString('today', 'en', $locale));
+        }
+
+        $options = ['options' => Carbon::ONE_DAY_WORDS];
+
+        $this->assertSame('Í gjár', Carbon::yesterday()->locale('fo')->diffForHumans(Carbon::today(), $options + ['syntax' => Carbon::DIFF_RELATIVE_TO_NOW]));
+        $this->assertSame('Í morgin', Carbon::tomorrow()->locale('fo')->diffForHumans(Carbon::today(), $options + ['syntax' => Carbon::DIFF_RELATIVE_TO_NOW]));
+    }
+
     public function testParseFromLocaleWithDefaultLocale()
     {
         Carbon::setLocale('fr');

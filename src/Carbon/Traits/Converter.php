@@ -455,24 +455,37 @@ trait Converter
         static $defaultClasses = [];
 
         if ($defaultClasses[static::class] ??= self::hasDefaultIsoStringMethods()) {
-            // Same rule as isValid(), without the cost of resolving it through __call().
-            $localYear = (int) $this->rawFormat('Y');
+            $useLocal = $keepOffset || $this->getOffset() === 0;
 
+            // rawFormat() prints the same string as isoFormat('YYYY-MM-DD[T]HH:mm:ss.SSSSSS'),
+            // but it is faster because it does not parse the format on every call.
+            $string = $this->rawFormat($useLocal ? 'Y-m-d\TH:i:s.u' : 'Y.u');
+            $localYear = (int) $string;
+
+            // Same rule as isValid(), without the cost of resolving it through __call().
             if ($localYear === 0) {
                 return null;
             }
 
-            $date = $keepOffset || $this->getOffset() === 0 ? $this : $this->avoidMutation()->utc();
-            $offset = $keepOffset ? $date->getOffsetString() : 'Z';
-
             // The local year determines the padding even when conversion to UTC changes the year.
             if ($localYear < 0 || $localYear > 9999) {
+                $date = $useLocal ? $this : $this->avoidMutation()->utc();
+                $offset = $keepOffset ? $date->getOffsetString() : 'Z';
+
                 return $date->isoFormat('YYYYYY').$date->rawFormat('-m-d\TH:i:s.u').$offset;
             }
 
-            // rawFormat() prints the same string as isoFormat('YYYY-MM-DD[T]HH:mm:ss.SSSSSS'),
-            // but it is faster because it does not parse the format on every call.
-            return $date->rawFormat('Y-m-d\TH:i:s.u').$offset;
+            if ($keepOffset) {
+                return $string.$this->getOffsetString();
+            }
+
+            if (!$useLocal) {
+                // gmdate() gives the UTC time without copying the date, so only the local year
+                // and microseconds were needed.
+                $string = gmdate('Y-m-d\TH:i:s', parent::getTimestamp()).substr($string, -7);
+            }
+
+            return $string.'Z';
         }
 
         if (!$this->isValid()) {

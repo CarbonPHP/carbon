@@ -48,9 +48,9 @@ class TeInTest extends LocalizationTestCase
         // Carbon::parse('2018-01-07 00:00:00')->addDays(6)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         'శనివారం, రాత్రి 12:00',
         // Carbon::now()->subDays(2)->calendar()
-        'గత ఆదివారం,  రాత్రి 8:49',
+        'గత ఆదివారం, రాత్రి 8:49',
         // Carbon::parse('2018-01-04 00:00:00')->subHours(2)->calendar(Carbon::parse('2018-01-04 00:00:00'))
-        'నిన్న  రాత్రి 10:00',
+        'నిన్న రాత్రి 10:00',
         // Carbon::parse('2018-01-04 12:00:00')->subHours(2)->calendar(Carbon::parse('2018-01-04 12:00:00'))
         'నేడు మధ్యాహ్నం 10:00',
         // Carbon::parse('2018-01-04 00:00:00')->addHours(2)->calendar(Carbon::parse('2018-01-04 00:00:00'))
@@ -118,9 +118,9 @@ class TeInTest extends LocalizationTestCase
         // Carbon::parse('2018-02-10 17:00:00')->isoFormat('h:mm A, h:mm a')
         '5:00 సాయంత్రం, 5:00 సాయంత్రం',
         // Carbon::parse('2018-02-10 21:30:00')->isoFormat('h:mm A, h:mm a')
-        '9:30  రాత్రి, 9:30  రాత్రి',
+        '9:30 రాత్రి, 9:30 రాత్రి',
         // Carbon::parse('2018-02-10 23:00:00')->isoFormat('h:mm A, h:mm a')
-        '11:00  రాత్రి, 11:00  రాత్రి',
+        '11:00 రాత్రి, 11:00 రాత్రి',
         // Carbon::parse('2018-01-01 00:00:00')->ordinal('hour')
         '0వ',
         // Carbon::now()->subSeconds(1)->diffForHumans()

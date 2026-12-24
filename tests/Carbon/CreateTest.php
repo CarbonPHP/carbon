@@ -581,6 +581,48 @@ class CreateTest extends AbstractTestCase
         $this->assertSame('2018-07-24 08:34', $date->format('Y-m-d H:i'));
     }
 
+    public function testCreateFromLocaleIsoFormatReadsHindiAfternoonAsPm()
+    {
+        // दोपहर is used from 10 AM to 5 PM
+        $this->assertSame('14:05', Carbon::createFromLocaleIsoFormat('h:mm A', 'hi', '2:05 दोपहर')->format('H:i'));
+        $this->assertSame('14', Carbon::createFromLocaleIsoFormat('h A', 'hi', '2 दोपहर')->format('H'));
+    }
+
+    public function testCreateFromLocaleIsoFormatReadsHindiEveningAsPm()
+    {
+        // रात is used from 8 PM to 4 AM
+        $this->assertSame('20:05', Carbon::createFromLocaleIsoFormat('h:mm A', 'hi', '8:05 रात')->format('H:i'));
+    }
+
+    public function testCreateFromLocaleIsoFormatKeeps24HourTimeNextToMeridiem()
+    {
+        $this->assertSame('14:05', Carbon::createFromLocaleIsoFormat('H:mm A', 'hi', '14:05 दोपहर')->format('H:i'));
+    }
+
+    public function testCreateFromLocaleIsoFormatWithMeridiemUsedBeforeAndAfterNoon()
+    {
+        foreach (['bo', 'gu', 'hi', 'kn', 'mr', 'pa', 'ss', 'te', 'zh'] as $locale) {
+            foreach (range(0, 23) as $hour) {
+                foreach ([5, 45] as $minute) {
+                    $date = Carbon::create(2026, 3, 5, $hour, $minute, 0, 'UTC')->locale($locale);
+
+                    foreach (['LLL', 'YYYY-MM-DD A h:mm', 'h:mm A YYYY-MM-DD', 'h.mm A YYYY-MM-DD'] as $format) {
+                        $time = $date->isoFormat($format);
+
+                        $this->assertSame(
+                            $date->format('Y-m-d H:i'),
+                            Carbon::createFromLocaleIsoFormat("!$format", $locale, $time, 'UTC')->format('Y-m-d H:i'),
+                            "$locale: $time",
+                        );
+                    }
+                }
+            }
+        }
+
+        $this->assertSame('रात 8:05', Carbon::translateTimeString('PM 8:05', 'en', 'hi'));
+        $this->assertSame('दोपहर', Carbon::translateTimeString('PM', 'en', 'hi'));
+    }
+
     public function testCreateFromIsoFormatWithTextBetweenBrackets()
     {
         foreach ([

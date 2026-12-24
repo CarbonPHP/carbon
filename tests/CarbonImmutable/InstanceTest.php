@@ -17,6 +17,7 @@ use Carbon\Carbon as CarbonMutable;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonImmutable as Carbon;
 use Carbon\CarbonInterface;
+use Carbon\Exceptions\ImmutableException;
 use DateTime;
 use DateTimeZone;
 use InvalidArgumentException;
@@ -30,6 +31,16 @@ class InstanceTest extends AbstractTestCase
         $this->assertCarbon($dating, 1975, 5, 21, 22, 32, 11);
         $dating = Carbon::parse(DateTime::createFromFormat('Y-m-d H:i:s', '1975-05-21 22:32:11'));
         $this->assertCarbon($dating, 1975, 5, 21, 22, 32, 11);
+    }
+
+    public function testInstanceFromDateTimePropertyWrite()
+    {
+        $this->expectExceptionObject(new ImmutableException(
+            'Carbon\CarbonImmutable class is immutable.',
+        ));
+
+        $date = Carbon::instance(new DateTime('2024-02-29'));
+        $date->day = 20;
     }
 
     public function testInstanceFromCarbon()

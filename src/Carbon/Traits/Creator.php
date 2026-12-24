@@ -147,6 +147,7 @@ trait Creator
         }
 
         $instance = parent::createFromInterface($date);
+        $instance->constructedObjectId = spl_object_id($instance);
 
         if ($date instanceof CarbonInterface) {
             $settings = $date->getSettings();

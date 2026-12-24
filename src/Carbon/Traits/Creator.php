@@ -244,6 +244,9 @@ trait Creator
         $month = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*';
         $text = preg_replace("/(?<=\d) (?:of|de) (?=$month\b)|\b$month\K (?:of|de) (?=\d{4}\b)/i", ' ', $text);
 
+        // Remove the word for "at" that some locales write between the date and the time, as in "5 March 2026 às 14:07"
+        $text = preg_replace('/[a-z]{3}(?:,? \d{4})?\K\s+(?:às|kl\.?|pukul|เวลา)(?=\s+\d{1,2}[:.]\d{2})/iu', '', $text) ?? $text;
+
         return static::rawParse(str_replace("'", '', $text), $timezone);
     }
 

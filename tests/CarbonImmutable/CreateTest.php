@@ -260,6 +260,44 @@ class CreateTest extends AbstractTestCase
         $this->assertSame($expected, Carbon::parseFromLocale($time, $locale)->format('Y-m-d H:i'));
     }
 
+    #[TestWith(['id', 'LLL'])]
+    #[TestWith(['id', 'LLLL'])]
+    #[TestWith(['ms', 'LLL'])]
+    #[TestWith(['ms', 'LLLL'])]
+    #[TestWith(['nb', 'LLL'])]
+    #[TestWith(['nb', 'LLLL'])]
+    #[TestWith(['nn', 'LLL'])]
+    #[TestWith(['nn', 'LLLL'])]
+    #[TestWith(['pt_BR', 'LLL'])]
+    #[TestWith(['pt_BR', 'LLLL'])]
+    #[TestWith(['sv', 'LLL'])]
+    #[TestWith(['sv', 'LLLL'])]
+    #[TestWith(['th', 'LLL'])]
+    public function testParseFromLocaleReadsItsOwnDateTimeFormats(string $locale, string $format)
+    {
+        $text = Carbon::parse('2026-03-05 14:07')->locale($locale)->isoFormat($format);
+
+        $this->assertSame('2026-03-05 14:07', Carbon::parseFromLocale($text, $locale)->format('Y-m-d H:i'));
+    }
+
+    #[TestWith(['sexta-feira às 10:00', '2026-03-06 10:00'])]
+    #[TestWith(['Última segunda-feira às 14:07', '2026-03-02 14:07'])]
+    #[TestWith(['ontem às 10:00', '2026-03-04 10:00'])]
+    public function testParseFromLocaleWithWordBeforeTime(string $time, string $expected)
+    {
+        Carbon::setTestNow('2026-03-05 00:00:00');
+
+        $this->assertSame($expected, Carbon::parseFromLocale($time, 'pt_BR')->format('Y-m-d H:i'));
+    }
+
+    public function testParseFromLocaleWithWordBetweenNumericDateAndTime()
+    {
+        // Must not be read as May 3rd
+        $this->expectException(InvalidFormatException::class);
+
+        Carbon::parseFromLocale('05/03/2026 às 14:07', 'pt_BR');
+    }
+
     public function testParseFromLocaleWithDayNameAndMonthName()
     {
         $date = Carbon::parseFromLocale('mar 4 ago \'26 00:00', 'es');

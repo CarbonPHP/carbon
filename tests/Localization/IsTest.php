@@ -180,9 +180,9 @@ class IsTest extends LocalizationTestCase
         // Carbon::now()->subYears(2)->diffForHumans(null, false, true)
         '2 ár síðan',
         // Carbon::now()->addSecond()->diffForHumans()
-        '1 sekúnda síðan',
+        'eftir 1 sekúndu',
         // Carbon::now()->addSecond()->diffForHumans(null, false, true)
-        '1 sekúnda síðan',
+        'eftir 1 sekúndu',
         // Carbon::now()->addSecond()->diffForHumans(Carbon::now())
         '1 sekúnda eftir',
         // Carbon::now()->addSecond()->diffForHumans(Carbon::now(), false, true)
@@ -200,13 +200,13 @@ class IsTest extends LocalizationTestCase
         // Carbon::now()->diffForHumans(Carbon::now()->addSecond()->addSecond(), true, true)
         '2 sekúndur',
         // Carbon::now()->addSecond()->diffForHumans(null, false, true, 1)
-        '1 sekúnda síðan',
+        'eftir 1 sekúndu',
         // Carbon::now()->addMinute()->addSecond()->diffForHumans(null, true, false, 2)
         '1 mínúta 1 sekúnda',
         // Carbon::now()->addYears(2)->addMonths(3)->addDay()->addSecond()->diffForHumans(null, true, true, 4)
         '2 ár 3 mánuðir 1 dagur 1 sekúnda',
         // Carbon::now()->addYears(3)->diffForHumans(null, null, false, 4)
-        '3 ár síðan',
+        'eftir 3 ár',
         // Carbon::now()->subMonths(5)->diffForHumans(null, null, true, 4)
         '5 mánuðir síðan',
         // Carbon::now()->subYears(2)->subMonths(3)->subDay()->subSecond()->diffForHumans(null, null, true, 4)
@@ -218,11 +218,11 @@ class IsTest extends LocalizationTestCase
         // Carbon::now()->addWeek()->addDays(6)->diffForHumans(null, true, false, 2)
         '1 vika 6 dagar',
         // Carbon::now()->addWeek()->addDays(6)->diffForHumans(["join" => true, "parts" => 2])
-        '1 vika og 6 dagar síðan',
+        'eftir 1 viku og 6 daga',
         // Carbon::now()->addWeeks(2)->addHour()->diffForHumans(null, true, false, 2)
         '2 vikur 1 klukkutími',
         // Carbon::now()->addHour()->diffForHumans(["aUnit" => true])
-        '1 klukkutími síðan',
+        'eftir 1 klukkutíma',
         // CarbonInterval::days(2)->forHumans()
         '2 dagar',
         // CarbonInterval::create('P1DT3H')->forHumans(true)

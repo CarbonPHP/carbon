@@ -44,7 +44,7 @@ return [
         'LTS' => 'HH:mm:ss',
         'L' => 'DD.MM.YYYY',
         'LL' => 'D. MMMM YYYY',
-        'LLL' => 'D. MMMM [kl.] HH:mm',
+        'LLL' => 'D. MMMM YYYY [kl.] HH:mm',
         'LLLL' => 'dddd D. MMMM YYYY [kl.] HH:mm',
     ],
     'weekdays' => ['sunnudaginn', 'mánudaginn', 'þriðjudaginn', 'miðvikudaginn', 'fimmtudaginn', 'föstudaginn', 'laugardaginn'],

@@ -19,7 +19,7 @@ return [
         'LTS' => 'HH:mm:ss',
         'L' => 'DD.MM.YYYY',
         'LL' => 'MMMM DD, YYYY',
-        'LLL' => 'DD MMM HH:mm',
+        'LLL' => 'MMMM DD, YYYY HH:mm',
         'LLLL' => 'MMMM DD, YYYY HH:mm',
     ],
     'months' => ['sanwiy\'e', 'feebriy\'e', 'mars', 'awril', 'me', 'suwen', 'sulet', 'uut', 'septaambar', 'oktoobar', 'nowaambar', 'desaambar'],

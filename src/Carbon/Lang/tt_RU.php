@@ -19,7 +19,7 @@ return [
         'LTS' => 'HH:mm:ss',
         'L' => 'DD.MM.YYYY',
         'LL' => 'D MMMM YYYY',
-        'LLL' => 'DD MMM, HH:mm',
+        'LLL' => 'D MMMM YYYY, HH:mm',
         'LLLL' => 'DD MMMM YYYY, HH:mm',
     ],
     'months' => ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],

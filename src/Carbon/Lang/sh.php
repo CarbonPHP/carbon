@@ -27,7 +27,7 @@ return [
         'LTS' => 'HH:mm:ss',
         'L' => 'DD/MM/YYYY',
         'LL' => 'MMMM D, YYYY',
-        'LLL' => 'DD MMM HH:mm',
+        'LLL' => 'MMMM D, YYYY HH:mm',
         'LLLL' => 'MMMM DD, YYYY HH:mm',
     ],
     'year' => ':count godina|:count godine|:count godina',

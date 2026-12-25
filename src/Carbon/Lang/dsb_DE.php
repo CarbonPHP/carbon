@@ -19,7 +19,7 @@ return array_replace_recursive(require __DIR__.'/en.php', [
         'LTS' => 'HH:mm:ss',
         'L' => 'DD.MM.YYYY',
         'LL' => 'DD. MMMM YYYY',
-        'LLL' => 'DD. MMMM, HH:mm [góź.]',
+        'LLL' => 'DD. MMMM YYYY, HH:mm [góź.]',
         'LLLL' => 'dddd, DD. MMMM YYYY, HH:mm [góź.]',
     ],
     'months' => ['januara', 'februara', 'měrca', 'apryla', 'maja', 'junija', 'julija', 'awgusta', 'septembra', 'oktobra', 'nowembra', 'decembra'],

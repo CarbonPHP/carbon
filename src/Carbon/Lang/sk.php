@@ -128,7 +128,7 @@ return [
         'LTS' => 'HH:mm:ss',
         'L' => 'DD.MM.YYYY',
         'LL' => 'DD. MMMM YYYY',
-        'LLL' => 'D. M. HH:mm',
+        'LLL' => 'D. MMMM YYYY HH:mm',
         'LLLL' => 'dddd D. MMMM YYYY HH:mm',
     ],
     'calendar' => [

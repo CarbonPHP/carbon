@@ -1967,7 +1967,7 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
             return $end;
         }
 
-        if ($this->dateInterval->isEmpty()) {
+        if (!$this->dateInterval->getStep() && $this->dateInterval->isEmpty()) {
             return $this->getStartDate($rounding);
         }
 
@@ -1992,9 +1992,24 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
         if ($this->carbonRecurrences === INF) {
             $start = $this->getStartDate();
 
-            return $start < $start->avoidMutation()->add($this->getDateInterval())
+            if ($this->dateInterval->getStep()) {
+                $start = $this->prepareForReturn($start);
+            }
+
+            $next = $start->avoidMutation()->add($this->getDateInterval(), $this->getStepDirection());
+
+            return $start < $next
                 ? CarbonImmutable::endOfTime()
                 : CarbonImmutable::startOfTime();
+        }
+
+        if ($this->dateInterval->getStep()) {
+            if ($this->carbonRecurrences === 0) {
+                return $this->getStartDate();
+            }
+
+            // A callback cannot be multiplied. The recurrence count bounds the iteration.
+            return (clone $this)->iterateUntilEnd($this->carbonRecurrences) ?? $this->getStartDate();
         }
 
         if ($this->filters === [[static::RECURRENCES_FILTER, null]]) {
@@ -2008,13 +2023,17 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
         return null;
     }
 
-    private function iterateUntilEnd(): ?CarbonInterface
+    private function iterateUntilEnd(?int $recurrences = null): ?CarbonInterface
     {
         $attempts = 0;
         $date = null;
 
         foreach ($this as $date) {
-            if (++$attempts > static::END_MAX_ATTEMPTS) {
+            if (++$attempts === $recurrences) {
+                break;
+            }
+
+            if ($recurrences === null && $attempts > static::END_MAX_ATTEMPTS) {
                 throw new UnreachableException(
                     'Could not calculate period end after iterating '.static::END_MAX_ATTEMPTS.' times.',
                 );
@@ -2692,6 +2711,11 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
         return $date;
     }
 
+    private function getStepDirection(): int
+    {
+        return $this->dateInterval->getStep() && $this->dateInterval->invert ? -1 : 1;
+    }
+
     /**
      * Keep incrementing the current date until a valid date is found or the iteration is ended.
      *
@@ -2702,10 +2726,7 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
         $attempts = 0;
 
         do {
-            $this->carbonCurrent = $this->carbonCurrent->add(
-                $this->dateInterval,
-                $this->dateInterval->getStep() && $this->dateInterval->invert ? -1 : 1,
-            );
+            $this->carbonCurrent = $this->carbonCurrent->add($this->dateInterval, $this->getStepDirection());
 
             $this->validationResult = null;
 

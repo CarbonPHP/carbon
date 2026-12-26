@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Tests\Localization;
 
+use Carbon\Carbon;
 use PHPUnit\Framework\Attributes\Group;
 
 #[Group('localization')]
@@ -23,55 +24,55 @@ class BnTest extends LocalizationTestCase
     public const CASES = [
         // Carbon::parse('2018-01-04 00:00:00')->addDays(1)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Tomorrow at 12:00 AM',
-        'আগামীকাল রাত ১২:০ সময়',
+        'আগামীকাল রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-04 00:00:00')->addDays(2)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Saturday at 12:00 AM',
-        'শনিবার, রাত ১২:০ সময়',
+        'শনিবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-04 00:00:00')->addDays(3)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Sunday at 12:00 AM',
-        'রবিবার, রাত ১২:০ সময়',
+        'রবিবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-04 00:00:00')->addDays(4)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Monday at 12:00 AM',
-        'সোমবার, রাত ১২:০ সময়',
+        'সোমবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-04 00:00:00')->addDays(5)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Tuesday at 12:00 AM',
-        'মঙ্গলবার, রাত ১২:০ সময়',
+        'মঙ্গলবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-04 00:00:00')->addDays(6)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Wednesday at 12:00 AM',
-        'বুধবার, রাত ১২:০ সময়',
+        'বুধবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-05 00:00:00')->addDays(6)->calendar(Carbon::parse('2018-01-05 00:00:00'))
         // 'Thursday at 12:00 AM',
-        'বৃহস্পতিবার, রাত ১২:০ সময়',
+        'বৃহস্পতিবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-06 00:00:00')->addDays(6)->calendar(Carbon::parse('2018-01-06 00:00:00'))
         // 'Friday at 12:00 AM',
-        'শুক্রবার, রাত ১২:০ সময়',
+        'শুক্রবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-07 00:00:00')->addDays(2)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Tuesday at 12:00 AM',
-        'মঙ্গলবার, রাত ১২:০ সময়',
+        'মঙ্গলবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-07 00:00:00')->addDays(3)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Wednesday at 12:00 AM',
-        'বুধবার, রাত ১২:০ সময়',
+        'বুধবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-07 00:00:00')->addDays(4)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Thursday at 12:00 AM',
-        'বৃহস্পতিবার, রাত ১২:০ সময়',
+        'বৃহস্পতিবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-07 00:00:00')->addDays(5)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Friday at 12:00 AM',
-        'শুক্রবার, রাত ১২:০ সময়',
+        'শুক্রবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-07 00:00:00')->addDays(6)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Saturday at 12:00 AM',
-        'শনিবার, রাত ১২:০ সময়',
+        'শনিবার, রাত ১২:০০ সময়',
 
         // Carbon::now()->subDays(2)->calendar()
         // 'Last Sunday at 8:49 PM',
@@ -79,63 +80,63 @@ class BnTest extends LocalizationTestCase
 
         // Carbon::parse('2018-01-04 00:00:00')->subHours(2)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Yesterday at 10:00 PM',
-        'গতকাল রাত ১০:০ সময়',
+        'গতকাল রাত ১০:০০ সময়',
 
         // Carbon::parse('2018-01-04 12:00:00')->subHours(2)->calendar(Carbon::parse('2018-01-04 12:00:00'))
         // 'Today at 10:00 AM',
-        'আজ দুপুর ১০:০ সময়',
+        'আজ দুপুর ১০:০০ সময়',
 
         // Carbon::parse('2018-01-04 00:00:00')->addHours(2)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Today at 2:00 AM',
-        'আজ রাত ২:০ সময়',
+        'আজ রাত ২:০০ সময়',
 
         // Carbon::parse('2018-01-04 23:00:00')->addHours(2)->calendar(Carbon::parse('2018-01-04 23:00:00'))
         // 'Tomorrow at 1:00 AM',
-        'আগামীকাল রাত ১:০ সময়',
+        'আগামীকাল রাত ১:০০ সময়',
 
         // Carbon::parse('2018-01-07 00:00:00')->addDays(2)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Tuesday at 12:00 AM',
-        'মঙ্গলবার, রাত ১২:০ সময়',
+        'মঙ্গলবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-08 00:00:00')->subDay()->calendar(Carbon::parse('2018-01-08 00:00:00'))
         // 'Yesterday at 12:00 AM',
-        'গতকাল রাত ১২:০ সময়',
+        'গতকাল রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(1)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Yesterday at 12:00 AM',
-        'গতকাল রাত ১২:০ সময়',
+        'গতকাল রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(2)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Last Tuesday at 12:00 AM',
-        'গত মঙ্গলবার, রাত ১২:০ সময়',
+        'গত মঙ্গলবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(3)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Last Monday at 12:00 AM',
-        'গত সোমবার, রাত ১২:০ সময়',
+        'গত সোমবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(4)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Last Sunday at 12:00 AM',
-        'গত রবিবার, রাত ১২:০ সময়',
+        'গত রবিবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(5)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Last Saturday at 12:00 AM',
-        'গত শনিবার, রাত ১২:০ সময়',
+        'গত শনিবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(6)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Last Friday at 12:00 AM',
-        'গত শুক্রবার, রাত ১২:০ সময়',
+        'গত শুক্রবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-03 00:00:00')->subDays(6)->calendar(Carbon::parse('2018-01-03 00:00:00'))
         // 'Last Thursday at 12:00 AM',
-        'গত বৃহস্পতিবার, রাত ১২:০ সময়',
+        'গত বৃহস্পতিবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-02 00:00:00')->subDays(6)->calendar(Carbon::parse('2018-01-02 00:00:00'))
         // 'Last Wednesday at 12:00 AM',
-        'গত বুধবার, রাত ১২:০ সময়',
+        'গত বুধবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-07 00:00:00')->subDays(2)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Last Friday at 12:00 AM',
-        'গত শুক্রবার, রাত ১২:০ সময়',
+        'গত শুক্রবার, রাত ১২:০০ সময়',
 
         // Carbon::parse('2018-01-01 00:00:00')->isoFormat('Qo Mo Do Wo wo')
         // '1st 1st 1st 1st 1st',
@@ -433,4 +434,12 @@ class BnTest extends LocalizationTestCase
         // '1d 3h',
         '১ দিন 3 ঘন্টা',
     ];
+
+    public function testMinutesAndSecondsHaveTwoDigits(): void
+    {
+        $date = Carbon::parse('2024-01-04 15:05:09')->locale('bn');
+
+        $this->assertSame('দুপুর ৩:০৫ সময়', $date->isoFormat('LT'));
+        $this->assertSame('দুপুর ৩:০৫:০৯ সময়', $date->isoFormat('LTS'));
+    }
 }

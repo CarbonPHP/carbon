@@ -520,6 +520,14 @@ class StartEndOfTest extends AbstractTestCase
         $this->assertSame('2004-01-24 09:46:56.550000', $dt1->average($dt2)->format('Y-m-d H:i:s.u'));
     }
 
+    public function testAverageBefore1970()
+    {
+        $dt1 = Carbon::parse('1969-12-31 23:59:58.200000', 'UTC');
+        $dt2 = Carbon::parse('1969-12-31 23:59:58.400000', 'UTC');
+
+        $this->assertSame('1969-12-31 23:59:58.300000', $dt1->average($dt2)->format('Y-m-d H:i:s.u'));
+    }
+
     public function testAverageWithFarDates()
     {
         $dt1 = Carbon::parse('-2018-05-07 12:34:46.500000', 'UTC');

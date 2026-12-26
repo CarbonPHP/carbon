@@ -343,6 +343,16 @@ class AddTest extends AbstractTestCase
         $this->assertSame('12:00:10.750000', $date->format('H:i:s.u'));
     }
 
+    public function testAddUTCMicrosecondsBefore1970()
+    {
+        $date = Carbon::parse('1960-05-01 10:00:00.250000', 'UTC');
+
+        $this->assertSame('1960-05-01 10:00:00.250001', $date->copy()->addUTCMicroseconds(1)->format('Y-m-d H:i:s.u'));
+        $this->assertSame('1960-05-01 10:00:00.350000', $date->copy()->addUTCMilliseconds(100)->format('Y-m-d H:i:s.u'));
+        $this->assertSame('1960-05-01 09:59:59.950000', $date->copy()->subUTCMilliseconds(300)->format('Y-m-d H:i:s.u'));
+        $this->assertSame('1970-01-01 00:00:00.150000', Carbon::parse('1969-12-31 23:59:59.900000', 'UTC')->addUTCMilliseconds(250)->format('Y-m-d H:i:s.u'));
+    }
+
     public function testAddSecond()
     {
         $this->assertSame(1, Carbon::createFromTime(0, 0, 0)->addSecond()->second);

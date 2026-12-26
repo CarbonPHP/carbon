@@ -47,6 +47,7 @@ use ReturnTypeWillChange;
 use RuntimeException;
 use Throwable;
 use Time\Duration;
+use WeakMap;
 
 // @codeCoverageIgnoreStart
 require PHP_VERSION < 8.2
@@ -257,6 +258,13 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
     protected static array $macros = [];
 
     /**
+     * Recognize built-in steps without keeping their closures alive.
+     *
+     * @var WeakMap<Closure, true>|null
+     */
+    private static ?WeakMap $cycleSteps = null;
+
+    /**
      * Date class of iteration items.
      */
     protected string $dateClass = Carbon::class;
@@ -442,7 +450,7 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
             $start,
             self::getMonthInterval($start, $anchorDay, $mode),
             $end ?? $recurrences,
-        ))->setOptions($options ?? self::IMMUTABLE);
+        ))->setOptions($options ?? self::IMMUTABLE)->rememberCycleStep();
     }
 
     public static function quarterly(
@@ -468,7 +476,7 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
                 return $date;
             },
             $end ?? $recurrences,
-        ))->setOptions($options ?? self::IMMUTABLE);
+        ))->setOptions($options ?? self::IMMUTABLE)->rememberCycleStep();
     }
 
     public static function yearly(
@@ -491,7 +499,19 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
                 OverflowMode::Overflow => CarbonInterval::year(),
             },
             $end ?? $recurrences,
-        ))->setOptions($options ?? self::IMMUTABLE);
+        ))->setOptions($options ?? self::IMMUTABLE)->rememberCycleStep();
+    }
+
+    private function rememberCycleStep(): static
+    {
+        if (\in_array(static::class, [self::class, CarbonPeriodImmutable::class], true)
+            && ($step = $this->dateInterval->getStep())
+        ) {
+            self::$cycleSteps ??= new WeakMap();
+            self::$cycleSteps[$step] = true;
+        }
+
+        return $this;
     }
 
     /**
@@ -1693,6 +1713,14 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
      */
     public function toArray(): array
     {
+        return $this->collectDates(false);
+    }
+
+    /**
+     * @return CarbonInterface[]
+     */
+    private function collectDates(bool $lastOnly): array
+    {
         if ($this->isUnfilteredAndEndLess()) {
             throw new EndLessPeriodException("Endless period can't be converted to array nor counted.");
         }
@@ -1703,7 +1731,13 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
             $this->validationResult,
         ];
 
-        $result = iterator_to_array($this);
+        $result = $lastOnly ? [] : iterator_to_array($this);
+
+        if ($lastOnly) {
+            foreach ($this as $date) {
+                $result[0] = $date;
+            }
+        }
 
         [$this->key, $this->carbonCurrent, $this->validationResult] = $state;
 
@@ -1741,9 +1775,35 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
      */
     public function last(): ?CarbonInterface
     {
+        if ($this->canStreamLast()) {
+            return $this->collectDates(true)[0] ?? null;
+        }
+
         $array = $this->toArray();
 
         return $array ? $array[\count($array) - 1] : null;
+    }
+
+    private function canStreamLast(): bool
+    {
+        // Subclasses may override toArray() or change the iterator keys.
+        if (!\in_array(static::class, [self::class, CarbonPeriodImmutable::class], true)
+            || !\in_array($this->dateClass, [Carbon::class, CarbonImmutable::class], true)
+            || !$this->dateInterval || $this->dateInterval::class !== CarbonInterval::class
+        ) {
+            return false;
+        }
+
+        // A callback can advance the period itself, leaving gaps in the keys.
+        foreach ($this->filters as $filter) {
+            if ($filter !== [self::RECURRENCES_FILTER, null] && $filter !== [self::END_DATE_FILTER, null]) {
+                return false;
+            }
+        }
+
+        $step = $this->dateInterval->getStep();
+
+        return !$step || isset(self::$cycleSteps[$step]);
     }
 
     /**

@@ -223,6 +223,43 @@ class SerializationTest extends AbstractTestCase
         $this->assertIntervalDuration('1 week', $periodCopy->getDateInterval());
     }
 
+    #[DataProvider('getExportablePeriods')]
+    public function testVarExport(string $periodClass, array $arguments, array $dates): void
+    {
+        $period = $periodClass::create(...$arguments);
+        $periodCopy = eval('return '.var_export($period, true).';');
+
+        $this->assertSame($periodClass, $periodCopy::class);
+        $this->assertSame($period->getDateClass(), $periodCopy->getDateClass());
+        $this->assertSame($period->getOptions(), $periodCopy->getOptions());
+        $this->assertSame($period->getRecurrences(), $periodCopy->getRecurrences());
+        $this->assertSame($dates, array_map(
+            static fn (CarbonInterface $date): string => $date->format('Y-m-d'),
+            $periodCopy->toArray(),
+        ));
+    }
+
+    public static function getExportablePeriods(): array
+    {
+        $dates = ['2024-01-01', '2024-01-02', '2024-01-03'];
+
+        return [
+            'recurrences' => [CarbonPeriod::class, ['2024-01-01', 3], $dates],
+            'end date' => [CarbonPeriod::class, ['2024-01-01', '2024-01-03'], $dates],
+            'excluded start date' => [
+                CarbonPeriod::class,
+                ['2024-01-01', '2024-01-03', CarbonPeriod::EXCLUDE_START_DATE],
+                ['2024-01-02', '2024-01-03'],
+            ],
+            'excluded end date' => [
+                CarbonPeriod::class,
+                ['2024-01-01', '2024-01-03', CarbonPeriod::EXCLUDE_END_DATE],
+                ['2024-01-01', '2024-01-02'],
+            ],
+            'immutable' => [CarbonPeriodImmutable::class, ['2024-01-01', 3], $dates],
+        ];
+    }
+
     #[DataProvider('getImmutablePeriodOptions')]
     public function testSerializationOfImmutablePeriod(int $options, array $dates): void
     {

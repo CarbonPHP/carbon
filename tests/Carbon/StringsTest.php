@@ -245,6 +245,12 @@ class StringsTest extends AbstractTestCase
         $this->assertSame('2026-01-02T03:04:05.123456+00:00', $d->toISOString(true));
     }
 
+    public function testToISOStringWithNonZeroOffset()
+    {
+        $d = Carbon::parse('1900-06-01 12:00:00.123456', 'Europe/Amsterdam');
+        $this->assertSame('1900-06-01T11:40:28.123456Z', $d->toISOString());
+    }
+
     public function testToISOStringUsesSubclassIsValid()
     {
         $d = new class('1900-01-01', 'UTC') extends Carbon {

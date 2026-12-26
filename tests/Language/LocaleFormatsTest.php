@@ -19,6 +19,30 @@ use Tests\AbstractTestCase;
 
 class LocaleFormatsTest extends AbstractTestCase
 {
+    public function testLongDateTimeFormatsIncludeYear(): void
+    {
+        $missingYears = [];
+
+        foreach (glob(__DIR__.'/../../src/Carbon/Lang/*.php') as $file) {
+            $locale = basename($file, '.php');
+            $date = Carbon::parse('2026-04-17 14:23')->locale($locale);
+
+            if ($date->locale !== $locale) {
+                continue;
+            }
+
+            foreach (['LLL', 'lll'] as $format) {
+                $formatted = $date->isoFormat($format);
+
+                if ($formatted === $date->copy()->addYear()->isoFormat($format)) {
+                    $missingYears[] = "$locale $format: $formatted";
+                }
+            }
+        }
+
+        $this->assertSame([], $missingYears);
+    }
+
     public function testTurkishOrdinalsEndingInForty(): void
     {
         $date = Carbon::parse('2025-01-01')->locale('tr');
@@ -143,7 +167,7 @@ class LocaleFormatsTest extends AbstractTestCase
             ['ta_SG', 'L', '30/9/26'],
             ['uz_Cyrl', 'L', '30/09/26'],
             ['fur', 'LL', '30 di setembar dal 2026'],
-            ['fur_IT', 'LLL', '30 di set 14:05'],
+            ['fur_IT', 'LLL', '30 di setembar dal 2026 14:05'],
             ['fur_IT', 'LLLL', '30 di setembar dal 2026 14:05'],
             ['ps', 'L', '2026/9/30'],
             ['ps_AF', 'L', '2026/9/30'],

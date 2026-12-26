@@ -30,7 +30,7 @@ return array_replace_recursive(require __DIR__.'/en.php', [
         'LTS' => 'HH:mm:ss',
         'L' => 'DD.MM.YYYY',
         'LL' => 'Do MMMM YYYY',
-        'LLL' => 'Do MMMM, HH:mm [Uhr]',
+        'LLL' => 'Do MMMM YYYY, HH:mm [Uhr]',
         'LLLL' => 'dddd, Do MMMM YYYY, HH:mm [Uhr]',
     ],
     'year' => ':count onn|:count onns',

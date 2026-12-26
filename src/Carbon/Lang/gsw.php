@@ -45,7 +45,7 @@ return [
         'LTS' => 'HH:mm:ss',
         'L' => 'DD.MM.YYYY',
         'LL' => 'Do MMMM YYYY',
-        'LLL' => 'Do MMMM, HH:mm [Uhr]',
+        'LLL' => 'Do MMMM YYYY, HH:mm [Uhr]',
         'LLLL' => 'dddd, Do MMMM YYYY, HH:mm [Uhr]',
     ],
 ];

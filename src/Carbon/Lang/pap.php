@@ -18,7 +18,7 @@ return [
         'LTS' => 'HH.mm:ss',
         'L' => 'DD-MM-YY',
         'LL' => 'MMMM [di] DD, YYYY',
-        'LLL' => 'DD MMM HH.mm',
+        'LLL' => 'MMMM [di] DD, YYYY HH.mm',
         'LLLL' => 'MMMM DD, YYYY HH.mm',
     ],
     'months' => ['yanüari', 'febrüari', 'mart', 'aprel', 'mei', 'yüni', 'yüli', 'ougùstùs', 'sèptèmber', 'oktober', 'novèmber', 'desèmber'],

@@ -20,7 +20,7 @@ return [
         'LTS' => 'HH:mm:ss',
         'L' => 'DD. MM. YY',
         'LL' => 'DD [di] MMMM [dal] YYYY',
-        'LLL' => 'DD [di] MMM HH:mm',
+        'LLL' => 'DD [di] MMMM [dal] YYYY HH:mm',
         'LLLL' => 'DD [di] MMMM [dal] YYYY HH:mm',
     ],
     'months' => ['zenâr', 'fevrâr', 'març', 'avrîl', 'mai', 'jugn', 'lui', 'avost', 'setembar', 'otubar', 'novembar', 'dicembar'],

@@ -712,6 +712,11 @@ trait Creator
 
         [$format, $time] = self::resolveIsoFormatEras($format, $time, $locale, $translator);
 
+        // PHP has no token for a timestamp in milliseconds
+        if (preg_match('/^!?x$/D', $format) && preg_match('/^-?\d+$/D', $time)) {
+            return static::createFromTimestampMsUTC($time);
+        }
+
         $dayOfYearUsed = false;
         $format = preg_replace_callback('/(?<!\\\\)(\\\\{2})*('.CarbonInterface::ISO_FORMAT_REGEXP.'|[A-Za-z])/', function ($match) use (&$dayOfYearUsed) {
             [$code] = $match;

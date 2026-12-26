@@ -555,6 +555,34 @@ class CreateTest extends AbstractTestCase
         ];
     }
 
+    #[DataProvider('dataForIsoFormatWithTimestampInMilliseconds')]
+    public function testCreateFromIsoFormatWithTimestampInMilliseconds(string $format, string $time, string $expected)
+    {
+        $date = Carbon::createFromIsoFormat($format, $time);
+
+        $this->assertSame($expected, $date->format('Y-m-d H:i:s.u P'));
+        $this->assertSame($time, $date->isoFormat('x'));
+    }
+
+    public static function dataForIsoFormatWithTimestampInMilliseconds(): array
+    {
+        return [
+            'timestamp' => ['x', '1425599621678', '2015-03-05 23:53:41.678000 +00:00'],
+            'leading zeros in milliseconds' => ['x', '1425599621007', '2015-03-05 23:53:41.007000 +00:00'],
+            'with reset' => ['!x', '1425599621678', '2015-03-05 23:53:41.678000 +00:00'],
+            'less than a second' => ['x', '5', '1970-01-01 00:00:00.005000 +00:00'],
+            'epoch' => ['x', '0', '1970-01-01 00:00:00.000000 +00:00'],
+            'before epoch' => ['x', '-1500', '1969-12-31 23:59:58.500000 +00:00'],
+        ];
+    }
+
+    public function testCreateFromIsoFormatWithInvalidTimestampInMilliseconds()
+    {
+        $this->expectException(InvalidFormatException::class);
+
+        Carbon::createFromIsoFormat('x', 'not a timestamp');
+    }
+
     public function testCreateFromIsoFormatException()
     {
         $this->expectExceptionObject(new InvalidArgumentException(

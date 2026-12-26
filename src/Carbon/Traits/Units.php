@@ -379,7 +379,7 @@ trait Units
                 $unit = 'week';
             }
 
-            $timeString = $date->toTimeString();
+            $timeString = $date->toTimeString('microsecond');
         } elseif ($canOverflow = (\in_array($unit, [
                 'month',
                 'year',

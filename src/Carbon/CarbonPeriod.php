@@ -1019,8 +1019,7 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
      */
     public function resetDateInterval(): static
     {
-        $self = $this->copyIfImmutable();
-        $self->setDateInterval(CarbonInterval::day());
+        $self = $this->setDateInterval(CarbonInterval::day());
 
         $self->isDefaultInterval = true;
 
@@ -1426,7 +1425,8 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
             && !$self->dateInterval->invert
             && $self->startDate > $self->endDate
         ) {
-            $self->dateInterval->invert = 1;
+            // The interval object may be shared with the period this one was cloned from
+            $self->dateInterval = (clone $self->dateInterval)->invert();
         }
 
         if ($inclusive !== null) {
@@ -1901,7 +1901,7 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
             case 'microsecond':
                 return $this->setDateInterval((
                     // Override default P1D when instantiating via fluent setters.
-                    [$this->isDefaultInterval ? new CarbonInterval('PT0S') : $this->dateInterval, $method]
+                    [$this->isDefaultInterval ? new CarbonInterval('PT0S') : clone $this->dateInterval, $method]
                 )(...$parameters));
         }
 

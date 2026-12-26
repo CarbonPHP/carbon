@@ -32,6 +32,14 @@ class InstanceTest extends AbstractTestCase
         $this->assertCarbon($dating, 1975, 5, 21, 22, 32, 11);
     }
 
+    public function testInstanceFromDateTimePropertyWrite()
+    {
+        $date = Carbon::instance(new DateTime('2024-02-29'));
+        $date->day = 20;
+
+        $this->assertSame('2024-02-20', $date->format('Y-m-d'));
+    }
+
     public function testInstanceFromCarbon()
     {
         $dating = Carbon::instance(Carbon::create(1975, 5, 21, 22, 32, 11));

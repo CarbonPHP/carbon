@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Tests\Localization;
 
+use Carbon\Carbon;
 use PHPUnit\Framework\Attributes\Group;
 
 #[Group('localization')]
@@ -433,4 +434,22 @@ class AstTest extends LocalizationTestCase
         // '1d 3h'
         '1 día 3 hora',
     ];
+
+    public function testLongDateFormats()
+    {
+        $date = Carbon::parse('2026-11-25 13:05:00')->locale(static::LOCALE);
+
+        $this->assertSame('25 de payares de 2026', $date->isoFormat('LL'));
+        $this->assertSame('25 de payares de 2026 13:05', $date->isoFormat('LLL'));
+        $this->assertSame('miércoles, 25 de payares de 2026 13:05', $date->isoFormat('LLLL'));
+        $this->assertSame('25 pay de 2026', $date->isoFormat('ll'));
+        $this->assertSame('25 pay de 2026 13:05', $date->isoFormat('lll'));
+        $this->assertSame('mié, 25 pay de 2026 13:05', $date->isoFormat('llll'));
+
+        $date = Carbon::parse('2026-04-06 13:05:00')->locale(static::LOCALE);
+
+        $this->assertSame('6 d’abril de 2026', $date->isoFormat('LL'));
+        $this->assertSame('6 d’abril de 2026 13:05', $date->isoFormat('LLL'));
+        $this->assertSame('llunes, 6 d’abril de 2026 13:05', $date->isoFormat('LLLL'));
+    }
 }

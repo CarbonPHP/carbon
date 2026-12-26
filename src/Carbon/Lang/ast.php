@@ -17,6 +17,10 @@
 return array_replace_recursive(require __DIR__.'/es.php', [
     'formats' => [
         'L' => 'DD/MM/YY',
+        // No [de] before MMMM: Asturian month names already start with "de" or "d’"
+        'LL' => 'D MMMM [de] YYYY',
+        'LLL' => 'D MMMM [de] YYYY H:mm',
+        'LLLL' => 'dddd, D MMMM [de] YYYY H:mm',
     ],
     'months' => ['de xineru', 'de febreru', 'de marzu', 'd’abril', 'de mayu', 'de xunu', 'de xunetu', 'd’agostu', 'de setiembre', 'd’ochobre', 'de payares', 'd’avientu'],
     'months_short' => ['xin', 'feb', 'mar', 'abr', 'may', 'xun', 'xnt', 'ago', 'set', 'och', 'pay', 'avi'],

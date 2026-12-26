@@ -108,18 +108,16 @@ trait Rounding
         }
 
         $found = false;
-        $fraction = 0;
         $arguments = null;
         $initialValue = null;
         $factor = $this->year < 0 ? -1 : 1;
-        $changes = [];
+        $smallerUnits = [];
         $minimumInc = null;
 
         foreach ($ranges as $unit => [$minimum, $maximum]) {
             if ($normalizedUnit === $unit) {
                 $arguments = [$this->$unit, $minimum];
                 $initialValue = $this->$unit;
-                $fraction = $precision - floor($precision);
                 $found = true;
 
                 continue;
@@ -128,7 +126,6 @@ trait Rounding
             if ($found) {
                 $delta = $maximum + 1 - $minimum;
                 $factor /= $delta;
-                $fraction *= $delta;
                 $inc = ($this->$unit - $minimum) * $factor;
 
                 if ($inc !== 0.0) {
@@ -141,32 +138,42 @@ trait Rounding
                     }
 
                     // If greater than $precision, assume precision loss caused an overflow
-                    if ($function !== 'floor' || abs($arguments[0] + $inc - $initialValue) >= $precision) {
+                    if ($function !== 'floor'
+                        || $precision != floor($precision)
+                        || abs($arguments[0] + $inc - $initialValue) >= $precision
+                    ) {
                         $arguments[0] += $inc;
                     }
                 }
 
-                $changes[$unit] = round(
-                    $minimum + ($fraction ? $fraction * $function(($this->$unit - $minimum) / $fraction) : 0),
-                );
-
-                // Cannot use modulo as it lose double precision
-                while ($changes[$unit] >= $delta) {
-                    $changes[$unit] -= $delta;
-                }
-
-                $fraction -= floor($fraction);
+                $smallerUnits[$unit] = [$minimum, $delta];
             }
         }
 
         [$value, $minimum] = $arguments;
-        $normalizedValue = floor($function(($value - $minimum) / $precision) * $precision + $minimum);
+        $steps = ($value - $minimum) / $precision;
+
+        // Prevent ceil from reading 6.000000000000001 as 7. Years are too big
+        // compared to a microsecond to tell such an error from an actual one.
+        if ($normalizedUnit !== 'year' && abs($steps - round($steps)) <= 4 * PHP_FLOAT_EPSILON * abs($steps)) {
+            $steps = round($steps);
+        }
+
+        $roundedValue = $function($steps) * $precision + $minimum;
+        // Prevent 1.9999999999 from being read as 1
+        $tolerance = 1e-6;
+        $normalizedValue = floor($roundedValue + $tolerance);
+        $rest = max(0, $roundedValue - $normalizedValue);
 
         /** @var CarbonInterface $result */
         $result = $this;
 
-        foreach ($changes as $unit => $value) {
-            $result = $result->$unit($value);
+        // What remains below $normalizedUnit (e.g. the half of 1.5 hours) goes to the smaller units
+        foreach ($smallerUnits as $unit => [$minimum, $delta]) {
+            $rest *= $delta;
+            $value = floor($rest + $tolerance);
+            $rest = max(0, $rest - $value);
+            $result = $result->$unit((int) ($minimum + $value));
         }
 
         return $result->$normalizedUnit($normalizedValue);

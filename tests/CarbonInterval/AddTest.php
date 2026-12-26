@@ -248,6 +248,16 @@ class AddTest extends AbstractTestCase
         $this->assertCarbonInterval(CarbonInterval::hours(4)->sub(CarbonInterval::minutes(30)), 0, 0, 0, 4, -30, 0);
     }
 
+    public function testAddDecimalStringWithoutLeadingZero()
+    {
+        $this->assertSame('P1DT30M', CarbonInterval::day()->add('.5 hours')->spec());
+        $this->assertSame('PT30M', CarbonInterval::hour()->sub('.5 hours')->cascade()->spec());
+        $this->assertSame(
+            '2026-01-01 00:30:00',
+            Carbon::parse('2026-01-01')->add('.5 hours')->format('Y-m-d H:i:s'),
+        );
+    }
+
     public function testAddWrongFormat()
     {
         $this->expectExceptionObject(new InvalidArgumentException(

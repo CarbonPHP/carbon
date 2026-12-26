@@ -1008,7 +1008,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
         $milliseconds = 0;
         $microseconds = 0;
 
-        $pattern = '/(-?\d+(?:\.\d+)?)\h*([^\d\h]*)/i';
+        $pattern = '/(-?(?:\d+(?:\.\d+)?|(?<![^\s+-])\.\d+))\h*([^\d\h]*)/i';
         preg_match_all($pattern, $intervalDefinition, $parts, PREG_SET_ORDER);
 
         // Fractions push extra parts on the list while it is being read, so iterate by
@@ -1322,7 +1322,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
             return new static($interval);
         }
 
-        if (preg_match('/^(?:\h*-?\d+(?:\.\d+)?\h*[a-z]+)+$/i', $interval)) {
+        if (preg_match('/^(?:\h*-?(?:\d+(?:\.\d+)?|(?<![^\s-])\.\d+)\h*[a-z]+)+$/i', $interval)) {
             return static::fromString($interval);
         }
 
@@ -2377,7 +2377,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
             [$value, $unit] = [$unit, $value];
         }
 
-        if (\is_string($unit) && !preg_match('/^\s*-?\d/', $unit)) {
+        if (\is_string($unit) && !preg_match('/^\s*-?\.?\d/', $unit)) {
             $unit = "$value $unit";
             $value = 1;
         }

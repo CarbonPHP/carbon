@@ -57,6 +57,14 @@ class FromStringTest extends AbstractTestCase
         yield ['0.5h', new CarbonInterval(0, 0, 0, 0, 0, 30)];
         yield ['0.5m', new CarbonInterval(0, 0, 0, 0, 0, 0, 30)];
 
+        // fractions without a leading zero
+        yield ['.5h', new CarbonInterval(0, 0, 0, 0, 0, 30)];
+        yield ['-.5h', new CarbonInterval(0, 0, 0, 0, 0, -30)];
+        yield ['+.5h', new CarbonInterval(0, 0, 0, 0, 0, 30)];
+        yield ['.25 days', new CarbonInterval(0, 0, 0, 0, 6)];
+        yield ['1h .5m', new CarbonInterval(0, 0, 0, 0, 1, 0, 30)];
+        yield ['wait...5 days', new CarbonInterval(0, 0, 0, 5)];
+
         // fractions with float result
         yield ['1.5w', new CarbonInterval(0, 0, 1, 3, 12)];
         yield ['2.34d', new CarbonInterval(0, 0, 0, 2, 8, 9, 36)];

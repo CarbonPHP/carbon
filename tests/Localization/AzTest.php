@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace Tests\Localization;
 
+use Carbon\Carbon;
+use Carbon\CarbonInterval;
 use PHPUnit\Framework\Attributes\Group;
 
 #[Group('localization')]
@@ -96,7 +98,7 @@ class AzTest extends LocalizationTestCase
         // Carbon::parse('2018-01-11 00:00:00')->isoFormat('Do wo')
         '11-inci 2-nci',
         // Carbon::parse('2018-02-09 00:00:00')->isoFormat('DDDo')
-        '40',
+        '40-ıncı',
         // Carbon::parse('2018-02-10 00:00:00')->isoFormat('DDDo')
         '41-inci',
         // Carbon::parse('2018-04-10 00:00:00')->isoFormat('DDDo')
@@ -228,4 +230,13 @@ class AzTest extends LocalizationTestCase
         // CarbonInterval::create('P1DT3H')->forHumans(true)
         '1 g. 3 s.',
     ];
+
+    public function testOrdinalOfFortyAndASecond()
+    {
+        $date = Carbon::parse('2018-02-09')->locale(static::LOCALE);
+
+        $this->assertSame('40-ıncı', $date->isoFormat('DDDo'));
+        $this->assertSame('140-ıncı', $date->copy()->addDays(100)->isoFormat('DDDo'));
+        $this->assertSame('bir neçə saniyə', CarbonInterval::second()->locale(static::LOCALE)->forHumans(['aUnit' => true]));
+    }
 }

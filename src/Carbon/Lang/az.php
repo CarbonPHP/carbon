@@ -40,7 +40,7 @@ return [
     'a_minute' => '{1}bir dəqiqə|[-Inf,Inf]:count dəqiqə',
     'min' => ':count d.',
     'second' => ':count saniyə',
-    'a_second' => '{1}birneçə saniyə|[-Inf,Inf]:count saniyə',
+    'a_second' => '{1}bir neçə saniyə|[-Inf,Inf]:count saniyə',
     's' => ':count san.',
     'ago' => ':time əvvəl',
     'from_now' => ':time sonra',
@@ -96,6 +96,7 @@ return [
             9 => '-uncu',
             10 => '-uncu',
             30 => '-uncu',
+            40 => '-ıncı',
             60 => '-ıncı',
             90 => '-ıncı',
         ];

@@ -153,6 +153,32 @@ class AddTest extends AbstractTestCase
         $this->assertCarbonInterval($ci, 4, 3, 28, 8, 10, 11);
     }
 
+    public function testAddDiffLongerThanAMonth()
+    {
+        $diff = Carbon::parse('2026-01-01')->diff('2026-02-06');
+
+        $this->assertCarbonInterval(CarbonInterval::hours(1)->add($diff), 0, 1, 5, 1, 0, 0);
+        $this->assertCarbonInterval(CarbonInterval::create(0, 3, 0, 10)->sub($diff), 0, 2, 5, 0, 0, 0);
+
+        $diff = (new DateTime('2026-01-01'))->diff(new DateTime('2027-01-01'));
+
+        $this->assertCarbonInterval(CarbonInterval::hours(1)->add($diff), 1, 0, 0, 1, 0, 0);
+    }
+
+    public function testAddMultipliedDiff()
+    {
+        $diff = Carbon::parse('2026-01-01')->diff('2026-01-06');
+
+        $this->assertCarbonInterval(CarbonInterval::hours(1)->add($diff, 2), 0, 0, 10, 1, 0, 0);
+    }
+
+    public function testAddRoundedDiff()
+    {
+        $diff = Carbon::parse('2026-01-01')->diff('2026-01-06 20:00')->ceilDays();
+
+        $this->assertCarbonInterval(CarbonInterval::hours(1)->add($diff), 0, 0, 6, 1, 0, 0);
+    }
+
     public function testAddMicroseconds()
     {
         $diff = Carbon::now()->diff(Carbon::now()->addDays(3)->addMicroseconds(111222));

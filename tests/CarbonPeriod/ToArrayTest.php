@@ -160,6 +160,20 @@ class ToArrayTest extends AbstractTestCase
         $this->assertEquals(new Carbon('2012-07-04'), $period->first());
     }
 
+    public function testFirstStopsAtFirstMatchingDate()
+    {
+        $periodClass = static::$periodClass;
+        $visited = [];
+        $period = $periodClass::create('2025-01-01', '2025-01-05')->filter(static function ($date) use (&$visited) {
+            $visited[] = $date->day;
+
+            return $date->day >= 2;
+        });
+
+        $this->assertSame('2025-01-02', $period->first()->toDateString());
+        $this->assertSame([1, 2], $visited);
+    }
+
     public function testLast()
     {
         $period = CarbonPeriodFactory::withEvenDaysFilter(static::$periodClass);

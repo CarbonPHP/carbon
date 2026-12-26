@@ -3174,6 +3174,13 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
             $this->invert();
         }
 
+        // Weeks of an interval are not calendar weeks: they are blocks of 7 days
+        // counted from the base date.
+        if (CarbonImmutable::singularUnit($unit) === 'week') {
+            $unit = 'day';
+            $precision *= static::DAYS_PER_WEEK;
+        }
+
         $base = CarbonImmutable::parse('2000-01-01 00:00:00', 'UTC')
             ->roundUnit($unit, $precision, $function);
         $next = $base->add($this);

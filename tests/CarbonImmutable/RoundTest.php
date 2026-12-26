@@ -116,6 +116,25 @@ class RoundTest extends AbstractTestCase
         $this->assertCarbon($dt->copy()->roundWeek(), 2315, 7, 19, 0, 0, 0, 0);
     }
 
+    public function testRoundUnitWithWeekUsesStartOfWeek()
+    {
+        $dt = Carbon::parse('2024-05-14 12:00:00');
+
+        $this->assertCarbon($dt->copy()->floorUnit('week'), 2024, 5, 13, 0, 0, 0, 0);
+        $this->assertCarbon($dt->copy()->floor('1 week'), 2024, 5, 13, 0, 0, 0, 0);
+        $this->assertCarbon($dt->copy()->ceilUnit('week'), 2024, 5, 20, 0, 0, 0, 0);
+        $this->assertCarbon($dt->copy()->ceil('1 week'), 2024, 5, 20, 0, 0, 0, 0);
+        $this->assertCarbon($dt->copy()->roundUnit('week'), 2024, 5, 13, 0, 0, 0, 0);
+        $this->assertCarbon($dt->copy()->round('1 week'), 2024, 5, 13, 0, 0, 0, 0);
+        $this->assertCarbon($dt->copy()->locale('ar_EG')->floor('1 week'), 2024, 5, 11, 0, 0, 0, 0);
+
+        $dt = Carbon::parse('2024-05-20 00:00:00');
+
+        $this->assertCarbon($dt->copy()->floor('1 week'), 2024, 5, 20, 0, 0, 0, 0);
+        $this->assertCarbon($dt->copy()->ceil('1 week'), 2024, 5, 20, 0, 0, 0, 0);
+        $this->assertCarbon($dt->copy()->round('1 week'), 2024, 5, 20, 0, 0, 0, 0);
+    }
+
     public function testCeilMonth()
     {
         $this->assertCarbon(Carbon::parse('2021-01-29')->ceilMonth(), 2021, 2, 1, 0, 0, 0);

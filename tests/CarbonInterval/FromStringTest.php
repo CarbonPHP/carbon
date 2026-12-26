@@ -70,6 +70,14 @@ class FromStringTest extends AbstractTestCase
         yield ['2w 3d', new CarbonInterval(0, 0, 0, 17)];
         yield ['1y 2mo 1.5w 3d', new CarbonInterval(1, 2, 1, 6, 12)];
 
+        // fractions of years and larger units carry into smaller units
+        yield ['1.5y', new CarbonInterval(1, 6)];
+        yield ['0.5 year', new CarbonInterval(0, 6)];
+        yield ['1.5 decades', new CarbonInterval(15)];
+        yield ['0.25 century', new CarbonInterval(25)];
+        yield ['0.001 millennium', new CarbonInterval(1)];
+        yield ['1.333333333333 quarters', new CarbonInterval(0, 4)];
+
         // multi same values
         yield ['1y 2y', new CarbonInterval(3)];
         yield ['1mo 20mo', new CarbonInterval(0, 21)];

@@ -1513,17 +1513,14 @@ trait Date
                 break;
 
             case 'offset':
-                $result = $result->setTimezone(static::safeCreateDateTimeZone($value / static::SECONDS_PER_MINUTE / static::MINUTES_PER_HOUR));
-
-                break;
-
             case 'offsetMinutes':
-                $result = $result->setTimezone(static::safeCreateDateTimeZone($value / static::MINUTES_PER_HOUR));
-
-                break;
-
             case 'offsetHours':
-                $result = $result->setTimezone(static::safeCreateDateTimeZone($value));
+                $hours = match ($name) {
+                    'offset' => $value / static::SECONDS_PER_MINUTE / static::MINUTES_PER_HOUR,
+                    'offsetMinutes' => $value / static::MINUTES_PER_HOUR,
+                    default => $value,
+                };
+                $result = $result->setTimezone(\is_float($hours) ? new CarbonTimeZone($hours) : $hours);
 
                 break;
 

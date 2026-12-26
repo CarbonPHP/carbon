@@ -579,6 +579,20 @@ class SettersTest extends AbstractTestCase
         $this->assertSame(330, $d->utcOffset());
     }
 
+    #[TestWith(['offset', 19_800, '+05:30'])]
+    #[TestWith(['offsetMinutes', -210, '-03:30'])]
+    #[TestWith(['offsetHours', 5.75, '+05:45'])]
+    public function testSetFractionalHourOffset(string $property, int|float $value, string $expected)
+    {
+        $date = Carbon::parse('2000-01-01 12:00:00', 'UTC');
+        $timestamp = $date->getTimestamp();
+
+        $date->$property = $value;
+
+        $this->assertSame($expected, $date->format('P'));
+        $this->assertSame($timestamp, $date->getTimestamp());
+    }
+
     public function testSetTimezoneUsingDateTimeZone()
     {
         $d = Carbon::now();

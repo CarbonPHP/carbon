@@ -26,8 +26,6 @@ trait IntervalStep
 {
     /**
      * Step to apply instead of a fixed interval to get the new date.
-     *
-     * @var Closure|null
      */
     protected ?Closure $step = null;
 

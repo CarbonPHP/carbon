@@ -29,15 +29,11 @@ abstract class AbstractTranslator extends SymfonyTranslator
 
     /**
      * Translator singletons for each language.
-     *
-     * @var array
      */
     protected static array $singletons = [];
 
     /**
      * List of custom localized messages.
-     *
-     * @var array
      */
     protected array $messages = [];
 

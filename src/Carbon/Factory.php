@@ -231,8 +231,6 @@ class Factory
 
     /**
      * Format modifiers (such as available in createFromFormat) regex patterns.
-     *
-     * @var array
      */
     protected array $regexFormatModifiers = [
         '*' => '.+',

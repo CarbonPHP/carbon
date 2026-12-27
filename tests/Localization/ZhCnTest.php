@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Tests\Localization;
 
+use Carbon\CarbonImmutable;
 use PHPUnit\Framework\Attributes\Group;
 
 #[Group('localization')]
@@ -27,11 +28,11 @@ class ZhCnTest extends LocalizationTestCase
 
         // Carbon::parse('2018-01-04 00:00:00')->addDays(2)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Saturday at 12:00 AM'
-        '下星期六00:00',
+        '本星期六00:00',
 
         // Carbon::parse('2018-01-04 00:00:00')->addDays(3)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Sunday at 12:00 AM'
-        '下星期日00:00',
+        '本星期日00:00',
 
         // Carbon::parse('2018-01-04 00:00:00')->addDays(4)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Monday at 12:00 AM'
@@ -107,11 +108,11 @@ class ZhCnTest extends LocalizationTestCase
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(2)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Last Tuesday at 12:00 AM'
-        '上星期二00:00',
+        '本星期二00:00',
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(3)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Last Monday at 12:00 AM'
-        '上星期一00:00',
+        '本星期一00:00',
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(4)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Last Sunday at 12:00 AM'
@@ -135,7 +136,7 @@ class ZhCnTest extends LocalizationTestCase
 
         // Carbon::parse('2018-01-07 00:00:00')->subDays(2)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Last Friday at 12:00 AM'
-        '上星期五00:00',
+        '本星期五00:00',
 
         // Carbon::parse('2018-01-01 00:00:00')->isoFormat('Qo Mo Do Wo wo')
         // '1st 1st 1st 1st 1st'
@@ -433,4 +434,12 @@ class ZhCnTest extends LocalizationTestCase
         // '1d 3h'
         '1天3小时',
     ];
+
+    public function testCalendarUsesTheWeekOfTheDisplayedDate(): void
+    {
+        $sunday = CarbonImmutable::parse('2026-01-04')->locale('en_US');
+
+        $this->assertSame('本星期三14:05', CarbonImmutable::parse('2025-12-31 14:05')->calendar($sunday));
+        $this->assertSame('下星期二14:05', CarbonImmutable::parse('2026-01-06 14:05')->calendar($sunday));
+    }
 }

@@ -23,6 +23,9 @@
  * - shankesgk2
  * - Daniel Cheung (danvim)
  */
+
+use Carbon\CarbonInterface;
+
 return [
     'year' => ':count:optional-space年',
     'y' => ':count:optional-space年',
@@ -58,9 +61,13 @@ return [
     'calendar' => [
         'sameDay' => '[今天]LT',
         'nextDay' => '[明天]LT',
-        'nextWeek' => '[下]ddddLT',
+        'nextWeek' => static fn (CarbonInterface $current, CarbonInterface $other) => $other < $current->avoidMutation()->startOfWeek()
+            ? '[下]ddddLT'
+            : '[本]ddddLT',
         'lastDay' => '[昨天]LT',
-        'lastWeek' => '[上]ddddLT',
+        'lastWeek' => static fn (CarbonInterface $current, CarbonInterface $other) => $other > $current->avoidMutation()->endOfWeek()
+            ? '[上]ddddLT'
+            : '[本]ddddLT',
         'sameElse' => 'L',
     ],
     'ordinal' => static function ($number, $period) {

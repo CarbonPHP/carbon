@@ -23,7 +23,7 @@ class Mixin
     {
         $mixin = $this;
 
-        return function ($timezone) use ($mixin) {
+        return function ($timezone) use ($mixin): void {
             $mixin->timezone = $timezone;
         };
     }

@@ -71,7 +71,7 @@ class MacroContextNestingTest extends AbstractTestCaseWithOldNow
      * @param class-string $class
      */
     #[DataProvider('dataForMacroableClasses')]
-    public function testMacroContextDetectionNesting(string $class, mixed $sample)
+    public function testMacroContextDetectionNesting(string $class, mixed $sample): void
     {
         $macro1 = 'macro'.(mt_rand(100, 999999) * 2);
         $class::macro($macro1, static function () {

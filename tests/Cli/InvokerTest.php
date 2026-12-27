@@ -19,11 +19,11 @@ use Tests\AbstractTestCase;
 
 class InvokerTest extends AbstractTestCase
 {
-    public function testInvoke()
+    public function testInvoke(): void
     {
         $invoker = new Invoker();
         $lastCommand = null;
-        $exec = function ($command) use (&$lastCommand) {
+        $exec = function ($command) use (&$lastCommand): void {
             $lastCommand = $command;
         };
 

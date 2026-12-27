@@ -230,7 +230,7 @@ class DeTest extends LocalizationTestCase
         '1 Tg. 3 Std.',
     ];
 
-    public function testPeriod()
+    public function testPeriod(): void
     {
         $this->assertSame(
             '4 mal jede Woche von 2012-07-01 12:00:00',

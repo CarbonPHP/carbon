@@ -21,7 +21,7 @@ class Mixin
     {
         $mixin = $this;
 
-        return function ($value) use ($mixin) {
+        return function ($value) use ($mixin): void {
             $mixin->foo = $value;
         };
     }

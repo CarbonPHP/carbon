@@ -436,7 +436,7 @@ class ThTest extends LocalizationTestCase
         '1 วัน 3 ชั่วโมง',
     ];
 
-    public function testThaiDigits()
+    public function testThaiDigits(): void
     {
         $date = Carbon::parse('2026-01-05 09:07:30')->locale('th');
 

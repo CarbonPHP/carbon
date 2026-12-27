@@ -31,7 +31,7 @@ class TestingAidsTest extends AbstractTestCase
         Carbon::setTestNow();
     }
 
-    public function testTestingAidsWithTestNowNotSet()
+    public function testTestingAidsWithTestNowNotSet(): void
     {
         Carbon::setTestNow();
 
@@ -39,7 +39,7 @@ class TestingAidsTest extends AbstractTestCase
         $this->assertNull(Carbon::getTestNow());
     }
 
-    public function testTestingAidsWithTestNowSet()
+    public function testTestingAidsWithTestNowSet(): void
     {
         Carbon::setTestNow($yesterday = Carbon::yesterday());
 
@@ -47,14 +47,14 @@ class TestingAidsTest extends AbstractTestCase
         $this->assertSame($yesterday->format('Y-m-d H:i:s.u e'), Carbon::getTestNow()->format('Y-m-d H:i:s.u e'));
     }
 
-    public function testTestingAidsWithTestNowSetToString()
+    public function testTestingAidsWithTestNowSetToString(): void
     {
         Carbon::setTestNow('2016-11-23');
         $this->assertTrue(Carbon::hasTestNow());
         $this->assertEquals(Carbon::getTestNow(), Carbon::parse('2016-11-23'));
     }
 
-    public function testConstructorWithTestValueSet()
+    public function testConstructorWithTestValueSet(): void
     {
         Carbon::setTestNow($yesterday = Carbon::yesterday());
 
@@ -64,21 +64,21 @@ class TestingAidsTest extends AbstractTestCase
         $this->assertEquals($yesterday, new Carbon('now'));
     }
 
-    public function testNowWithTestValueSet()
+    public function testNowWithTestValueSet(): void
     {
         Carbon::setTestNow($yesterday = Carbon::yesterday());
 
         $this->assertEquals($yesterday, Carbon::now());
     }
 
-    public function testNowWithDateTime()
+    public function testNowWithDateTime(): void
     {
         Carbon::setTestNow(new DateTime('2021-05-26 08:41:59'));
 
         $this->assertSame('2021-05-26 08:41:59', Carbon::now()->format('Y-m-d H:i:s'));
     }
 
-    public function testNowWithClosureValue()
+    public function testNowWithClosureValue(): void
     {
         $mockedNow = Carbon::parse('2019-09-21 12:34:56.123456');
         $delta = 0;
@@ -127,22 +127,22 @@ class TestingAidsTest extends AbstractTestCase
         date_default_timezone_set('America/Toronto');
     }
 
-    public function testParseWithTestValueSet()
+    public function testParseWithTestValueSet(): void
     {
         $testNow = Carbon::yesterday();
 
-        $this->wrapWithTestNow(function () use ($testNow) {
+        $this->wrapWithTestNow(function () use ($testNow): void {
             $this->assertEquals($testNow, Carbon::parse(null));
             $this->assertEquals($testNow, Carbon::parse(''));
             $this->assertEquals($testNow, Carbon::parse('now'));
         }, $testNow);
     }
 
-    public function testParseRelativeWithTestValueSet()
+    public function testParseRelativeWithTestValueSet(): void
     {
         $testNow = Carbon::parse('2013-09-01 05:15:05');
 
-        $this->wrapWithTestNow(function () {
+        $this->wrapWithTestNow(function (): void {
             $this->assertSame('2013-09-01 05:10:05', Carbon::parse('5 minutes ago')->toDateTimeString());
             $this->assertSame('2013-08-25 05:15:05', Carbon::parse('1 week ago')->toDateTimeString());
 
@@ -182,7 +182,7 @@ class TestingAidsTest extends AbstractTestCase
         }, $testNow);
     }
 
-    public function testHasRelativeKeywords()
+    public function testHasRelativeKeywords(): void
     {
         $this->assertFalse(Carbon::hasRelativeKeywords('sunday 2015-02-23'));
         $this->assertTrue(Carbon::hasRelativeKeywords('today +2014 days'));
@@ -193,11 +193,11 @@ class TestingAidsTest extends AbstractTestCase
         $this->assertFalse(Carbon::hasRelativeKeywords('first sunday of January 2017'));
     }
 
-    public function testParseRelativeWithMinusSignsInDate()
+    public function testParseRelativeWithMinusSignsInDate(): void
     {
         $testNow = Carbon::parse('2013-09-01 05:15:05');
 
-        $this->wrapWithTestNow(function () {
+        $this->wrapWithTestNow(function (): void {
             $this->assertSame('2000-01-03 00:00:00', Carbon::parse('2000-1-3')->toDateTimeString());
             $this->assertSame('2000-10-10 00:00:00', Carbon::parse('2000-10-10')->toDateTimeString());
         }, $testNow);
@@ -206,18 +206,18 @@ class TestingAidsTest extends AbstractTestCase
         $this->assertSame('2000-10-10 00:00:00', Carbon::parse('2000-10-10')->toDateTimeString());
     }
 
-    public function testTimeZoneWithTestValueSet()
+    public function testTimeZoneWithTestValueSet(): void
     {
         $testNow = Carbon::parse('2013-07-01 12:00:00', 'America/New_York');
 
-        $this->wrapWithTestNow(function () {
+        $this->wrapWithTestNow(function (): void {
             $this->assertSame('2013-07-01T12:00:00-04:00', Carbon::parse('now')->toIso8601String());
             $this->assertSame('2013-07-01T11:00:00-05:00', Carbon::parse('now', 'America/Mexico_City')->toIso8601String());
             $this->assertSame('2013-07-01T09:00:00-07:00', Carbon::parse('now', 'America/Vancouver')->toIso8601String());
         }, $testNow);
     }
 
-    public function testCreateFromPartialFormat()
+    public function testCreateFromPartialFormat(): void
     {
         Carbon::setTestNowAndTimezone(Carbon::parse('2013-09-01 05:10:15', 'America/Vancouver'));
 
@@ -265,7 +265,7 @@ class TestingAidsTest extends AbstractTestCase
         $this->assertSame('2023-12-05 15:00:00.000000', Carbon::createFromFormat('H', '15')->format('Y-m-d H:i:s.u'));
     }
 
-    public function testCreateFromPartialFormatWithMicroseconds()
+    public function testCreateFromPartialFormatWithMicroseconds(): void
     {
         Carbon::setTestNowAndTimezone(Carbon::parse('2013-09-01 05:10:15.123456', 'America/Vancouver'));
 
@@ -273,7 +273,7 @@ class TestingAidsTest extends AbstractTestCase
         $this->assertSame('2013-09-01 10:20:30.654321', Carbon::createFromFormat('H:i:s.u', '10:20:30.654321')->format('Y-m-d H:i:s.u'));
     }
 
-    public function testCreateFromDateTimeInterface()
+    public function testCreateFromDateTimeInterface(): void
     {
         Carbon::setTestNowAndTimezone(date_create_immutable('2013-09-01 05:10:15.123456', new DateTimeZone('America/Vancouver')));
 
@@ -281,7 +281,7 @@ class TestingAidsTest extends AbstractTestCase
         $this->assertSame('2013-09-01 10:20:30.654321', Carbon::createFromFormat('H:i:s.u', '10:20:30.654321')->format('Y-m-d H:i:s.u'));
     }
 
-    public function testWithTestNow()
+    public function testWithTestNow(): void
     {
         $self = $this;
         $testNow = '2020-09-16 10:20:00';
@@ -300,12 +300,12 @@ class TestingAidsTest extends AbstractTestCase
         $this->assertNotEquals($testNow, $currentTime->format('Y-m-d H:i:s'));
     }
 
-    public function testWithTestNowWithException()
+    public function testWithTestNowWithException(): void
     {
         $testNow = '2020-09-16 10:20:00';
 
         try {
-            Carbon::withTestNow($testNow, static function () {
+            Carbon::withTestNow($testNow, static function (): void {
                 throw new Exception();
             });
         } catch (Exception $e) {

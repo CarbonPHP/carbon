@@ -232,7 +232,7 @@ class ArTest extends LocalizationTestCase
         'يوم 3 ساعات',
     ];
 
-    public function testPeriod()
+    public function testPeriod(): void
     {
         $this->assertSame(
             'مرة كل أسبوع من 2012-07-01 12:00:00',
@@ -248,7 +248,7 @@ class ArTest extends LocalizationTestCase
         );
     }
 
-    public function testParseTomorrowFromAllArabicLocales()
+    public function testParseTomorrowFromAllArabicLocales(): void
     {
         Carbon::setTestNow('2018-05-15 20:49:13');
 
@@ -278,7 +278,7 @@ class ArTest extends LocalizationTestCase
         }
     }
 
-    public function testPluralFormsAboveOneHundred()
+    public function testPluralFormsAboveOneHundred(): void
     {
         $this->assertSame('103 سنوات', CarbonInterval::years(103)->forHumans());
         $this->assertSame('110 دقائق', CarbonInterval::minutes(110)->forHumans());
@@ -305,7 +305,7 @@ class ArTest extends LocalizationTestCase
         }
     }
 
-    public function testSubSecondUnits()
+    public function testSubSecondUnits(): void
     {
         foreach ([
             1 => 'ملي ثانية',

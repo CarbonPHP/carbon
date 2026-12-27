@@ -23,7 +23,7 @@ use Tests\AbstractTestCase;
 class FromStringTest extends AbstractTestCase
 {
     #[DataProvider('dataForValidStrings')]
-    public function testReturnsInterval(string $string, CarbonInterval $expected)
+    public function testReturnsInterval(string $string, CarbonInterval $expected): void
     {
         $result = CarbonInterval::fromString($string);
 
@@ -115,7 +115,7 @@ class FromStringTest extends AbstractTestCase
     #[TestWith(['1q', '1q'])]
     #[TestWith(['about 12..14m', '12..'])]
     #[TestWith(['4h 13', '13'])]
-    public function testThrowsExceptionForUnknownValues(string $string, string $part)
+    public function testThrowsExceptionForUnknownValues(string $string, string $part): void
     {
         $message = null;
 

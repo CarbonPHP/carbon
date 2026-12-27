@@ -18,14 +18,14 @@ use Tests\AbstractTestCase;
 
 class SetStateTest extends AbstractTestCase
 {
-    public function testEvaluatingVarExportReturnsCarbonIntervalInstance()
+    public function testEvaluatingVarExportReturnsCarbonIntervalInstance(): void
     {
         $export = var_export(CarbonInterval::minutes(3), true);
 
         $this->assertInstanceOfCarbonInterval(eval("return $export;"));
     }
 
-    public function testStateIsPreserved()
+    public function testStateIsPreserved(): void
     {
         $serializedInterval = CarbonInterval::minutes(3);
         $export = var_export($serializedInterval, true);

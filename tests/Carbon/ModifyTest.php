@@ -22,7 +22,7 @@ use Tests\AbstractTestCase;
 
 class ModifyTest extends AbstractTestCase
 {
-    public function testSimpleModify()
+    public function testSimpleModify(): void
     {
         $a = new Carbon('2014-03-30 00:00:00');
         $b = $a->copy();
@@ -30,7 +30,7 @@ class ModifyTest extends AbstractTestCase
         $this->assertSame(24.0, $a->diffInHours($b));
     }
 
-    public function testTimezoneModify()
+    public function testTimezoneModify(): void
     {
         $php81Fix = 1.0;
         // For daylight saving time reason 2014-03-30 0h59 is immediately followed by 2h00
@@ -188,7 +188,7 @@ class ModifyTest extends AbstractTestCase
         $this->assertSame(-24.0 * 60 * 60 * 1000000, $b->diffInMicroseconds($a, false));
     }
 
-    public function testAddRealUnitException()
+    public function testAddRealUnitException(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Invalid unit for real timestamp add/sub: \'foobar\'',
@@ -197,7 +197,7 @@ class ModifyTest extends AbstractTestCase
         (new Carbon('2014-03-30 00:00:00'))->addRealUnit('foobar');
     }
 
-    public function testAddRealMicrosecondWithLowFloatPrecision()
+    public function testAddRealMicrosecondWithLowFloatPrecision(): void
     {
         $precision = ini_set('precision', '9');
 
@@ -208,7 +208,7 @@ class ModifyTest extends AbstractTestCase
         ini_set('precision', $precision);
     }
 
-    public function testNextAndPrevious()
+    public function testNextAndPrevious(): void
     {
         Carbon::setTestNow('2019-06-02 13:27:09.816752');
 

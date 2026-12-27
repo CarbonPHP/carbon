@@ -25,7 +25,7 @@ use Tests\CarbonPeriod\Fixtures\CarbonPeriodFactory;
 
 class GettersTest extends AbstractTestCase
 {
-    public function testGetStartDate()
+    public function testGetStartDate(): void
     {
         $period = CarbonPeriodFactory::withStartIntervalEnd(static::$periodClass);
 
@@ -36,7 +36,7 @@ class GettersTest extends AbstractTestCase
         $this->assertSame('2012-07-01 17:30:00', $date->format('Y-m-d H:i:s'));
     }
 
-    public function testGetEndDate()
+    public function testGetEndDate(): void
     {
         $period = CarbonPeriodFactory::withStartIntervalEnd(static::$periodClass);
 
@@ -47,7 +47,7 @@ class GettersTest extends AbstractTestCase
         $this->assertSame('2012-07-15 11:15:00', $date->format('Y-m-d H:i:s'));
     }
 
-    public function testGetDateInterval()
+    public function testGetDateInterval(): void
     {
         $period = CarbonPeriodFactory::withStartIntervalEnd(static::$periodClass);
 
@@ -58,7 +58,7 @@ class GettersTest extends AbstractTestCase
         $this->assertSame('P3DT5H', $interval->spec());
     }
 
-    public function testGetRecurrences()
+    public function testGetRecurrences(): void
     {
         $periodClass = static::$periodClass;
 
@@ -75,7 +75,7 @@ class GettersTest extends AbstractTestCase
         $this->assertSame(3, $period->get('recurrences'));
     }
 
-    public function testGetDefaultDateInterval()
+    public function testGetDefaultDateInterval(): void
     {
         $periodClass = static::$periodClass;
 
@@ -86,7 +86,7 @@ class GettersTest extends AbstractTestCase
         $this->assertSame('P1D', $period->getDateInterval()->spec());
     }
 
-    public function testModifyStartDate()
+    public function testModifyStartDate(): void
     {
         $period = CarbonPeriodFactory::withStartIntervalEnd(static::$periodClass);
 
@@ -95,7 +95,7 @@ class GettersTest extends AbstractTestCase
         $this->assertSame('2012-07-01', $period->getStartDate()->format('Y-m-d'));
     }
 
-    public function testModifyEndDate()
+    public function testModifyEndDate(): void
     {
         $period = CarbonPeriodFactory::withStartIntervalEnd(static::$periodClass);
 
@@ -104,7 +104,7 @@ class GettersTest extends AbstractTestCase
         $this->assertSame('2012-07-15', $period->getEndDate()->format('Y-m-d'));
     }
 
-    public function testModifyDateInterval()
+    public function testModifyDateInterval(): void
     {
         $period = CarbonPeriodFactory::withStartIntervalEnd(static::$periodClass);
 
@@ -113,7 +113,7 @@ class GettersTest extends AbstractTestCase
         $this->assertSame('P3DT5H', $period->getDateInterval()->spec());
     }
 
-    public function testGetOptions()
+    public function testGetOptions(): void
     {
         $periodClass = static::$periodClass;
 
@@ -142,7 +142,7 @@ class GettersTest extends AbstractTestCase
         }
     }
 
-    public function testOverlaps()
+    public function testOverlaps(): void
     {
         $periodClass = static::$periodClass;
 
@@ -263,7 +263,7 @@ class GettersTest extends AbstractTestCase
         $this->assertFalse($range2->overlaps($range1));
 
         $range1 = $periodClass::create('2019-01-26 10:30:12', CarbonInterval::day(), INF);
-        (function () {
+        (function (): void {
             $this->dateInterval->subDays(1);
         })->call($range1);
         $range2 = $periodClass::create('2999-01-26 10:30:05', '2999-01-26 13:32:12');
@@ -272,7 +272,7 @@ class GettersTest extends AbstractTestCase
         $this->assertFalse($range2->overlaps($range1));
 
         $range1 = $periodClass::create('2019-01-26 10:30:12', CarbonInterval::day(), INF);
-        (function () {
+        (function (): void {
             $this->dateInterval->subDays(1);
         })->call($range1);
         $range2 = $periodClass::create('2018-01-26 10:30:05', '2019-01-26 13:32:12');
@@ -281,7 +281,7 @@ class GettersTest extends AbstractTestCase
         $this->assertTrue($range2->overlaps($range1));
     }
 
-    public function testOverlapsErrorForNullEnd()
+    public function testOverlapsErrorForNullEnd(): void
     {
         $periodClass = static::$periodClass;
 
@@ -293,7 +293,7 @@ class GettersTest extends AbstractTestCase
         $periodClass::create('2019-01-26 10:30:12', null)->overlaps('R2/2019-01-31T10:30:45Z/P2D');
     }
 
-    public function testOverlapsErrorForMaxAttempts()
+    public function testOverlapsErrorForMaxAttempts(): void
     {
         $periodClass = static::$periodClass;
 
@@ -308,7 +308,7 @@ class GettersTest extends AbstractTestCase
         $period->overlaps('R2/2019-01-31T10:30:45Z/P2D');
     }
 
-    public function testOverlapsCalculated()
+    public function testOverlapsCalculated(): void
     {
         $periodClass = static::$periodClass;
 
@@ -320,7 +320,7 @@ class GettersTest extends AbstractTestCase
         $this->assertTrue($periodClass::create('R7/2018-12-31/P1D')->overlaps('R3/2019-01-05/PT3H'));
     }
 
-    public function testOverlapsWithDatesCouple()
+    public function testOverlapsWithDatesCouple(): void
     {
         $periodClass = static::$periodClass;
         $carbonClass = $periodClass === CarbonPeriod::class ? Carbon::class : CarbonImmutable::class;
@@ -343,7 +343,7 @@ class GettersTest extends AbstractTestCase
         $this->assertFalse($periodClass::create('2018-01-26', '2018-02-13')->overlaps(new DateTime('2019-02-15'), new DateTime('2019-04-01')));
     }
 
-    public function testIsStarted()
+    public function testIsStarted(): void
     {
         $periodClass = static::$periodClass;
 
@@ -357,7 +357,7 @@ class GettersTest extends AbstractTestCase
         $this->assertTrue($periodClass::create('2019-08-03 11:47:00', '2019-08-15 11:47:00')->isStarted());
     }
 
-    public function testIsEnded()
+    public function testIsEnded(): void
     {
         $periodClass = static::$periodClass;
 
@@ -372,7 +372,7 @@ class GettersTest extends AbstractTestCase
         $this->assertTrue($periodClass::create('2019-08-02 11:47:00', '2019-08-03 11:47:00')->isEnded());
     }
 
-    public function testIsInProgress()
+    public function testIsInProgress(): void
     {
         $periodClass = static::$periodClass;
 
@@ -387,7 +387,7 @@ class GettersTest extends AbstractTestCase
         $this->assertTrue($periodClass::create('2019-08-01', '2019-08-15')->isInProgress());
     }
 
-    public function testIsset()
+    public function testIsset(): void
     {
         $periodClass = static::$periodClass;
 
@@ -395,7 +395,7 @@ class GettersTest extends AbstractTestCase
         $this->assertFalse(isset($periodClass::create('2019-08-01', '2019-08-15')->middleDate));
     }
 
-    public function testMagicGet()
+    public function testMagicGet(): void
     {
         $periodClass = static::$periodClass;
 
@@ -413,7 +413,7 @@ class GettersTest extends AbstractTestCase
         );
     }
 
-    public function testGet()
+    public function testGet(): void
     {
         $periodClass = static::$periodClass;
 
@@ -423,7 +423,7 @@ class GettersTest extends AbstractTestCase
         );
     }
 
-    public function testUnknownGetter()
+    public function testUnknownGetter(): void
     {
         $periodClass = static::$periodClass;
         $this->expectExceptionObject(new UnknownGetterException('middle'));
@@ -431,7 +431,7 @@ class GettersTest extends AbstractTestCase
         $periodClass::create('2019-08-01', '2019-08-15')->get('middle');
     }
 
-    public function testGetEnd()
+    public function testGetEnd(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2024-09-01/3 days/2024-09-30');
@@ -440,7 +440,7 @@ class GettersTest extends AbstractTestCase
         $this->assertSame('2024-09-30 00:00:00', $period->endDate->format('Y-m-d H:i:s'));
     }
 
-    public function testEndPropertySyncsAfterSetEndDate()
+    public function testEndPropertySyncsAfterSetEndDate(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2024-09-01/3 days/2024-09-30');
@@ -452,7 +452,7 @@ class GettersTest extends AbstractTestCase
         $this->assertSame('2026-03-01 00:00:00', $period2->end->format('Y-m-d H:i:s'));
     }
 
-    public function testGetCurrent()
+    public function testGetCurrent(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2024-09-01/3 days/2024-09-30');
@@ -464,7 +464,7 @@ class GettersTest extends AbstractTestCase
         $this->assertSame('2024-09-04 00:00:00', $period->get('current')->format('Y-m-d H:i:s'));
     }
 
-    public function testGetInclude()
+    public function testGetInclude(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2024-09-01/3 days/2024-09-30');

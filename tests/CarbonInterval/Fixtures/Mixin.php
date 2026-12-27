@@ -23,7 +23,7 @@ class Mixin
     {
         $mixin = $this;
 
-        return function ($factor) use ($mixin) {
+        return function ($factor) use ($mixin): void {
             $mixin->factor = $factor;
         };
     }

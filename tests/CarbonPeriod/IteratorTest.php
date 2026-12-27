@@ -26,7 +26,7 @@ class IteratorTest extends AbstractTestCase
 {
     protected $iterationLimit = 100;
 
-    public function testKeyAndCurrentAreCorrectlyInstantiated()
+    public function testKeyAndCurrentAreCorrectlyInstantiated(): void
     {
         $period = CarbonPeriodFactory::withEvenDaysFilter(static::$periodClass);
 
@@ -36,14 +36,14 @@ class IteratorTest extends AbstractTestCase
         $this->assertTrue($period->valid());
     }
 
-    public function testValidIsCorrectlyInstantiated()
+    public function testValidIsCorrectlyInstantiated(): void
     {
         $period = CarbonPeriodFactory::withEvenDaysFilter(static::$periodClass);
 
         $this->assertTrue($period->valid());
     }
 
-    public function testCurrentIsAlwaysCarbonInstance()
+    public function testCurrentIsAlwaysCarbonInstance(): void
     {
         $period = CarbonPeriodFactory::withEvenDaysFilter(static::$periodClass);
 
@@ -57,7 +57,7 @@ class IteratorTest extends AbstractTestCase
         }
     }
 
-    public function testKeysAreSequential()
+    public function testKeysAreSequential(): void
     {
         $keys = [];
 
@@ -71,7 +71,7 @@ class IteratorTest extends AbstractTestCase
         $this->assertSame(array_keys($keys), $keys);
     }
 
-    public function testElementsInLoopAreAlwaysValid()
+    public function testElementsInLoopAreAlwaysValid(): void
     {
         $period = CarbonPeriodFactory::withEvenDaysFilter(static::$periodClass);
 
@@ -80,7 +80,7 @@ class IteratorTest extends AbstractTestCase
         }
     }
 
-    public function testKeyAndCurrentAreCorrectlyIterated()
+    public function testKeyAndCurrentAreCorrectlyIterated(): void
     {
         $period = CarbonPeriodFactory::withEvenDaysFilter(static::$periodClass);
 
@@ -91,7 +91,7 @@ class IteratorTest extends AbstractTestCase
         $this->assertTrue($period->valid());
     }
 
-    public function testKeyAndCurrentAreCorrectlyRewound()
+    public function testKeyAndCurrentAreCorrectlyRewound(): void
     {
         $period = CarbonPeriodFactory::withEvenDaysFilter(static::$periodClass);
 
@@ -103,7 +103,7 @@ class IteratorTest extends AbstractTestCase
         $this->assertTrue($period->valid());
     }
 
-    public function testKeyAndCurrentAreNullAfterIteration()
+    public function testKeyAndCurrentAreNullAfterIteration(): void
     {
         $period = CarbonPeriodFactory::withEvenDaysFilter(static::$periodClass);
 
@@ -117,7 +117,7 @@ class IteratorTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForIterateBackwardsArguments')]
-    public function testIterateBackwards(array $arguments, array $expected)
+    public function testIterateBackwards(array $arguments, array $expected): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create(...$arguments);
@@ -157,7 +157,7 @@ class IteratorTest extends AbstractTestCase
         ];
     }
 
-    public function testChangingParametersShouldNotCauseInfiniteLoop()
+    public function testChangingParametersShouldNotCauseInfiniteLoop(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create()
@@ -193,7 +193,7 @@ class IteratorTest extends AbstractTestCase
         $this->assertLessThan($this->iterationLimit, $counter, 'Changing parameters during the iteration caused an infinite loop.');
     }
 
-    public function testChangeEndDateDuringIteration()
+    public function testChangeEndDateDuringIteration(): void
     {
         $period = CarbonPeriodFactory::withEvenDaysFilter(static::$periodClass);
 
@@ -222,7 +222,7 @@ class IteratorTest extends AbstractTestCase
         );
     }
 
-    public function testKeepIncreasingRecurrencesDuringIteration()
+    public function testKeepIncreasingRecurrencesDuringIteration(): void
     {
         $period = new CarbonPeriod('2012-07-01', $recurrences = 1);
 
@@ -251,7 +251,7 @@ class IteratorTest extends AbstractTestCase
         );
     }
 
-    public function testChangeStartDateDuringIteration()
+    public function testChangeStartDateDuringIteration(): void
     {
         $period = new CarbonPeriod('2012-07-01', '2012-07-04');
 
@@ -283,7 +283,7 @@ class IteratorTest extends AbstractTestCase
         );
     }
 
-    public function testChangeDateIntervalDuringIteration()
+    public function testChangeDateIntervalDuringIteration(): void
     {
         $period = new CarbonPeriod('2012-07-01', 3);
 
@@ -310,7 +310,7 @@ class IteratorTest extends AbstractTestCase
         );
     }
 
-    public function testValidateOncePerIteration()
+    public function testValidateOncePerIteration(): void
     {
         $period = CarbonPeriodFactory::withCounter(static::$periodClass, $counter);
 
@@ -328,7 +328,7 @@ class IteratorTest extends AbstractTestCase
         $this->assertSame(2, $counter);
     }
 
-    public function testInvalidateCurrentAfterChangingParameters()
+    public function testInvalidateCurrentAfterChangingParameters(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2012-10-01');
@@ -340,7 +340,7 @@ class IteratorTest extends AbstractTestCase
         $this->assertNull($period->current());
     }
 
-    public function testTraversePeriodDynamically()
+    public function testTraversePeriodDynamically(): void
     {
         $period = CarbonPeriodFactory::withEvenDaysFilter(static::$periodClass);
 
@@ -362,7 +362,7 @@ class IteratorTest extends AbstractTestCase
         );
     }
 
-    public function testExtendCompletedIteration()
+    public function testExtendCompletedIteration(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2018-10-10', '2018-10-11');
@@ -389,7 +389,7 @@ class IteratorTest extends AbstractTestCase
         );
     }
 
-    public function testRevalidateCurrentAfterChangeOfParameters()
+    public function testRevalidateCurrentAfterChangeOfParameters(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create()->setStartDate($start = new Carbon('2018-10-28'));
@@ -406,7 +406,7 @@ class IteratorTest extends AbstractTestCase
         $this->assertNotSame($start, $period->current());
     }
 
-    public function testRevalidateCurrentAfterEndOfIteration()
+    public function testRevalidateCurrentAfterEndOfIteration(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create()->setStartDate($start = new Carbon('2018-10-28'));
@@ -421,7 +421,7 @@ class IteratorTest extends AbstractTestCase
         $this->assertNotSame($start, $period->current());
     }
 
-    public function testChangeStartDateBeforeIteration()
+    public function testChangeStartDateBeforeIteration(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create(new Carbon('2018-10-05'), 3)
@@ -431,7 +431,7 @@ class IteratorTest extends AbstractTestCase
         $this->assertEquals(new Carbon('2018-10-14'), $period->current());
     }
 
-    public function testChangeStartDateAfterStartedIteration()
+    public function testChangeStartDateAfterStartedIteration(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create(new Carbon('2018-10-05'), 3);
@@ -444,7 +444,7 @@ class IteratorTest extends AbstractTestCase
         $this->assertEquals($current, $period->current());
     }
 
-    public function testInvertDateIntervalDuringIteration()
+    public function testInvertDateIntervalDuringIteration(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass('2018-04-11', 5);
@@ -465,7 +465,7 @@ class IteratorTest extends AbstractTestCase
         );
     }
 
-    public function testManualIteration()
+    public function testManualIteration(): void
     {
         $period = CarbonPeriodFactory::withStackFilter(static::$periodClass);
         $period->rewind();
@@ -481,7 +481,7 @@ class IteratorTest extends AbstractTestCase
         $this->assertSame('01-01, 01-03', $str);
     }
 
-    public function testSkip()
+    public function testSkip(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2018-05-30', '2018-07-13');
@@ -531,7 +531,7 @@ class IteratorTest extends AbstractTestCase
         $this->assertFalse($period->skip(7));
     }
 
-    public function testLocale()
+    public function testLocale(): void
     {
         /** @var CarbonPeriod $period */
         $period = CarbonPeriodFactory::withStackFilter(static::$periodClass)->locale('de');
@@ -548,7 +548,7 @@ class IteratorTest extends AbstractTestCase
         $this->assertSame('Januar Montag, Januar Mittwoch', $str);
     }
 
-    public function testTimezone()
+    public function testTimezone(): void
     {
         $period = CarbonPeriodFactory::withStackFilter(static::$periodClass)->shiftTimezone('America/Toronto');
         $str = null;
@@ -562,7 +562,7 @@ class IteratorTest extends AbstractTestCase
         $this->assertSame('00 America/Toronto', $str);
     }
 
-    public function testDynamicStep()
+    public function testDynamicStep(): void
     {
         $startDate = Carbon::create('2024-09-5')->startOfDay();
         $endDate = Carbon::create('2024-09-12')->startOfDay();
@@ -589,7 +589,7 @@ class IteratorTest extends AbstractTestCase
         ], $dates);
     }
 
-    public function testReverseOrderWithDynamicStep()
+    public function testReverseOrderWithDynamicStep(): void
     {
         $startDate = Carbon::create('2024-09-12')->startOfDay();
         $endDate = Carbon::create('2024-09-5')->startOfDay();
@@ -616,7 +616,7 @@ class IteratorTest extends AbstractTestCase
         ], $dates);
     }
 
-    public function testBackAndForthWithRecurrences()
+    public function testBackAndForthWithRecurrences(): void
     {
         $period = CarbonPeriod::create('2025-06-01', 14);
 
@@ -653,7 +653,7 @@ class IteratorTest extends AbstractTestCase
         ], $dates);
     }
 
-    public function testInvertWithEndDate()
+    public function testInvertWithEndDate(): void
     {
         $period = CarbonPeriod::create('2025-06-01', '2025-06-10');
 

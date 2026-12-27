@@ -44,7 +44,7 @@ class ServiceProviderTest extends TestCase
     }
 
     #[DataProvider('dataForDispatchers')]
-    public function testBoot(EventDispatcherBase $dispatcher)
+    public function testBoot(EventDispatcherBase $dispatcher): void
     {
         // Reset language
         Carbon::setLocale('en');
@@ -100,7 +100,7 @@ class ServiceProviderTest extends TestCase
         $this->assertNull($service->boot());
     }
 
-    public function testListenerWithoutLocaleUpdatedClass()
+    public function testListenerWithoutLocaleUpdatedClass(): void
     {
         if (class_exists('Illuminate\Foundation\Events\LocaleUpdated')) {
             $this->markTestSkipped('This test cannot be run with Laravel 5.5 classes available via autoload.');
@@ -133,7 +133,7 @@ class ServiceProviderTest extends TestCase
         $this->assertSame('en', CarbonInterval::getFallbackLocale());
     }
 
-    public function testListenerWithLocaleUpdatedClass()
+    public function testListenerWithLocaleUpdatedClass(): void
     {
         if (!class_exists('Illuminate\Foundation\Events\LocaleUpdated')) {
             eval('namespace Illuminate\Foundation\Events; class LocaleUpdated {}');
@@ -196,7 +196,7 @@ class ServiceProviderTest extends TestCase
         $this->assertSame('ckb', Carbon::getFallbackLocale());
     }
 
-    public function testUpdateLocale()
+    public function testUpdateLocale(): void
     {
         if (class_exists('Illuminate\Support\Carbon')) {
             $this->markTestSkipped('This test cannot be run with Laravel 5.5 classes available via autoload.');

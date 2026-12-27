@@ -23,7 +23,7 @@ use Tests\AbstractTestCase;
 class ParseFromLocaleTest extends AbstractTestCase
 {
     #[DataProvider('dataForValidStrings')]
-    public function testReturnsInterval(string $string, string $locale, CarbonInterval $expected)
+    public function testReturnsInterval(string $string, string $locale, CarbonInterval $expected): void
     {
         $result = CarbonInterval::parseFromLocale($string, $locale);
 
@@ -123,7 +123,7 @@ class ParseFromLocaleTest extends AbstractTestCase
     #[TestWith(['1q', '1q', 'en'])]
     #[TestWith(['about 12..14m', '12..', 'en'])]
     #[TestWith(['4h 13', '13', 'en'])]
-    public function testThrowsExceptionForUnknownValues(string $string, string $part, string $locale)
+    public function testThrowsExceptionForUnknownValues(string $string, string $part, string $locale): void
     {
         $message = null;
 

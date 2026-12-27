@@ -18,7 +18,7 @@ use Tests\AbstractTestCase;
 
 class DynamicIntervalTest extends AbstractTestCase
 {
-    public function testDynamicIntervalInPeriod()
+    public function testDynamicIntervalInPeriod(): void
     {
         $periodClass = static::$periodClass;
         $weekDayStep = function (Carbon $date, bool $negated = false): Carbon {

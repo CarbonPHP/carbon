@@ -35,7 +35,7 @@ class CascadeTest extends AbstractTestCase
     #[TestWith(['1276d', 'P3Y9M16D'])]
     #[TestWith(['47d 14h', 'P1M19DT14H'])]
     #[TestWith(['2y 123mo 5w 6d 47h 160m 217s', 'P12Y4M15DT1H43M37S'])]
-    public function testCascadesOverflowedValues($spec, $expected)
+    public function testCascadesOverflowedValues($spec, $expected): void
     {
         $interval = CarbonInterval::fromString($spec)->cascade();
         $this->assertIntervalSpec($interval, $expected);
@@ -45,7 +45,7 @@ class CascadeTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForMixedSignsIntervalSpecs')]
-    public function testMixedSignsCascadesOverflowedValues($units, $expected, $expectingInversion)
+    public function testMixedSignsCascadesOverflowedValues($units, $expected, $expectingInversion): void
     {
         $interval = new CarbonInterval(0);
         foreach ($units as $unit => $value) {
@@ -195,7 +195,7 @@ class CascadeTest extends AbstractTestCase
         ];
     }
 
-    public function testCascadesWithMicroseconds()
+    public function testCascadesWithMicroseconds(): void
     {
         $interval = CarbonInterval::fromString('1040ms 3012µs')->cascade();
 
@@ -209,7 +209,7 @@ class CascadeTest extends AbstractTestCase
     #[TestWith(['1276d', '255w 1d'])]
     #[TestWith(['47d 14h', '9w 3d 6h'])]
     #[TestWith(['2y 123mo 5w 6d 47h 160m 217s', '2yrs 123mos 7w 2d 1h 43m 37s'])]
-    public function testCustomCascadesOverflowedValues($spec, $expected)
+    public function testCustomCascadesOverflowedValues($spec, $expected): void
     {
         $cascades = CarbonInterval::getCascadeFactors();
         CarbonInterval::setCascadeFactors([
@@ -229,7 +229,7 @@ class CascadeTest extends AbstractTestCase
     #[TestWith(['1276d', '255 weeks 1 day'])]
     #[TestWith(['47d 14h', '9 weeks 3 days 6 hours'])]
     #[TestWith(['2y 123mo 5w 6d 47h 160m 217s', '2 years 123 months 7 weeks 2 days 1 hour 43 minutes 37 seconds'])]
-    public function testCustomCascadesOverflowedValuesLongFormat($spec, $expected)
+    public function testCustomCascadesOverflowedValuesLongFormat($spec, $expected): void
     {
         $cascades = CarbonInterval::getCascadeFactors();
         CarbonInterval::setCascadeFactors([
@@ -244,7 +244,7 @@ class CascadeTest extends AbstractTestCase
         $this->assertSame($expected, $actual);
     }
 
-    public function testMultipleAdd()
+    public function testMultipleAdd(): void
     {
         $cascades = CarbonInterval::getCascadeFactors();
         CarbonInterval::setCascadeFactors([
@@ -262,7 +262,7 @@ class CascadeTest extends AbstractTestCase
         $this->assertSame('1w 4h', $actual);
     }
 
-    public function testFactorsGroups()
+    public function testFactorsGroups(): void
     {
         $cascades = CarbonInterval::getCascadeFactors();
         CarbonInterval::setCascadeFactors([
@@ -279,7 +279,7 @@ class CascadeTest extends AbstractTestCase
         $this->assertSame('1w 4d 14h 20m', $actual);
     }
 
-    public function testGetFactor()
+    public function testGetFactor(): void
     {
         $this->assertSame(28, CarbonInterval::getFactor('day', 'months'));
         $this->assertSame(28, CarbonInterval::getFactor('day', 'month'));
@@ -288,7 +288,7 @@ class CascadeTest extends AbstractTestCase
         $this->assertSame(28, CarbonInterval::getFactor('dayz', 'months'));
     }
 
-    public function testComplexInterval()
+    public function testComplexInterval(): void
     {
         $interval = CarbonInterval::create(0);
         $this->assertFalse($interval->hasNegativeValues());

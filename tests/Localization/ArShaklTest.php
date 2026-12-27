@@ -230,7 +230,7 @@ class ArShaklTest extends LocalizationTestCase
         'يَوْم 3 سَاعَات',
     ];
 
-    public function testSubSecondUnits()
+    public function testSubSecondUnits(): void
     {
         foreach ([
             1 => 'مِلِّي ثَانِيَة',

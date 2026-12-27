@@ -24,7 +24,7 @@ use Tests\AbstractTestCase;
 class TotalTest extends AbstractTestCase
 {
     #[DataProvider('dataForIntervalSpecs')]
-    public function testReturnsTotalValue($spec, $unit, $expected)
+    public function testReturnsTotalValue($spec, $unit, $expected): void
     {
         $this->assertSame(
             (float) $expected,
@@ -53,7 +53,7 @@ class TotalTest extends AbstractTestCase
         yield ['35mo',               'years',   35 / 12];
     }
 
-    public function testThrowsExceptionForInvalidUnits()
+    public function testThrowsExceptionForInvalidUnits(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Unknown unit \'foo\'.',
@@ -62,7 +62,7 @@ class TotalTest extends AbstractTestCase
         CarbonInterval::create()->total('foo');
     }
 
-    public function testGetTotalsViaGetters()
+    public function testGetTotalsViaGetters(): void
     {
         $interval = CarbonInterval::create(0, 0, 0, 0, 150, 0, 0);
 
@@ -95,7 +95,7 @@ class TotalTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForNegativeIntervals')]
-    public function testGetNegativeTotalsViaGetters($factor, $interval)
+    public function testGetNegativeTotalsViaGetters($factor, $interval): void
     {
         $this->assertSame($factor * 150.0 * 60 * 60 * 1000 * 1000, $interval->totalMicroseconds);
         $this->assertSame($factor * 150.0 * 60 * 60 * 1000, $interval->totalMilliseconds);
@@ -108,7 +108,7 @@ class TotalTest extends AbstractTestCase
         $this->assertSame($factor * 150.0 / 24 / 7 / 4 / 12, $interval->totalYears);
     }
 
-    public function testTotalsWithCustomFactors()
+    public function testTotalsWithCustomFactors(): void
     {
         $factors = CarbonInterval::getCascadeFactors();
         CarbonInterval::setCascadeFactors([
@@ -125,7 +125,7 @@ class TotalTest extends AbstractTestCase
         CarbonInterval::setCascadeFactors($factors);
     }
 
-    public function testFloatHoursFactors()
+    public function testFloatHoursFactors(): void
     {
         $factors = CarbonInterval::getCascadeFactors();
         CarbonInterval::setCascadeFactors([
@@ -143,7 +143,7 @@ class TotalTest extends AbstractTestCase
         CarbonInterval::setCascadeFactors($factors);
     }
 
-    public function testFloatDaysFactors()
+    public function testFloatDaysFactors(): void
     {
         $factors = CarbonInterval::getCascadeFactors();
         CarbonInterval::setCascadeFactors([
@@ -161,7 +161,7 @@ class TotalTest extends AbstractTestCase
         CarbonInterval::setCascadeFactors($factors);
     }
 
-    public function testFloatInMultipleFactors()
+    public function testFloatInMultipleFactors(): void
     {
         $factors = CarbonInterval::getCascadeFactors();
         CarbonInterval::setCascadeFactors([
@@ -191,7 +191,7 @@ class TotalTest extends AbstractTestCase
         CarbonInterval::setCascadeFactors($factors);
     }
 
-    public function testGetTotalsViaGettersWithCustomFactors()
+    public function testGetTotalsViaGettersWithCustomFactors(): void
     {
         $cascades = CarbonInterval::getCascadeFactors();
         CarbonInterval::setCascadeFactors([
@@ -233,7 +233,7 @@ class TotalTest extends AbstractTestCase
         $this->assertSame('Unit years have no configuration to get total from other units.', $yearsError);
     }
 
-    public function testGetTotalsViaGettersWithFalseFactor()
+    public function testGetTotalsViaGettersWithFalseFactor(): void
     {
         $cascades = CarbonInterval::getCascadeFactors();
         CarbonInterval::setCascadeFactors([
@@ -260,7 +260,7 @@ class TotalTest extends AbstractTestCase
         $this->assertSame(1146.0 / 30 / 12, $totalYears);
     }
 
-    public function testMicrosecondsInterval()
+    public function testMicrosecondsInterval(): void
     {
         $interval = CarbonInterval::milliseconds(500);
 
@@ -277,12 +277,12 @@ class TotalTest extends AbstractTestCase
         $this->assertSame(1 / 6, $interval->totalHours);
     }
 
-    public function testWithDiffInterval()
+    public function testWithDiffInterval(): void
     {
         $this->assertSame(51.0, Carbon::parse('2020-08-10')->diff('2020-09-30')->totalDays);
     }
 
-    public function testAlterationAfterDiff()
+    public function testAlterationAfterDiff(): void
     {
         $t1 = Carbon::now();
         $t2 = $t1->copy()->addMinutes(2);
@@ -293,7 +293,7 @@ class TotalTest extends AbstractTestCase
         $this->assertSame(130.0, $p->totalSeconds);
     }
 
-    public function testAbsoluteDiff()
+    public function testAbsoluteDiff(): void
     {
         Carbon::setTestNowAndTimezone(new DateTimeImmutable('now UTC'));
 

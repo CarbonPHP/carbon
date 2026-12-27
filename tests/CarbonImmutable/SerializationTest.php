@@ -43,14 +43,14 @@ class SerializationTest extends AbstractTestCase
         return preg_replace('/s:\d+:"[^"]*dumpDateProperties"/', 's:18:"dumpDateProperties"', $serialization);
     }
 
-    public function testSerialize()
+    public function testSerialize(): void
     {
         $dt = Carbon::create(2016, 2, 1, 13, 20, 25);
         $this->assertSame($this->serialized, $this->cleanSerialization($dt->serialize()));
         $this->assertSame($this->serialized, $this->cleanSerialization(serialize($dt)));
     }
 
-    public function testFromUnserialized()
+    public function testFromUnserialized(): void
     {
         $dt = Carbon::fromSerialized($this->serialized);
         $this->assertCarbon($dt, 2016, 2, 1, 13, 20, 25);
@@ -65,7 +65,7 @@ class SerializationTest extends AbstractTestCase
         $this->assertSame('America/Toronto', $timezone->getName());
     }
 
-    public function testSerialization()
+    public function testSerialization(): void
     {
         $this->assertEquals(Carbon::now(), unserialize(serialize(Carbon::now())));
     }
@@ -82,7 +82,7 @@ class SerializationTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForTestFromUnserializedWithInvalidValue')]
-    public function testFromUnserializedWithInvalidValue(mixed $value)
+    public function testFromUnserializedWithInvalidValue(mixed $value): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             "Invalid serialized value: $value",
@@ -91,7 +91,7 @@ class SerializationTest extends AbstractTestCase
         Carbon::fromSerialized($value);
     }
 
-    public function testDateSerializationReflectionCompatibility()
+    public function testDateSerializationReflectionCompatibility(): void
     {
         $tz = $this->firstValidTimezoneAmong(['America/Los_Angeles', 'US/Pacific'])->getName();
 
@@ -130,7 +130,7 @@ class SerializationTest extends AbstractTestCase
             $properties[$property->getName()] = $property;
         }
 
-        $setValue = function ($key, $value) use (&$properties, &$target) {
+        $setValue = function ($key, $value) use (&$properties, &$target): void {
             if (isset($properties[$key])) {
                 $properties[$key]->setValue($target, $value);
 

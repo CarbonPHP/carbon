@@ -272,7 +272,7 @@ abstract class AbstractTestCase extends TestCase
 
     public function withErrorAsException(Closure $func): void
     {
-        $previous = set_error_handler(static function (int $code, string $message, string $file, int $line) {
+        $previous = set_error_handler(static function (int $code, string $message, string $file, int $line): void {
             throw new ErrorException($message, $code, $code, $file, $line);
         });
 

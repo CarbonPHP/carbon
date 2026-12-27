@@ -20,7 +20,7 @@ use Throwable;
 
 class GenericMacroTest extends AbstractTestCaseWithOldNow
 {
-    public function testGenericMacro()
+    public function testGenericMacro(): void
     {
         Carbon::genericMacro(function ($method) {
             $time = preg_replace('/[A-Z]/', ' $0', $method);
@@ -63,7 +63,7 @@ class GenericMacroTest extends AbstractTestCaseWithOldNow
         $this->assertSame('Method barBiz does not exist.', $message);
     }
 
-    public function testGenericMacroPriority()
+    public function testGenericMacroPriority(): void
     {
         Carbon::genericMacro(function ($method) {
             if (!str_starts_with($method, 'myPrefix')) {
@@ -99,7 +99,7 @@ class GenericMacroTest extends AbstractTestCaseWithOldNow
         $this->assertSame('myPrefixFooBar', Carbon::myPrefixFooBar());
     }
 
-    public function testLocalGenericMacroPriority()
+    public function testLocalGenericMacroPriority(): void
     {
         Carbon::genericMacro(function ($method) {
             if (!str_starts_with($method, 'mlp')) {

@@ -435,7 +435,7 @@ class FyNlTest extends LocalizationTestCase
         '1 d. 3 o.',
     ];
 
-    public function testShortDayNames()
+    public function testShortDayNames(): void
     {
         $days = array_map(static fn (int $day) => Carbon::parse('2026-01-04')->locale('fy_NL')->addDays($day), range(0, 6));
 

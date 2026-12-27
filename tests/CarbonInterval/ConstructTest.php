@@ -25,7 +25,7 @@ use Tests\AbstractTestCase;
 
 class ConstructTest extends AbstractTestCase
 {
-    public function testInheritedConstruct()
+    public function testInheritedConstruct(): void
     {
         /** @phpstan-var CarbonInterval $ci */
         $ci = CarbonInterval::createFromDateString('1 hour');
@@ -66,7 +66,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertSame(0, $ci->invert);
     }
 
-    public function testConstructWithDateInterval()
+    public function testConstructWithDateInterval(): void
     {
         $month = (PHP_VERSION_ID === 8_03_20) ? 6 : -6; // PHP 8.3.20 triggers segfault with negative or zero values
         $ci = new CarbonInterval(new DateInterval('P1Y2M3D'));
@@ -81,14 +81,14 @@ class ConstructTest extends AbstractTestCase
         $this->assertSame(1, $ci->invert);
     }
 
-    public function testDefaults()
+    public function testDefaults(): void
     {
         $ci = new CarbonInterval();
         $this->assertInstanceOfCarbonInterval($ci);
         $this->assertCarbonInterval($ci, 0, 0, 0, 0, 0, 0);
     }
 
-    public function testNulls()
+    public function testNulls(): void
     {
         $ci = new CarbonInterval(null, null, null, null, null, null);
         $this->assertCarbonInterval($ci, 0, 0, 0, 0, 0, 0);
@@ -97,7 +97,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertCarbonInterval($ci, 0, 0, 0, 0, 0, 0);
     }
 
-    public function testZeroes()
+    public function testZeroes(): void
     {
         $ci = new CarbonInterval(0, 0, 0, 0, 0, 0);
         $this->assertCarbonInterval($ci, 0, 0, 0, 0, 0, 0);
@@ -107,14 +107,14 @@ class ConstructTest extends AbstractTestCase
         $this->assertCarbonInterval($ci, 0, 0, 0, 0, 0, 0);
     }
 
-    public function testZeroesChained()
+    public function testZeroesChained(): void
     {
         $ci = CarbonInterval::days(0)->week(0)->minutes(0);
         $this->assertInstanceOfCarbonInterval($ci);
         $this->assertCarbonInterval($ci, 0, 0, 0, 0, 0, 0);
     }
 
-    public function testYears()
+    public function testYears(): void
     {
         $ci = new CarbonInterval(1);
         $this->assertInstanceOfCarbonInterval($ci);
@@ -133,7 +133,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertCarbonInterval($ci, 3, 0, 0, 0, 0, 0);
     }
 
-    public function testMonths()
+    public function testMonths(): void
     {
         $ci = new CarbonInterval(0, 1);
         $this->assertInstanceOfCarbonInterval($ci);
@@ -152,7 +152,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertCarbonInterval($ci, 0, 3, 0, 0, 0, 0);
     }
 
-    public function testWeeks()
+    public function testWeeks(): void
     {
         $ci = new CarbonInterval(0, 0, 1);
         $this->assertInstanceOfCarbonInterval($ci);
@@ -171,7 +171,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertCarbonInterval($ci, 0, 0, 21, 0, 0, 0);
     }
 
-    public function testDays()
+    public function testDays(): void
     {
         $ci = new CarbonInterval(0, 0, 0, 1);
         $this->assertInstanceOfCarbonInterval($ci);
@@ -194,7 +194,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertCarbonInterval($ci, 0, 0, 3, 0, 0, 0);
     }
 
-    public function testHours()
+    public function testHours(): void
     {
         $ci = new CarbonInterval(0, 0, 0, 0, 1);
         $this->assertInstanceOfCarbonInterval($ci);
@@ -213,7 +213,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertCarbonInterval($ci, 0, 0, 0, 3, 0, 0);
     }
 
-    public function testMinutes()
+    public function testMinutes(): void
     {
         $ci = new CarbonInterval(0, 0, 0, 0, 0, 1);
         $this->assertInstanceOfCarbonInterval($ci);
@@ -232,7 +232,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertCarbonInterval($ci, 0, 0, 0, 0, 3, 0);
     }
 
-    public function testSeconds()
+    public function testSeconds(): void
     {
         $ci = new CarbonInterval(0, 0, 0, 0, 0, 0, 1);
         $this->assertInstanceOfCarbonInterval($ci);
@@ -251,7 +251,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertCarbonInterval($ci, 0, 0, 0, 0, 0, 3);
     }
 
-    public function testMilliseconds()
+    public function testMilliseconds(): void
     {
         $ci = CarbonInterval::milliseconds(2);
         $this->assertInstanceOfCarbonInterval($ci);
@@ -264,7 +264,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertSame(1, $ci->milliseconds);
     }
 
-    public function testMicroseconds()
+    public function testMicroseconds(): void
     {
         $ci = CarbonInterval::microseconds(2);
         $this->assertInstanceOfCarbonInterval($ci);
@@ -277,7 +277,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertSame(1, $ci->microseconds);
     }
 
-    public function testConstructPreservesMicrosecondPrecision()
+    public function testConstructPreservesMicrosecondPrecision(): void
     {
         $this->assertSame('249', CarbonInterval::microseconds(249)->format('%f'));
         $this->assertSame('-249', CarbonInterval::microseconds(-249)->format('%f'));
@@ -286,28 +286,28 @@ class ConstructTest extends AbstractTestCase
         $this->assertSame('249', CarbonInterval::microseconds(249.5)->format('%f'));
     }
 
-    public function testYearsAndHours()
+    public function testYearsAndHours(): void
     {
         $ci = new CarbonInterval(5, 0, 0, 0, 3, 0, 0);
         $this->assertInstanceOfCarbonInterval($ci);
         $this->assertCarbonInterval($ci, 5, 0, 0, 3, 0, 0);
     }
 
-    public function testAll()
+    public function testAll(): void
     {
         $ci = new CarbonInterval(5, 6, 2, 5, 9, 10, 11);
         $this->assertInstanceOfCarbonInterval($ci);
         $this->assertCarbonInterval($ci, 5, 6, 19, 9, 10, 11);
     }
 
-    public function testAllWithCreate()
+    public function testAllWithCreate(): void
     {
         $ci = CarbonInterval::create(5, 6, 2, 5, 9, 10, 11);
         $this->assertInstanceOfCarbonInterval($ci);
         $this->assertCarbonInterval($ci, 5, 6, 19, 9, 10, 11);
     }
 
-    public function testInstance()
+    public function testInstance(): void
     {
         $ci = CarbonInterval::instance(new DateInterval('P2Y1M5DT22H33M44S'));
         $this->assertInstanceOfCarbonInterval($ci);
@@ -315,7 +315,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertFalse($ci->days);
     }
 
-    public function testCopyPreservesMicrosecondPrecision()
+    public function testCopyPreservesMicrosecondPrecision(): void
     {
         $native = DateInterval::createFromDateString('249 microseconds');
 
@@ -326,14 +326,14 @@ class ConstructTest extends AbstractTestCase
         $this->assertSame('249', CarbonInterval::microseconds(249)->toDateInterval()->format('%f'));
     }
 
-    public function testInstanceWithSkipCopy()
+    public function testInstanceWithSkipCopy(): void
     {
         $ci = CarbonInterval::instance(new DateInterval('P2Y1M5DT22H33M44S'));
         $copy = CarbonInterval::instance($ci, [], true);
         $this->assertSame($ci, $copy);
     }
 
-    public function testInstanceWithNegativeDateInterval()
+    public function testInstanceWithNegativeDateInterval(): void
     {
         $di = new DateInterval('P2Y1M5DT22H33M44S');
         $di->invert = 1;
@@ -344,7 +344,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertSame(1, $ci->invert);
     }
 
-    public function testInstanceWithDays()
+    public function testInstanceWithDays(): void
     {
         $expectedDiff = PHP_VERSION_ID < 8_02_00 ? false : 21;
         $diff = Carbon::now()->diffAsDateInterval(Carbon::now()->addWeeks(3));
@@ -367,7 +367,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertSame($expectedDiff, $ci->toDateInterval()->days);
     }
 
-    public function testInstanceWithoutDays()
+    public function testInstanceWithoutDays(): void
     {
         $ci = CarbonInterval::fromString('1 day 3 hours');
         $this->assertCarbonInterval($ci, 0, 0, 1, 3, 0, 0);
@@ -383,7 +383,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertFalse($ci3->toDateInterval()->days);
     }
 
-    public function testCopy()
+    public function testCopy(): void
     {
         $one = CarbonInterval::days(10);
         $two = $one->hours(6)->copy()->hours(3);
@@ -391,7 +391,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertCarbonInterval($two, 0, 0, 10, 3, 0, 0);
     }
 
-    public function testMake()
+    public function testMake(): void
     {
         $this->assertCarbonInterval(CarbonInterval::make(3, 'hours'), 0, 0, 0, 3, 0, 0);
         $this->assertCarbonInterval(CarbonInterval::make('3 hours 30 m'), 0, 0, 0, 3, 30, 0);
@@ -413,7 +413,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertSame(3000.0, CarbonInterval::make('3 millennia')->totalYears);
     }
 
-    public function testMakeBareUnitNames()
+    public function testMakeBareUnitNames(): void
     {
         $this->assertCarbonInterval(CarbonInterval::make('year'), 1, 0, 0, 0, 0, 0);
         $this->assertCarbonInterval(CarbonInterval::make('months'), 0, 1, 0, 0, 0, 0);
@@ -431,14 +431,14 @@ class ConstructTest extends AbstractTestCase
         $this->assertSame(1000.0, CarbonInterval::make('millennium')->totalYears);
     }
 
-    public function testBadFormats()
+    public function testBadFormats(): void
     {
         $this->expectExceptionObject(new Exception('PT1999999999999.5.5H+85M'));
 
         CarbonInterval::create('PT1999999999999.5.5H+85M');
     }
 
-    public function testOutOfRange()
+    public function testOutOfRange(): void
     {
         $this->expectExceptionObject(new OutOfRangeException(
             'hour',
@@ -450,7 +450,7 @@ class ConstructTest extends AbstractTestCase
         CarbonInterval::create('PT999999999999999999999999H');
     }
 
-    public function testCallInvalidStaticMethod()
+    public function testCallInvalidStaticMethod(): void
     {
         $this->expectExceptionObject(new BadMethodCallException(
             'Unknown fluent constructor \'anything\'',
@@ -459,7 +459,7 @@ class ConstructTest extends AbstractTestCase
         CarbonInterval::anything();
     }
 
-    public function testOriginal()
+    public function testOriginal(): void
     {
         $this->assertSame('3 hours', CarbonInterval::make(3, 'hours')->original());
         $this->assertSame('3 hours 30 m', CarbonInterval::make('3 hours 30 m')->original());
@@ -470,13 +470,13 @@ class ConstructTest extends AbstractTestCase
         $this->assertSame($interval, CarbonInterval::make($interval)->original());
     }
 
-    public function testCreateFromDateString()
+    public function testCreateFromDateString(): void
     {
         $this->assertCarbonInterval(CarbonInterval::createFromDateString('3 hours'), 0, 0, 0, 3, 0, 0);
         $this->assertCarbonInterval(CarbonInterval::createFromDateString('46 days, 43 hours and 57 minutes'), 0, 0, 46, 43, 57, 0);
     }
 
-    public function testCreateFromDateIncorrectString()
+    public function testCreateFromDateIncorrectString(): void
     {
         $this->expectExceptionObject(new InvalidFormatException(
             'Could not create interval from: '.var_export('foo bar', true),
@@ -485,18 +485,18 @@ class ConstructTest extends AbstractTestCase
         CarbonInterval::createFromDateString('foo bar');
     }
 
-    public function testCreateFromDateIncorrectStringWithErrorAsException()
+    public function testCreateFromDateIncorrectStringWithErrorAsException(): void
     {
         $this->expectExceptionObject(new InvalidFormatException(
             'Could not create interval from: '.var_export('foo bar', true),
         ));
 
-        $this->withErrorAsException(function () {
+        $this->withErrorAsException(function (): void {
             CarbonInterval::createFromDateString('foo bar');
         });
     }
 
-    public function testMakeFromDateIncorrectString()
+    public function testMakeFromDateIncorrectString(): void
     {
         $this->expectExceptionObject(new InvalidFormatException(
             'Could not create interval from: '.var_export('foo bar', true),
@@ -505,24 +505,24 @@ class ConstructTest extends AbstractTestCase
         CarbonInterval::make('foo bar');
     }
 
-    public function testMakeFromDateIncorrectStringWithErrorAsException()
+    public function testMakeFromDateIncorrectStringWithErrorAsException(): void
     {
         $this->expectExceptionObject(new InvalidFormatException(
             'Could not create interval from: '.var_export('foo bar', true),
         ));
 
-        $this->withErrorAsException(function () {
+        $this->withErrorAsException(function (): void {
             CarbonInterval::make('foo bar');
         });
     }
 
-    public function testEnums()
+    public function testEnums(): void
     {
         $this->assertCarbonInterval(CarbonInterval::make(3, Unit::Hour), 0, 0, 0, 3, 0, 0);
         $this->assertCarbonInterval(CarbonInterval::make(Unit::Week), 0, 0, 7, 0, 0, 0);
     }
 
-    public function testFromSerialization()
+    public function testFromSerialization(): void
     {
         $past = new Carbon('-3 Days');
         $today = new Carbon('today');
@@ -559,7 +559,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertSameIntervals($interval, $copy, 1);
     }
 
-    public function testFromSerializationConst()
+    public function testFromSerializationConst(): void
     {
         $past = new Carbon('2024-01-01 00:00:00');
         $today = new Carbon('2024-01-03 06:39:47.065034');
@@ -596,7 +596,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertSameIntervals($interval, $copy, 1);
     }
 
-    public function testFromV2SerializedInterval()
+    public function testFromV2SerializedInterval(): void
     {
         $serializedData = trim(file_get_contents(__DIR__.'/../Fixtures/serialized-interval-from-v2.txt'));
         $interval = unserialize($serializedData);
@@ -606,7 +606,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertSame(5.4e-5, $interval->f);
     }
 
-    public function testMonthWithAnchorDay()
+    public function testMonthWithAnchorDay(): void
     {
         $interval = CarbonInterval::monthWithAnchorDay(30);
         $a = Carbon::parse('2020-01-30 12:34');
@@ -643,7 +643,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertSame('2021-01-31 12:34', $d->format('Y-m-d H:i'));
     }
 
-    public function testMonthWithAnchorDayIsNotCompatibleWithTimes()
+    public function testMonthWithAnchorDayIsNotCompatibleWithTimes(): void
     {
         $this->expectExceptionObject(new BadMethodCallException(
             '->times() cannot be called on an interval with a step',
@@ -652,7 +652,7 @@ class ConstructTest extends AbstractTestCase
         CarbonInterval::monthWithAnchorDay(31)->times(2);
     }
 
-    public function testMonthWithAnchorDayIsNotCompatibleWithAdd()
+    public function testMonthWithAnchorDayIsNotCompatibleWithAdd(): void
     {
         $this->expectExceptionObject(new BadMethodCallException(
             '->add() cannot be called on an interval with a step',
@@ -661,7 +661,7 @@ class ConstructTest extends AbstractTestCase
         CarbonInterval::monthWithAnchorDay(31)->add(Unit::Day);
     }
 
-    public function testMonthWithAnchorDayIsNotCompatibleWithSub()
+    public function testMonthWithAnchorDayIsNotCompatibleWithSub(): void
     {
         $this->expectExceptionObject(new BadMethodCallException(
             '->sub() cannot be called on an interval with a step',
@@ -670,7 +670,7 @@ class ConstructTest extends AbstractTestCase
         CarbonInterval::monthWithAnchorDay(31)->sub(Unit::Day);
     }
 
-    public function testMonthNoOverflow()
+    public function testMonthNoOverflow(): void
     {
         $d = Carbon::parse('2021-01-31 12:34');
 
@@ -702,7 +702,7 @@ class ConstructTest extends AbstractTestCase
         $this->assertSame('2020-12-28 12:34', $d->format('Y-m-d H:i'));
     }
 
-    public function testYearNoOverflow()
+    public function testYearNoOverflow(): void
     {
         $d = Carbon::parse('2020-02-29 12:34');
 

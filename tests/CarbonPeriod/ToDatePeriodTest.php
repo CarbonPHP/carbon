@@ -25,7 +25,7 @@ use Tests\AbstractTestCase;
 
 class ToDatePeriodTest extends AbstractTestCase
 {
-    public function testToArrayIsNotEmptyArray()
+    public function testToArrayIsNotEmptyArray(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2021-01-05', '2021-02-15');
@@ -66,7 +66,7 @@ class ToDatePeriodTest extends AbstractTestCase
         $this->assertSame(3, $newInstance->getRecurrences());
     }
 
-    public function testDatePeriodIteratesTheSameDates()
+    public function testDatePeriodIteratesTheSameDates(): void
     {
         if (PHP_VERSION_ID < 8_02_00) {
             $this->markTestSkipped('DatePeriod::INCLUDE_END_DATE requires PHP 8.2.');
@@ -87,7 +87,7 @@ class ToDatePeriodTest extends AbstractTestCase
         }
     }
 
-    public function testWithIntervalLocalized()
+    public function testWithIntervalLocalized(): void
     {
         CarbonInterval::setLocale('fr');
         $periodClass = static::$periodClass;
@@ -105,7 +105,7 @@ class ToDatePeriodTest extends AbstractTestCase
         CarbonInterval::setLocale('en');
     }
 
-    public function testWithModifiedEnglish()
+    public function testWithModifiedEnglish(): void
     {
         $periodClass = static::$periodClass;
         $translator = Translator::get('en');
@@ -126,7 +126,7 @@ class ToDatePeriodTest extends AbstractTestCase
         $translator->resetMessages();
     }
 
-    public function testRawDate()
+    public function testRawDate(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass();

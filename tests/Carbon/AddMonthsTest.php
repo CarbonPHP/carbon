@@ -44,13 +44,13 @@ class AddMonthsTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForTestAddMonthNoOverflow')]
-    public function testAddMonthNoOverflow(int $months, int $y, int $m, int $d)
+    public function testAddMonthNoOverflow(int $months, int $y, int $m, int $d): void
     {
         $this->assertCarbon($this->carbon->addMonthNoOverflow($months), $y, $m, $d);
     }
 
     #[DataProvider('dataForTestAddMonthNoOverflow')]
-    public function testAddMonthsNoOverflow(int $months, int $y, int $m, int $d)
+    public function testAddMonthsNoOverflow(int $months, int $y, int $m, int $d): void
     {
         $this->assertCarbon($this->carbon->addMonthsNoOverflow($months), $y, $m, $d);
     }
@@ -65,13 +65,13 @@ class AddMonthsTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForTestSubMonthNoOverflow')]
-    public function testSubMonthNoOverflow(int $months, int $y, int $m, int $d)
+    public function testSubMonthNoOverflow(int $months, int $y, int $m, int $d): void
     {
         $this->assertCarbon($this->carbon->subMonthNoOverflow($months), $y, $m, $d);
     }
 
     #[DataProvider('dataForTestSubMonthNoOverflow')]
-    public function testSubMonthsNoOverflow(int $months, int $y, int $m, int $d)
+    public function testSubMonthsNoOverflow(int $months, int $y, int $m, int $d): void
     {
         $this->assertCarbon($this->carbon->subMonthsNoOverflow($months), $y, $m, $d);
     }
@@ -86,13 +86,13 @@ class AddMonthsTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForTestAddMonthWithOverflow')]
-    public function testAddMonthWithOverflow(int $months, int $y, int $m, int $d)
+    public function testAddMonthWithOverflow(int $months, int $y, int $m, int $d): void
     {
         $this->assertCarbon($this->carbon->addMonthWithOverflow($months), $y, $m, $d);
     }
 
     #[DataProvider('dataForTestAddMonthWithOverflow')]
-    public function testAddMonthsWithOverflow(int $months, int $y, int $m, int $d)
+    public function testAddMonthsWithOverflow(int $months, int $y, int $m, int $d): void
     {
         $this->assertCarbon($this->carbon->addMonthsWithOverflow($months), $y, $m, $d);
     }
@@ -107,35 +107,35 @@ class AddMonthsTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForTestSubMonthWithOverflow')]
-    public function testSubMonthWithOverflow(int $months, int $y, int $m, int $d)
+    public function testSubMonthWithOverflow(int $months, int $y, int $m, int $d): void
     {
         $this->assertCarbon($this->carbon->subMonthWithOverflow($months), $y, $m, $d);
     }
 
     #[DataProvider('dataForTestSubMonthWithOverflow')]
-    public function testSubMonthsWithOverflow(int $months, int $y, int $m, int $d)
+    public function testSubMonthsWithOverflow(int $months, int $y, int $m, int $d): void
     {
         $this->assertCarbon($this->carbon->subMonthsWithOverflow($months), $y, $m, $d);
     }
 
-    public function testSetOverflowIsTrue()
+    public function testSetOverflowIsTrue(): void
     {
         Carbon::useMonthsOverflow(true);
         $this->assertTrue(Carbon::shouldOverflowMonths());
     }
 
-    public function testSetOverflowIsFalse()
+    public function testSetOverflowIsFalse(): void
     {
         Carbon::useMonthsOverflow(false);
         $this->assertFalse(Carbon::shouldOverflowMonths());
     }
 
-    public function testSetOverflowIsResetInTests()
+    public function testSetOverflowIsResetInTests(): void
     {
         $this->assertTrue(Carbon::shouldOverflowMonths());
     }
 
-    public function testSetOverflowIsReset()
+    public function testSetOverflowIsReset(): void
     {
         Carbon::useMonthsOverflow(false);
         $this->assertFalse(Carbon::shouldOverflowMonths());
@@ -145,56 +145,56 @@ class AddMonthsTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForTestAddMonthWithOverflow')]
-    public function testUseOverflowAddMonth(int $months, int $y, int $m, int $d)
+    public function testUseOverflowAddMonth(int $months, int $y, int $m, int $d): void
     {
         Carbon::useMonthsOverflow(true);
         $this->assertCarbon($this->carbon->addMonth($months), $y, $m, $d);
     }
 
     #[DataProvider('dataForTestAddMonthWithOverflow')]
-    public function testUseOverflowAddMonths(int $months, int $y, int $m, int $d)
+    public function testUseOverflowAddMonths(int $months, int $y, int $m, int $d): void
     {
         Carbon::useMonthsOverflow(true);
         $this->assertCarbon($this->carbon->addMonths($months), $y, $m, $d);
     }
 
     #[DataProvider('dataForTestSubMonthWithOverflow')]
-    public function testUseOverflowSubMonth(int $months, int $y, int $m, int $d)
+    public function testUseOverflowSubMonth(int $months, int $y, int $m, int $d): void
     {
         Carbon::useMonthsOverflow(true);
         $this->assertCarbon($this->carbon->subMonth($months), $y, $m, $d);
     }
 
     #[DataProvider('dataForTestSubMonthWithOverflow')]
-    public function testUseOverflowSubMonths(int $months, int $y, int $m, int $d)
+    public function testUseOverflowSubMonths(int $months, int $y, int $m, int $d): void
     {
         Carbon::useMonthsOverflow(true);
         $this->assertCarbon($this->carbon->subMonths($months), $y, $m, $d);
     }
 
     #[DataProvider('dataForTestAddMonthNoOverflow')]
-    public function testSkipOverflowAddMonth(int $months, int $y, int $m, int $d)
+    public function testSkipOverflowAddMonth(int $months, int $y, int $m, int $d): void
     {
         Carbon::useMonthsOverflow(false);
         $this->assertCarbon($this->carbon->addMonth($months), $y, $m, $d);
     }
 
     #[DataProvider('dataForTestAddMonthNoOverflow')]
-    public function testSkipOverflowAddMonths(int $months, int $y, int $m, int $d)
+    public function testSkipOverflowAddMonths(int $months, int $y, int $m, int $d): void
     {
         Carbon::useMonthsOverflow(false);
         $this->assertCarbon($this->carbon->addMonths($months), $y, $m, $d);
     }
 
     #[DataProvider('dataForTestSubMonthNoOverflow')]
-    public function testSkipOverflowSubMonth(int $months, int $y, int $m, int $d)
+    public function testSkipOverflowSubMonth(int $months, int $y, int $m, int $d): void
     {
         Carbon::useMonthsOverflow(false);
         $this->assertCarbon($this->carbon->subMonth($months), $y, $m, $d);
     }
 
     #[DataProvider('dataForTestSubMonthNoOverflow')]
-    public function testSkipOverflowSubMonths(int $months, int $y, int $m, int $d)
+    public function testSkipOverflowSubMonths(int $months, int $y, int $m, int $d): void
     {
         Carbon::useMonthsOverflow(false);
         $this->assertCarbon($this->carbon->subMonths($months), $y, $m, $d);

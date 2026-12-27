@@ -26,7 +26,7 @@ use Tests\CarbonImmutable\Fixtures\Mixin;
 class MacroTest extends AbstractTestCaseWithOldNow
 {
     #[RequiresPhpExtension('calendar')]
-    public function testCarbonIsMacroableWhenNotCalledDynamically()
+    public function testCarbonIsMacroableWhenNotCalledDynamically(): void
     {
         Carbon::macro('easterDays', function ($year = 2019) {
             return easter_days($year);
@@ -46,7 +46,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
     }
 
     #[RequiresPhpExtension('calendar')]
-    public function testCarbonIsMacroableWhenNotCalledDynamicallyUsingThis()
+    public function testCarbonIsMacroableWhenNotCalledDynamicallyUsingThis(): void
     {
         Carbon::macro('diffFromEaster', function ($year) {
             /** @var Carbon $date */
@@ -67,7 +67,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
     }
 
     #[RequiresPhpExtension('calendar')]
-    public function testCarbonIsMacroableWhenCalledStatically()
+    public function testCarbonIsMacroableWhenCalledStatically(): void
     {
         Carbon::macro('easterDate', function ($year) {
             return Carbon::create($year, 3, 21)->addDays(easter_days($year));
@@ -76,7 +76,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
         $this->assertSame('05/04', Carbon::easterDate(2015)->format('d/m'));
     }
 
-    public function testCarbonIsMacroableWithNonClosureCallables()
+    public function testCarbonIsMacroableWithNonClosureCallables(): void
     {
         Carbon::macro('lower2', 'strtolower');
 
@@ -87,7 +87,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
         $this->assertSame('abc', Carbon::lower2('ABC'));
     }
 
-    public function testCarbonIsMixinable()
+    public function testCarbonIsMixinable(): void
     {
         include_once __DIR__.'/Fixtures/Mixin.php';
         $mixin = new Mixin();
@@ -100,7 +100,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
         $this->assertSame('06:00 America/Belize', $date->userFormat('H:i e'));
     }
 
-    public function testCarbonRaisesExceptionWhenStaticMacroIsNotFound()
+    public function testCarbonRaisesExceptionWhenStaticMacroIsNotFound(): void
     {
         $this->expectExceptionObject(new BadMethodCallException(
             'Method Carbon\CarbonImmutable::nonExistingStaticMacro does not exist.',
@@ -109,7 +109,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
         Carbon::nonExistingStaticMacro();
     }
 
-    public function testCarbonRaisesExceptionWhenMacroIsNotFound()
+    public function testCarbonRaisesExceptionWhenMacroIsNotFound(): void
     {
         $this->expectExceptionObject(new BadMethodCallException(
             'Method nonExistingMacro does not exist.',
@@ -120,7 +120,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
         $date = $date->nonExistingMacro();
     }
 
-    public function testTraitMixin()
+    public function testTraitMixin(): void
     {
         Carbon::mixin(FooBar::class);
         Carbon::setTestNow('2019-07-19 00:00:00');
@@ -131,7 +131,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
         $this->assertInstanceOf(Carbon::class, Carbon::me());
     }
 
-    public function testTraitWithNamedParameters()
+    public function testTraitWithNamedParameters(): void
     {
         require_once __DIR__.'/../Fixtures/CarbonTimezoneTrait.php';
 
@@ -142,7 +142,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
         $this->assertSame('Europe/Paris', $now->format('e'));
     }
 
-    public function testSerializationAfterTraitChaining()
+    public function testSerializationAfterTraitChaining(): void
     {
         require_once __DIR__.'/../Fixtures/CarbonTimezoneTrait.php';
 
@@ -158,7 +158,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
         $this->assertSame('2023-06-12 13:49 Europe/Paris', unserialize(serialize($date))->format('Y-m-d H:i e'));
     }
 
-    public function testTraitMixinKeepsInstantTimezoneLocaleAndSettings()
+    public function testTraitMixinKeepsInstantTimezoneLocaleAndSettings(): void
     {
         require_once __DIR__.'/../Fixtures/CarbonTimezoneTrait.php';
 
@@ -186,7 +186,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
         }
     }
 
-    public function testSubClassMacro()
+    public function testSubClassMacro(): void
     {
         require_once __DIR__.'/../Fixtures/SubCarbonImmutable.php';
 
@@ -202,7 +202,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
         SubCarbonImmutable::resetMacros();
     }
 
-    public function testLazyMixinMethodCall()
+    public function testLazyMixinMethodCall(): void
     {
         $test = new class() {
             public static array $calledMethods = [];

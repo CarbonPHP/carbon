@@ -230,7 +230,7 @@ class MtTest extends LocalizationTestCase
         'ġurnata 3 sigħat',
     ];
 
-    public function testMinDayNames()
+    public function testMinDayNames(): void
     {
         $this->assertSame(
             ['Ħd', 'Tn', 'Tl', 'Er', 'Ħm', 'Ġi', 'Si'],

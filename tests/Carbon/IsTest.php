@@ -30,47 +30,47 @@ use TypeError;
 
 class IsTest extends AbstractTestCase
 {
-    public function testIsWeekdayTrue()
+    public function testIsWeekdayTrue(): void
     {
         $this->assertTrue(Carbon::createFromDate(2012, 1, 2)->isWeekday());
     }
 
-    public function testIsWeekdayFalse()
+    public function testIsWeekdayFalse(): void
     {
         $this->assertFalse(Carbon::createFromDate(2012, 1, 1)->isWeekday());
     }
 
-    public function testIsWeekendTrue()
+    public function testIsWeekendTrue(): void
     {
         $this->assertTrue(Carbon::createFromDate(2012, 1, 1)->isWeekend());
     }
 
-    public function testIsWeekendFalse()
+    public function testIsWeekendFalse(): void
     {
         $this->assertFalse(Carbon::createFromDate(2012, 1, 2)->isWeekend());
     }
 
-    public function testIsYesterdayTrue()
+    public function testIsYesterdayTrue(): void
     {
         $this->assertTrue(Carbon::now()->subDay()->isYesterday());
     }
 
-    public function testIsYesterdayFalseWithToday()
+    public function testIsYesterdayFalseWithToday(): void
     {
         $this->assertFalse(Carbon::now()->endOfDay()->isYesterday());
     }
 
-    public function testIsYesterdayFalseWith2Days()
+    public function testIsYesterdayFalseWith2Days(): void
     {
         $this->assertFalse(Carbon::now()->subDays(2)->startOfDay()->isYesterday());
     }
 
-    public function testIsTodayTrue()
+    public function testIsTodayTrue(): void
     {
         $this->assertTrue(Carbon::now()->isToday());
     }
 
-    public function testIsCurrentWeek()
+    public function testIsCurrentWeek(): void
     {
         $this->assertFalse(Carbon::now()->subWeek()->isCurrentWeek());
         $this->assertFalse(Carbon::now()->addWeek()->isCurrentWeek());
@@ -79,7 +79,7 @@ class IsTest extends AbstractTestCase
         $this->assertTrue(Carbon::now()->endOfWeek()->isCurrentWeek());
     }
 
-    public function testIsSameWeek()
+    public function testIsSameWeek(): void
     {
         $this->assertFalse(Carbon::now()->subWeek()->isSameWeek(Carbon::now()));
         $this->assertFalse(Carbon::now()->addWeek()->isSameWeek(Carbon::now()));
@@ -89,249 +89,249 @@ class IsTest extends AbstractTestCase
         $this->assertTrue(Carbon::parse('2019-01-01')->isSameWeek(Carbon::parse('2018-12-31')));
     }
 
-    public function testIsNextWeekTrue()
+    public function testIsNextWeekTrue(): void
     {
         $this->assertTrue(Carbon::now()->addWeek()->isNextWeek());
     }
 
-    public function testIsLastWeekTrue()
+    public function testIsLastWeekTrue(): void
     {
         $this->assertTrue(Carbon::now()->subWeek()->isLastWeek());
     }
 
-    public function testIsNextWeekFalse()
+    public function testIsNextWeekFalse(): void
     {
         /** @var mixed $date */
         $date = Carbon::now();
         $this->assertFalse($date->addWeek(2)->isNextWeek());
     }
 
-    public function testIsLastWeekFalse()
+    public function testIsLastWeekFalse(): void
     {
         /** @var mixed $date */
         $date = Carbon::now();
         $this->assertFalse($date->subWeek(2)->isLastWeek());
     }
 
-    public function testIsNextQuarterTrue()
+    public function testIsNextQuarterTrue(): void
     {
         $this->assertTrue(Carbon::now()->addQuarterNoOverflow()->isNextQuarter());
     }
 
-    public function testIsLastQuarterTrue()
+    public function testIsLastQuarterTrue(): void
     {
         $this->assertTrue(Carbon::now()->subQuarterNoOverflow()->isLastQuarter());
     }
 
-    public function testIsNextQuarterFalse()
+    public function testIsNextQuarterFalse(): void
     {
         $this->assertFalse(Carbon::now()->addQuartersNoOverflow(2)->isNextQuarter());
         $this->assertFalse(Carbon::now()->addQuartersNoOverflow(5)->isNextQuarter());
     }
 
-    public function testIsLastQuarterFalse()
+    public function testIsLastQuarterFalse(): void
     {
         $this->assertFalse(Carbon::now()->subQuartersNoOverflow(2)->isLastQuarter());
         $this->assertFalse(Carbon::now()->subQuartersNoOverflow(5)->isLastQuarter());
     }
 
-    public function testIsNextMonthTrue()
+    public function testIsNextMonthTrue(): void
     {
         $this->assertTrue(Carbon::now()->addMonthNoOverflow()->isNextMonth());
     }
 
-    public function testIsLastMonthTrue()
+    public function testIsLastMonthTrue(): void
     {
         $this->assertTrue(Carbon::now()->subMonthNoOverflow()->isLastMonth());
     }
 
-    public function testIsNextMonthFalse()
+    public function testIsNextMonthFalse(): void
     {
         $this->assertFalse(Carbon::now()->addMonthsNoOverflow(2)->isNextMonth());
         $this->assertFalse(Carbon::now()->addMonthsNoOverflow(13)->isNextMonth());
     }
 
-    public function testIsLastMonthFalse()
+    public function testIsLastMonthFalse(): void
     {
         Carbon::setTestNow(Carbon::create(2018, 5, 31));
         $this->assertFalse(Carbon::now()->subMonthsNoOverflow(2)->isLastMonth());
         $this->assertFalse(Carbon::now()->subMonthsNoOverflow(13)->isLastMonth());
     }
 
-    public function testIsNextYearTrue()
+    public function testIsNextYearTrue(): void
     {
         $this->assertTrue(Carbon::now()->addYear()->isNextYear());
     }
 
-    public function testIsLastYearTrue()
+    public function testIsLastYearTrue(): void
     {
         $this->assertTrue(Carbon::now()->subYear()->isLastYear());
     }
 
-    public function testIsNextYearFalse()
+    public function testIsNextYearFalse(): void
     {
         /** @var mixed $date */
         $date = Carbon::now();
         $this->assertFalse($date->addYear(2)->isNextYear());
     }
 
-    public function testIsLastYearFalse()
+    public function testIsLastYearFalse(): void
     {
         /** @var mixed $date */
         $date = Carbon::now();
         $this->assertFalse($date->subYear(2)->isLastYear());
     }
 
-    public function testIsTodayFalseWithYesterday()
+    public function testIsTodayFalseWithYesterday(): void
     {
         $this->assertFalse(Carbon::now()->subDay()->endOfDay()->isToday());
     }
 
-    public function testIsTodayFalseWithTomorrow()
+    public function testIsTodayFalseWithTomorrow(): void
     {
         $this->assertFalse(Carbon::now()->addDay()->startOfDay()->isToday());
     }
 
-    public function testIsTodayWithTimezone()
+    public function testIsTodayWithTimezone(): void
     {
         $this->assertTrue(Carbon::now('Asia/Tokyo')->isToday());
     }
 
-    public function testIsTomorrowTrue()
+    public function testIsTomorrowTrue(): void
     {
         $this->assertTrue(Carbon::now()->addDay()->isTomorrow());
     }
 
-    public function testIsTomorrowFalseWithToday()
+    public function testIsTomorrowFalseWithToday(): void
     {
         $this->assertFalse(Carbon::now()->endOfDay()->isTomorrow());
     }
 
-    public function testIsTomorrowFalseWith2Days()
+    public function testIsTomorrowFalseWith2Days(): void
     {
         $this->assertFalse(Carbon::now()->addDays(2)->startOfDay()->isTomorrow());
     }
 
-    public function testIsFutureTrue()
+    public function testIsFutureTrue(): void
     {
         $this->assertTrue(Carbon::now()->addSecond()->isFuture());
     }
 
-    public function testIsFutureFalse()
+    public function testIsFutureFalse(): void
     {
         $this->assertFalse(Carbon::now()->isFuture());
     }
 
-    public function testIsFutureFalseInThePast()
+    public function testIsFutureFalseInThePast(): void
     {
         $this->assertFalse(Carbon::now()->subSecond()->isFuture());
     }
 
-    public function testIsPastTrue()
+    public function testIsPastTrue(): void
     {
         $this->assertTrue(Carbon::now()->subSecond()->isPast());
     }
 
-    public function testIsPastFalse()
+    public function testIsPastFalse(): void
     {
         $this->assertFalse(Carbon::now()->addSecond()->isPast());
     }
 
-    public function testNowIsPastFalse()
+    public function testNowIsPastFalse(): void
     {
         $this->assertFalse(Carbon::now()->isPast());
     }
 
-    public function testIsNowOrFutureTrue()
+    public function testIsNowOrFutureTrue(): void
     {
         $this->assertTrue(Carbon::now()->addSecond()->isNowOrFuture());
     }
 
-    public function testIsNowOrFutureFalse()
+    public function testIsNowOrFutureFalse(): void
     {
         $this->assertFalse(Carbon::now()->subSecond()->isNowOrFuture());
     }
 
-    public function testNowIsNowOrFutureTrue()
+    public function testNowIsNowOrFutureTrue(): void
     {
         $this->assertTrue(Carbon::now()->isNowOrFuture());
     }
 
-    public function testIsNowOrPastTrue()
+    public function testIsNowOrPastTrue(): void
     {
         $this->assertTrue(Carbon::now()->subSecond()->isNowOrPast());
     }
 
-    public function testIsNowOrPastFalse()
+    public function testIsNowOrPastFalse(): void
     {
         $this->assertFalse(Carbon::now()->addSecond()->isNowOrPast());
     }
 
-    public function testNowIsNowOrPastTrue()
+    public function testNowIsNowOrPastTrue(): void
     {
         $this->assertTrue(Carbon::now()->isNowOrPast());
     }
 
-    public function testIsLeapYearTrue()
+    public function testIsLeapYearTrue(): void
     {
         $this->assertTrue(Carbon::createFromDate(2016, 1, 1)->isLeapYear());
     }
 
-    public function testIsLeapYearFalse()
+    public function testIsLeapYearFalse(): void
     {
         $this->assertFalse(Carbon::createFromDate(2014, 1, 1)->isLeapYear());
     }
 
-    public function testIsCurrentYearTrue()
+    public function testIsCurrentYearTrue(): void
     {
         $this->assertTrue(Carbon::now()->isCurrentYear());
     }
 
-    public function testIsCurrentYearFalse()
+    public function testIsCurrentYearFalse(): void
     {
         $this->assertFalse(Carbon::now()->subYear()->isCurrentYear());
     }
 
-    public function testIsSameYearTrue()
+    public function testIsSameYearTrue(): void
     {
         $this->assertTrue(Carbon::now()->isSameYear(Carbon::now()));
     }
 
-    public function testIsSameYearFalse()
+    public function testIsSameYearFalse(): void
     {
         $this->assertFalse(Carbon::now()->isSameYear(Carbon::now()->subYear()));
     }
 
-    public function testIsCurrentQuarterTrue()
+    public function testIsCurrentQuarterTrue(): void
     {
         $this->assertTrue(Carbon::now()->isCurrentQuarter());
     }
 
-    public function testIsCurrentQuarterFalse()
+    public function testIsCurrentQuarterFalse(): void
     {
         Carbon::useMonthsOverflow(false);
         $this->assertFalse(Carbon::now()->subQuarter()->isCurrentQuarter());
         Carbon::resetMonthsOverflow();
     }
 
-    public function testIsSameQuarterTrue()
+    public function testIsSameQuarterTrue(): void
     {
         $this->assertTrue(Carbon::now()->isSameQuarter(Carbon::now()));
     }
 
-    public function testIsSameQuarterTrueWithDateTime()
+    public function testIsSameQuarterTrueWithDateTime(): void
     {
         $this->assertTrue(Carbon::now()->isSameQuarter(new DateTime()));
     }
 
-    public function testIsSameQuarterFalse()
+    public function testIsSameQuarterFalse(): void
     {
         Carbon::useMonthsOverflow(false);
         $this->assertFalse(Carbon::now()->isSameQuarter(Carbon::now()->subQuarter()));
         Carbon::resetMonthsOverflow();
     }
 
-    public function testIsSameQuarterFalseWithDateTime()
+    public function testIsSameQuarterFalseWithDateTime(): void
     {
         $now = Carbon::now();
         $dt = new DateTime();
@@ -344,29 +344,29 @@ class IsTest extends AbstractTestCase
         $this->assertFalse($now->isSameQuarter($dt));
     }
 
-    public function testIsSameQuarterAndYearTrue()
+    public function testIsSameQuarterAndYearTrue(): void
     {
         $this->assertTrue(Carbon::now()->isSameQuarter(Carbon::now(), true));
     }
 
-    public function testIsSameQuarterAndYearTrueWithDateTime()
+    public function testIsSameQuarterAndYearTrueWithDateTime(): void
     {
         $this->assertTrue(Carbon::now()->isSameQuarter(new DateTime(), true));
     }
 
-    public function testIsSameQuarterAndYearFalse()
+    public function testIsSameQuarterAndYearFalse(): void
     {
         $this->assertFalse(Carbon::now()->isSameQuarter(Carbon::now()->subYear(), true));
     }
 
-    public function testIsSameQuarterAndYearFalseWithDateTime()
+    public function testIsSameQuarterAndYearFalseWithDateTime(): void
     {
         $dt = new DateTime();
         $dt->modify('-1 year');
         $this->assertFalse(Carbon::now()->isSameQuarter($dt, true));
     }
 
-    public function testIsCurrentMonth()
+    public function testIsCurrentMonth(): void
     {
         $this->assertTrue(Carbon::now()->isCurrentMonth());
         $dt = Carbon::now();
@@ -376,13 +376,13 @@ class IsTest extends AbstractTestCase
         $this->assertFalse($dt->isCurrentMonth());
     }
 
-    public function testIsCurrentMonthFalse()
+    public function testIsCurrentMonthFalse(): void
     {
         $this->assertFalse(Carbon::now()->day(15)->subMonth()->isCurrentMonth());
         $this->assertFalse(Carbon::now()->day(15)->addYear()->isCurrentMonth());
     }
 
-    public function testIsSameMonth()
+    public function testIsSameMonth(): void
     {
         $this->assertTrue(Carbon::now()->isSameMonth(Carbon::now()));
         $dt = Carbon::now();
@@ -394,7 +394,7 @@ class IsTest extends AbstractTestCase
         }
     }
 
-    public function testIsSameMonthTrueWithDateTime()
+    public function testIsSameMonthTrueWithDateTime(): void
     {
         $this->assertTrue(Carbon::now()->isSameMonth(new DateTime()));
         $dt = new DateTime();
@@ -406,7 +406,7 @@ class IsTest extends AbstractTestCase
         }
     }
 
-    public function testIsSameMonthOfSameYear()
+    public function testIsSameMonthOfSameYear(): void
     {
         $this->assertFalse(Carbon::now()->isSameMonth(Carbon::now()->day(15)->subMonth()));
         $this->assertTrue(Carbon::now()->isSameMonth(Carbon::now()));
@@ -430,14 +430,14 @@ class IsTest extends AbstractTestCase
         }
     }
 
-    public function testIsSameMonthFalseWithDateTime()
+    public function testIsSameMonthFalseWithDateTime(): void
     {
         $dt = new DateTime();
         $dt->modify('-2 months');
         $this->assertFalse(Carbon::now()->isSameMonth($dt));
     }
 
-    public function testIsSameMonthAndYearTrue()
+    public function testIsSameMonthAndYearTrue(): void
     {
         $this->assertTrue(Carbon::now()->isSameMonth(Carbon::now(), true));
         $dt = Carbon::now();
@@ -447,7 +447,7 @@ class IsTest extends AbstractTestCase
         $this->assertTrue(Carbon::now()->isSameMonth($dt, true));
     }
 
-    public function testIsSameMonthAndYearTrueWithDateTime()
+    public function testIsSameMonthAndYearTrueWithDateTime(): void
     {
         $this->assertTrue(Carbon::now()->isSameMonth(new DateTime(), true));
         $dt = new DateTime();
@@ -457,95 +457,95 @@ class IsTest extends AbstractTestCase
         $this->assertTrue(Carbon::now()->isSameMonth($dt, true));
     }
 
-    public function testIsSameMonthAndYearFalse()
+    public function testIsSameMonthAndYearFalse(): void
     {
         $this->assertFalse(Carbon::now()->isSameMonth(Carbon::now()->subYear(), true));
     }
 
-    public function testIsSameMonthAndYearFalseWithDateTime()
+    public function testIsSameMonthAndYearFalseWithDateTime(): void
     {
         $dt = new DateTime();
         $dt->modify('-1 year');
         $this->assertFalse(Carbon::now()->isSameMonth($dt, true));
     }
 
-    public function testIsSameDayTrue()
+    public function testIsSameDayTrue(): void
     {
         $current = Carbon::createFromDate(2012, 1, 2);
         $this->assertTrue($current->isSameDay(Carbon::createFromDate(2012, 1, 2)));
         $this->assertTrue($current->isSameDay(Carbon::create(2012, 1, 2, 23, 59, 59)));
     }
 
-    public function testIsSameDayWithString()
+    public function testIsSameDayWithString(): void
     {
         $current = Carbon::createFromDate(2012, 1, 2);
         $this->assertTrue($current->isSameDay('2012-01-02 15:00:25'));
         $this->assertTrue($current->isSameDay('2012-01-02'));
     }
 
-    public function testIsSameDayTrueWithDateTime()
+    public function testIsSameDayTrueWithDateTime(): void
     {
         $current = Carbon::createFromDate(2012, 1, 2);
         $this->assertTrue($current->isSameDay(new DateTime('2012-01-02')));
         $this->assertTrue($current->isSameDay(new DateTime('2012-01-02 23:59:59')));
     }
 
-    public function testIsSameDayFalse()
+    public function testIsSameDayFalse(): void
     {
         $current = Carbon::createFromDate(2012, 1, 2);
         $this->assertFalse($current->isSameDay(Carbon::createFromDate(2012, 1, 3)));
         $this->assertFalse($current->isSameDay(Carbon::createFromDate(2012, 6, 2)));
     }
 
-    public function testIsSameDayFalseWithDateTime()
+    public function testIsSameDayFalseWithDateTime(): void
     {
         $current = Carbon::createFromDate(2012, 1, 2);
         $this->assertFalse($current->isSameDay(new DateTime('2012-01-03')));
         $this->assertFalse($current->isSameDay(new DateTime('2012-05-02')));
     }
 
-    public function testIsCurrentDayTrue()
+    public function testIsCurrentDayTrue(): void
     {
         $this->assertTrue(Carbon::now()->isCurrentDay());
         $this->assertTrue(Carbon::now()->hour(0)->isCurrentDay());
         $this->assertTrue(Carbon::now()->hour(23)->isCurrentDay());
     }
 
-    public function testIsCurrentDayFalse()
+    public function testIsCurrentDayFalse(): void
     {
         $this->assertFalse(Carbon::now()->subDay()->isCurrentDay());
         $this->assertFalse(Carbon::now()->subMonth()->isCurrentDay());
     }
 
-    public function testIsSameHourTrue()
+    public function testIsSameHourTrue(): void
     {
         $current = Carbon::create(2018, 5, 6, 12);
         $this->assertTrue($current->isSameHour(Carbon::create(2018, 5, 6, 12)));
         $this->assertTrue($current->isSameHour(Carbon::create(2018, 5, 6, 12, 59, 59)));
     }
 
-    public function testIsSameHourTrueWithDateTime()
+    public function testIsSameHourTrueWithDateTime(): void
     {
         $current = Carbon::create(2018, 5, 6, 12);
         $this->assertTrue($current->isSameHour(new DateTime('2018-05-06T12:00:00')));
         $this->assertTrue($current->isSameHour(new DateTime('2018-05-06T12:59:59')));
     }
 
-    public function testIsSameHourFalse()
+    public function testIsSameHourFalse(): void
     {
         $current = Carbon::create(2018, 5, 6, 12);
         $this->assertFalse($current->isSameHour(Carbon::create(2018, 5, 6, 13)));
         $this->assertFalse($current->isSameHour(Carbon::create(2018, 5, 5, 12)));
     }
 
-    public function testIsSameHourFalseWithDateTime()
+    public function testIsSameHourFalseWithDateTime(): void
     {
         $current = Carbon::create(2018, 5, 6, 12);
         $this->assertFalse($current->isSameHour(new DateTime('2018-05-06T13:00:00')));
         $this->assertFalse($current->isSameHour(new DateTime('2018-06-06T12:00:00')));
     }
 
-    public function testIsCurrentHourTrue()
+    public function testIsCurrentHourTrue(): void
     {
         $this->assertTrue(Carbon::now()->isCurrentHour());
         $this->assertTrue(Carbon::now()->second(1)->isCurrentHour());
@@ -554,13 +554,13 @@ class IsTest extends AbstractTestCase
         $this->assertTrue(Carbon::now()->minute(59)->second(59)->isCurrentHour());
     }
 
-    public function testIsCurrentHourFalse()
+    public function testIsCurrentHourFalse(): void
     {
         $this->assertFalse(Carbon::now()->subHour()->isCurrentHour());
         $this->assertFalse(Carbon::now()->subDay()->isCurrentHour());
     }
 
-    public function testIsSameMinuteTrue()
+    public function testIsSameMinuteTrue(): void
     {
         $current = Carbon::create(2018, 5, 6, 12, 30);
         $this->assertTrue($current->isSameMinute(Carbon::create(2018, 5, 6, 12, 30)));
@@ -568,7 +568,7 @@ class IsTest extends AbstractTestCase
         $this->assertTrue($current->isSameMinute(Carbon::create(2018, 5, 6, 12, 30, 45)));
     }
 
-    public function testIsSameMinuteTrueWithDateTime()
+    public function testIsSameMinuteTrueWithDateTime(): void
     {
         $current = Carbon::create(2018, 5, 6, 12, 30);
         $this->assertTrue($current->isSameMinute(new DateTime('2018-05-06T12:30:00')));
@@ -576,34 +576,34 @@ class IsTest extends AbstractTestCase
         $this->assertTrue($current->isSameMinute(new DateTime('2018-05-06T12:30:40')));
     }
 
-    public function testIsSameMinuteFalse()
+    public function testIsSameMinuteFalse(): void
     {
         $current = Carbon::create(2018, 5, 6, 12, 30);
         $this->assertFalse($current->isSameMinute(Carbon::create(2018, 5, 6, 13, 31)));
         $this->assertFalse($current->isSameMinute(Carbon::create(2019, 5, 6, 13, 30)));
     }
 
-    public function testIsSameMinuteFalseWithDateTime()
+    public function testIsSameMinuteFalseWithDateTime(): void
     {
         $current = Carbon::create(2018, 5, 6, 12, 30);
         $this->assertFalse($current->isSameMinute(new DateTime('2018-05-06T13:31:00')));
         $this->assertFalse($current->isSameMinute(new DateTime('2018-05-06T17:30:00')));
     }
 
-    public function testIsCurrentMinuteTrue()
+    public function testIsCurrentMinuteTrue(): void
     {
         $this->assertTrue(Carbon::now()->isCurrentMinute());
         $this->assertTrue(Carbon::now()->second(0)->isCurrentMinute());
         $this->assertTrue(Carbon::now()->second(59)->isCurrentMinute());
     }
 
-    public function testIsCurrentMinuteFalse()
+    public function testIsCurrentMinuteFalse(): void
     {
         $this->assertFalse(Carbon::now()->subMinute()->isCurrentMinute());
         $this->assertFalse(Carbon::now()->subHour()->isCurrentMinute());
     }
 
-    public function testIsSameSecondTrue()
+    public function testIsSameSecondTrue(): void
     {
         $current = Carbon::create(2018, 5, 6, 12, 30, 13);
         $other = Carbon::create(2018, 5, 6, 12, 30, 13);
@@ -612,27 +612,27 @@ class IsTest extends AbstractTestCase
         $this->assertTrue($current->modify($current->hour.':'.$current->minute.':'.$current->second.'.999999')->isSameSecond($other));
     }
 
-    public function testIsSameSecondTrueWithDateTime()
+    public function testIsSameSecondTrueWithDateTime(): void
     {
         $current = Carbon::create(2018, 5, 6, 12, 30, 13);
         $this->assertTrue($current->isSameSecond(new DateTime('2018-05-06T12:30:13')));
     }
 
-    public function testIsSameSecondFalse()
+    public function testIsSameSecondFalse(): void
     {
         $current = Carbon::create(2018, 5, 6, 12, 30, 13);
         $this->assertFalse($current->isSameSecond(Carbon::create(2018, 5, 6, 12, 30, 55)));
         $this->assertFalse($current->isSameSecond(Carbon::create(2018, 5, 6, 14, 30, 13)));
     }
 
-    public function testIsSameSecondFalseWithDateTime()
+    public function testIsSameSecondFalseWithDateTime(): void
     {
         $current = Carbon::create(2018, 5, 6, 12, 30, 13);
         $this->assertFalse($current->isSameSecond(new DateTime('2018-05-06T13:30:54')));
         $this->assertFalse($current->isSameSecond(new DateTime('2018-05-06T13:36:13')));
     }
 
-    public function testIsCurrentSecondTrue()
+    public function testIsCurrentSecondTrue(): void
     {
         $this->assertTrue(Carbon::now()->isCurrentSecond());
         $now = Carbon::now();
@@ -640,13 +640,13 @@ class IsTest extends AbstractTestCase
         $this->assertTrue($now->modify($now->hour.':'.$now->minute.':'.$now->second.'.999999')->isCurrentSecond());
     }
 
-    public function testIsCurrentSecondFalse()
+    public function testIsCurrentSecondFalse(): void
     {
         $this->assertFalse(Carbon::now()->subSecond()->isCurrentSecond());
         $this->assertFalse(Carbon::now()->subDay()->isCurrentSecond());
     }
 
-    public function testIsSameMicrosecond()
+    public function testIsSameMicrosecond(): void
     {
         $current = new Carbon('2018-05-06T13:30:54.123456');
         $this->assertTrue($current->isSameMicrosecond(new DateTime('2018-05-06T13:30:54.123456')));
@@ -664,7 +664,7 @@ class IsTest extends AbstractTestCase
         $this->assertSame(4.0, Carbon::now()->subMicroseconds(4 * Carbon::MICROSECONDS_PER_SECOND)->diffInSeconds(Carbon::now()));
     }
 
-    public function testIsDayOfWeek()
+    public function testIsDayOfWeek(): void
     {
         // True in the past past
         $this->assertTrue(Carbon::createFromDate(2015, 5, 31)->isDayOfWeek(0));
@@ -698,13 +698,13 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::now()->addMonth()->previous(Carbon::SUNDAY)->isDayOfWeek('MONDAY'));
     }
 
-    public function testIsSameAs()
+    public function testIsSameAs(): void
     {
         $current = Carbon::createFromDate(2012, 1, 2);
         $this->assertTrue($current->isSameAs('c', $current));
     }
 
-    public function testIsSameAsWithInvalidArgument()
+    public function testIsSameAsWithInvalidArgument(): void
     {
         $this->expectException(TypeError::class);
 
@@ -712,7 +712,7 @@ class IsTest extends AbstractTestCase
         $current->isSameAs('Y-m-d', new stdClass());
     }
 
-    public function testIsSunday()
+    public function testIsSunday(): void
     {
         // True in the past past
         $this->assertTrue(Carbon::createFromDate(2015, 5, 31)->isSunday());
@@ -733,7 +733,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::now()->addMonth()->previous(Carbon::MONDAY)->isSunday());
     }
 
-    public function testIsMonday()
+    public function testIsMonday(): void
     {
         // True in the past past
         $this->assertTrue(Carbon::createFromDate(2015, 6, 1)->isMonday());
@@ -752,7 +752,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::now()->addMonth()->previous(Carbon::TUESDAY)->isMonday());
     }
 
-    public function testIsTuesday()
+    public function testIsTuesday(): void
     {
         // True in the past past
         $this->assertTrue(Carbon::createFromDate(2015, 6, 2)->isTuesday());
@@ -771,7 +771,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::now()->addMonth()->previous(Carbon::WEDNESDAY)->isTuesday());
     }
 
-    public function testIsWednesday()
+    public function testIsWednesday(): void
     {
         // True in the past past
         $this->assertTrue(Carbon::createFromDate(2015, 6, 3)->isWednesday());
@@ -790,7 +790,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::now()->addMonth()->previous(Carbon::THURSDAY)->isWednesday());
     }
 
-    public function testIsThursday()
+    public function testIsThursday(): void
     {
         // True in the past past
         $this->assertTrue(Carbon::createFromDate(2015, 6, 4)->isThursday());
@@ -809,7 +809,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::now()->addMonth()->previous(Carbon::FRIDAY)->isThursday());
     }
 
-    public function testIsFriday()
+    public function testIsFriday(): void
     {
         // True in the past past
         $this->assertTrue(Carbon::createFromDate(2015, 6, 5)->isFriday());
@@ -828,7 +828,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::now()->addMonth()->previous(Carbon::SATURDAY)->isFriday());
     }
 
-    public function testIsSaturday()
+    public function testIsSaturday(): void
     {
         // True in the past past
         $this->assertTrue(Carbon::createFromDate(2015, 6, 6)->isSaturday());
@@ -847,7 +847,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::now()->addMonth()->previous(Carbon::SUNDAY)->isSaturday());
     }
 
-    public function testIsStartOfMillisecond()
+    public function testIsStartOfMillisecond(): void
     {
         $this->assertFalse(Carbon::parse('2025-01-30 21:33:45.999999')->isStartOfMillisecond());
         $this->assertTrue(Carbon::parse('2025-01-30 21:33:45')->isStartOfMillisecond());
@@ -856,7 +856,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2025-01-30 21:33:45.999999')->isStartOfMillisecond());
     }
 
-    public function testIsEndOfMillisecond()
+    public function testIsEndOfMillisecond(): void
     {
         $this->assertTrue(Carbon::parse('2025-01-30 21:33:45.999999')->isEndOfMillisecond());
         $this->assertFalse(Carbon::parse('2025-01-30 21:33:45')->isEndOfMillisecond());
@@ -864,7 +864,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2025-01-30 21:33:45.999998')->isEndOfMillisecond());
     }
 
-    public function testIsStartOfSecond()
+    public function testIsStartOfSecond(): void
     {
         $this->assertFalse(Carbon::parse('2025-01-30 21:33:45.999999')->isStartOfSecond());
         $this->assertTrue(Carbon::parse('2025-01-30 21:33:45')->isStartOfSecond());
@@ -875,7 +875,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2025-01-30 21:33:45.001')->isStartOfSecond(Unit::Millisecond));
     }
 
-    public function testIsEndOfSecond()
+    public function testIsEndOfSecond(): void
     {
         $this->assertTrue(Carbon::parse('2025-01-30 21:33:45.999999')->isEndOfSecond());
         $this->assertFalse(Carbon::parse('2025-01-30 21:33:45')->isEndOfSecond());
@@ -885,7 +885,7 @@ class IsTest extends AbstractTestCase
         $this->assertTrue(Carbon::parse('2025-01-30 21:33:45.123456')->isEndOfSecond(Unit::Second));
     }
 
-    public function testIsStartOfMinute()
+    public function testIsStartOfMinute(): void
     {
         $this->assertFalse(Carbon::parse('2025-01-30 21:33:59.999999')->isStartOfMinute());
         $this->assertTrue(Carbon::parse('2025-01-01 22:34:00')->isStartOfMinute());
@@ -898,7 +898,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2025-12-31 21:33:59.999999')->isStartOfMinute());
     }
 
-    public function testIsEndOfMinute()
+    public function testIsEndOfMinute(): void
     {
         $this->assertTrue(Carbon::parse('2024-05-16 12:34:59.999999')->isEndOfMinute());
         $this->assertFalse(Carbon::parse('2024-05-16 12:35:00')->isEndOfMinute());
@@ -908,7 +908,7 @@ class IsTest extends AbstractTestCase
         $this->assertTrue(Carbon::parse('2024-05-16 12:34:59.123456')->isEndOfMinute(Unit::Second));
     }
 
-    public function testIsStartOfHour()
+    public function testIsStartOfHour(): void
     {
         $this->assertFalse(Carbon::parse('2025-01-30 21:59:59.999999')->isStartOfHour());
         $this->assertTrue(Carbon::parse('2025-01-01 22:00:00')->isStartOfHour());
@@ -921,7 +921,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2025-12-31 21:59:59.999999')->isStartOfHour());
     }
 
-    public function testIsEndOfHour()
+    public function testIsEndOfHour(): void
     {
         $this->assertTrue(Carbon::parse('2024-05-16 23:59:59.999999')->isEndOfHour());
         $this->assertFalse(Carbon::parse('2024-05-16 00:00:00')->isEndOfHour());
@@ -931,7 +931,7 @@ class IsTest extends AbstractTestCase
         $this->assertTrue(Carbon::parse('2024-05-16 23:59:59.123456')->isEndOfHour(Unit::Second));
     }
 
-    public function testIsStartOfDay()
+    public function testIsStartOfDay(): void
     {
         $this->assertTrue(Carbon::parse('00:00:00')->isStartOfDay(false));
         $this->assertTrue(Carbon::parse('00:00:00.999999')->isStartOfDay(false));
@@ -948,7 +948,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::now()->endOfDay()->isStartOfDay());
     }
 
-    public function testIsStartOfDayWithMicroseconds()
+    public function testIsStartOfDayWithMicroseconds(): void
     {
         $this->assertTrue(Carbon::parse('00:00:00')->isStartOfDay(true));
         $this->assertTrue(Carbon::now()->startOfDay()->isStartOfDay(true));
@@ -956,7 +956,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('00:00:00.000001')->isStartOfDay(true));
     }
 
-    public function testIsStartOfDayInterval()
+    public function testIsStartOfDayInterval(): void
     {
         $this->assertTrue(Carbon::parse('00:00:00')->isStartOfDay('15 minutes'));
         $this->assertTrue(Carbon::parse('00:14:59.999999')->isStartOfDay('15 minutes'));
@@ -984,7 +984,7 @@ class IsTest extends AbstractTestCase
         $this->assertTrue(Carbon::parse('23:59:59.999999')->isStartOfDay(interval: CarbonInterval::hours(36)));
     }
 
-    public function testIsStartOfUnit()
+    public function testIsStartOfUnit(): void
     {
         $this->assertTrue(Carbon::parse('00:00:00')->isStartOfUnit(Unit::Hour));
 
@@ -1003,7 +1003,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('Monday')->isStartOfUnit(Unit::Week, CarbonInterval::day(-1)));
     }
 
-    public function testIsEndOfDay()
+    public function testIsEndOfDay(): void
     {
         $this->assertTrue(Carbon::parse('23:59:59')->isEndOfDay(false));
         $this->assertTrue(Carbon::parse('23:59:59.000000')->isEndOfDay(false));
@@ -1020,7 +1020,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::now()->startOfDay()->isEndOfDay());
     }
 
-    public function testIsEndOfDayWithMicroseconds()
+    public function testIsEndOfDayWithMicroseconds(): void
     {
         $this->assertTrue(Carbon::parse('23:59:59.999999')->isEndOfDay(true));
         $this->assertTrue(Carbon::now()->endOfDay()->isEndOfDay(true));
@@ -1029,7 +1029,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('23:59:59.999998')->isEndOfDay(true));
     }
 
-    public function testIsEndOfDayInterval()
+    public function testIsEndOfDayInterval(): void
     {
         $this->assertTrue(Carbon::parse('23:59:59.999999')->isEndOfDay('15 minutes'));
         $this->assertTrue(Carbon::parse('23:45:00')->isEndOfDay('15 minutes'));
@@ -1054,7 +1054,7 @@ class IsTest extends AbstractTestCase
         $this->assertTrue(Carbon::parse('23:59:59.999999')->isEndOfDay(interval: CarbonInterval::hours(36)));
     }
 
-    public function testIsEndOfUnit()
+    public function testIsEndOfUnit(): void
     {
         $this->assertTrue(Carbon::parse('23:59:59.999999')->isEndOfUnit(Unit::Hour));
 
@@ -1074,7 +1074,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('Sunday 23:59:59.999999')->isEndOfUnit(Unit::Week, CarbonInterval::day(-1)));
     }
 
-    public function testIsStartOfWeek()
+    public function testIsStartOfWeek(): void
     {
         $this->assertTrue(Carbon::parse('Monday 01:06:12')->isStartOfWeek());
         $this->assertFalse(Carbon::parse('Saturday 01:06:12')->isStartOfWeek());
@@ -1091,7 +1091,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('Saturday 01:06:12')->isStartOfWeek('1 hour'));
     }
 
-    public function testIsEndOfWeek()
+    public function testIsEndOfWeek(): void
     {
         $this->assertTrue(Carbon::parse('Sunday 01:06:12')->isEndOfWeek());
         $this->assertFalse(Carbon::parse('Friday 01:06:12')->isEndOfWeek());
@@ -1108,7 +1108,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('Saturday 22:06:12')->isEndOfWeek('1 hour'));
     }
 
-    public function testIsStartOfMonth()
+    public function testIsStartOfMonth(): void
     {
         $this->assertFalse(Carbon::parse('2024-01-31 23:59:59.999999')->isStartOfMonth());
         $this->assertTrue(Carbon::parse('2024-02-01 00:00:00')->isStartOfMonth());
@@ -1121,7 +1121,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2024-02-29 23:59:59.999999')->isStartOfMonth());
     }
 
-    public function testIsEndOfMonth()
+    public function testIsEndOfMonth(): void
     {
         $this->assertTrue(Carbon::parse('2024-01-31 23:59:59.999999')->isEndOfMonth());
         $this->assertFalse(Carbon::parse('2024-02-01 00:00:00')->isEndOfMonth());
@@ -1132,7 +1132,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2024-02-29 23:59:59.999998')->isEndOfMonth(Unit::Microsecond));
     }
 
-    public function testIsStartOfQuarter()
+    public function testIsStartOfQuarter(): void
     {
         $this->assertFalse(Carbon::parse('2024-01-31 23:59:59.999999')->isStartOfQuarter());
         $this->assertTrue(Carbon::parse('2024-01-01 00:00:00')->isStartOfQuarter());
@@ -1145,7 +1145,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2024-03-31 23:59:59.999999')->isStartOfQuarter());
     }
 
-    public function testIsEndOfQuarter()
+    public function testIsEndOfQuarter(): void
     {
         $this->assertTrue(Carbon::parse('2024-12-31 23:59:59.999999')->isEndOfQuarter());
         $this->assertFalse(Carbon::parse('2024-03-01 00:00:00')->isEndOfQuarter());
@@ -1156,7 +1156,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2024-03-31 23:59:59.999998')->isEndOfQuarter(Unit::Microsecond));
     }
 
-    public function testIsStartOfYear()
+    public function testIsStartOfYear(): void
     {
         $this->assertFalse(Carbon::parse('2024-01-31 23:59:59.999999')->isStartOfYear());
         $this->assertTrue(Carbon::parse('2024-01-01 00:00:00')->isStartOfYear());
@@ -1167,7 +1167,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2024-12-31 23:59:59.999999')->isStartOfYear());
     }
 
-    public function testIsEndOfYear()
+    public function testIsEndOfYear(): void
     {
         $this->assertTrue(Carbon::parse('2024-12-31 23:59:59.999999')->isEndOfYear());
         $this->assertFalse(Carbon::parse('2024-03-01 00:00:00')->isEndOfYear());
@@ -1178,7 +1178,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2024-12-31 23:59:59.999998')->isEndOfYear(Unit::Microsecond));
     }
 
-    public function testIsStartOfDecade()
+    public function testIsStartOfDecade(): void
     {
         $this->assertFalse(Carbon::parse('2019-01-31 23:59:59.999999')->isStartOfDecade());
         $this->assertTrue(Carbon::parse('2020-01-01 00:00:00')->isStartOfDecade());
@@ -1189,7 +1189,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2029-12-31 23:59:59.999999')->isStartOfDecade());
     }
 
-    public function testIsEndOfDecade()
+    public function testIsEndOfDecade(): void
     {
         $this->assertTrue(Carbon::parse('2019-12-31 23:59:59.999999')->isEndOfDecade());
         $this->assertFalse(Carbon::parse('2020-01-01 00:00:00')->isEndOfDecade());
@@ -1200,7 +1200,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2029-12-31 23:59:59.999998')->isEndOfDecade(Unit::Microsecond));
     }
 
-    public function testIsStartOfCentury()
+    public function testIsStartOfCentury(): void
     {
         $this->assertFalse(Carbon::parse('2000-01-31 23:59:59.999999')->isStartOfCentury());
         $this->assertTrue(Carbon::parse('2001-01-01 00:00:00')->isStartOfCentury());
@@ -1211,7 +1211,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2100-12-31 23:59:59.999999')->isStartOfCentury());
     }
 
-    public function testIsEndOfCentury()
+    public function testIsEndOfCentury(): void
     {
         $this->assertTrue(Carbon::parse('2000-12-31 23:59:59.999999')->isEndOfCentury());
         $this->assertFalse(Carbon::parse('2001-01-01 00:00:00')->isEndOfCentury());
@@ -1222,7 +1222,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('2100-12-31 23:59:59.999998')->isEndOfCentury(Unit::Microsecond));
     }
 
-    public function testIsStartOfMillennium()
+    public function testIsStartOfMillennium(): void
     {
         $this->assertFalse(Carbon::parse('2000-01-31 23:59:59.999999')->isStartOfMillennium());
         $this->assertTrue(Carbon::parse('2001-01-01 00:00:00')->isStartOfMillennium());
@@ -1233,7 +1233,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('3000-12-31 23:59:59.999999')->isStartOfMillennium());
     }
 
-    public function testIsEndOfMillennium()
+    public function testIsEndOfMillennium(): void
     {
         $this->assertTrue(Carbon::parse('2000-12-31 23:59:59.999999')->isEndOfMillennium());
         $this->assertFalse(Carbon::parse('2001-01-01 00:00:00')->isEndOfMillennium());
@@ -1244,21 +1244,21 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::parse('3000-12-31 23:59:59.999998')->isEndOfMillennium(Unit::Microsecond));
     }
 
-    public function testIsMidnight()
+    public function testIsMidnight(): void
     {
         $this->assertTrue(Carbon::parse('00:00:00')->isMidnight());
 
         $this->assertFalse(Carbon::parse('15:30:45')->isMidnight());
     }
 
-    public function testIsMidday()
+    public function testIsMidday(): void
     {
         $this->assertTrue(Carbon::parse('12:00:00')->isMidday());
 
         $this->assertFalse(Carbon::parse('15:30:45')->isMidday());
     }
 
-    public function testHasFormat()
+    public function testHasFormat(): void
     {
         $this->assertTrue(Carbon::hasFormat('1975-05-01', 'Y-m-d'));
         $this->assertTrue(Carbon::hasFormat('12/30/2019', 'm/d/Y'));
@@ -1298,7 +1298,7 @@ class IsTest extends AbstractTestCase
     }
 
     #[RequiresPhp('>=8.2.0')]
-    public function testHasFormatWithExpandedYears()
+    public function testHasFormatWithExpandedYears(): void
     {
         $this->assertTrue(Carbon::hasFormat('+2024-03-05', 'X-m-d'));
         $this->assertTrue(Carbon::hasFormat('-0043-03-05', 'X-m-d'));
@@ -1311,7 +1311,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::hasFormat('204-03-05', 'x-m-d'));
     }
 
-    public function testHasFormatWithModifiers()
+    public function testHasFormatWithModifiers(): void
     {
         $this->assertTrue(Carbon::hasFormatWithModifiers('2021-05-03T00:00:00+02:00', 'Y-m-d\TH:i:sp'));
         $this->assertTrue(Carbon::hasFormatWithModifiers('2021-05-03T00:00:00+02:00', 'Y-m-d\TH:i:sP'));
@@ -1385,13 +1385,13 @@ class IsTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForFormatLetters')]
-    public function testHasFormatWithSingleLetter($letter)
+    public function testHasFormatWithSingleLetter($letter): void
     {
         $output = Carbon::now()->format($letter);
         $this->assertTrue(Carbon::hasFormat($output, $letter), "'$letter' format should match '$output'");
     }
 
-    public function testCanBeCreatedFromFormat()
+    public function testCanBeCreatedFromFormat(): void
     {
         $this->assertTrue(Carbon::canBeCreatedFromFormat('1975-05-01', 'Y-m-d'));
         $this->assertTrue(Carbon::canBeCreatedFromFormat('12/30/2019', 'm/d/Y'));
@@ -1404,7 +1404,7 @@ class IsTest extends AbstractTestCase
         $this->assertFalse(Carbon::canBeCreatedFromFormat('5', 'N'));
     }
 
-    public function testIsSameFoobar()
+    public function testIsSameFoobar(): void
     {
         $this->expectExceptionObject(new BadMethodCallException(
             'Method isSameFoobar does not exist.',
@@ -1415,7 +1415,7 @@ class IsTest extends AbstractTestCase
         $date->isSameFoobar(Carbon::parse('15:30:45'));
     }
 
-    public function testIsCurrentFoobar()
+    public function testIsCurrentFoobar(): void
     {
         $this->expectExceptionObject(new BadMethodCallException(
             'Method isCurrentFoobar does not exist.',
@@ -1428,7 +1428,7 @@ class IsTest extends AbstractTestCase
 
     #[TestWith([null])]
     #[TestWith(['2025-03-31 12:00'])]
-    public function testIs(?string $testNow)
+    public function testIs(?string $testNow): void
     {
         Carbon::setTestNow($testNow);
 
@@ -1483,7 +1483,7 @@ class IsTest extends AbstractTestCase
     #[TestWith(['2024-03-01 12:00'])]
     #[TestWith(['2025-02-28 12:00'])]
     #[TestWith(['2025-03-01 12:00'])]
-    public function testIsFebruary29(?string $testNow)
+    public function testIsFebruary29(?string $testNow): void
     {
         Carbon::setTestNow($testNow);
         $this->assertTrue(Carbon::parse('2024-02-29 12:23:45')->is('02-29'));
@@ -1495,7 +1495,7 @@ class IsTest extends AbstractTestCase
         $this->assertTrue(Carbon::parse('2025-03-01 12:23:45')->is('03-01'));
     }
 
-    public function testHasFormatWithDots()
+    public function testHasFormatWithDots(): void
     {
         $this->assertTrue(Carbon::hasFormat('2020.09.09', 'Y.m.d'));
         $this->assertFalse(Carbon::hasFormat('2020009009', 'Y.m.d'));

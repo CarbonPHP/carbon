@@ -232,7 +232,7 @@ class KoTest extends LocalizationTestCase
         '1일 3시간',
     ];
 
-    public function testSubSecondUnits()
+    public function testSubSecondUnits(): void
     {
         $this->assertSame(
             '2초 5밀리초',
@@ -256,7 +256,7 @@ class KoTest extends LocalizationTestCase
         );
     }
 
-    public function testTwoDayWords()
+    public function testTwoDayWords(): void
     {
         $options = ['options' => Carbon::ONE_DAY_WORDS | Carbon::TWO_DAY_WORDS];
 
@@ -264,7 +264,7 @@ class KoTest extends LocalizationTestCase
         $this->assertSame('모레', Carbon::now()->addDays(2)->diffForHumans($options));
     }
 
-    public function testPeriod()
+    public function testPeriod(): void
     {
         $this->assertSame(
             '4회 1주마다 2012-07-01 12:00:00부터',

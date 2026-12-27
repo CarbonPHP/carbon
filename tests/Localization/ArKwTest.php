@@ -230,7 +230,7 @@ class ArKwTest extends LocalizationTestCase
         'يوم 3 ساعات',
     ];
 
-    public function testMonthNames()
+    public function testMonthNames(): void
     {
         $this->assertSame(
             ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],

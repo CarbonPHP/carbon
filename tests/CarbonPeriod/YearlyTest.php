@@ -26,7 +26,7 @@ use Tests\AbstractTestCase;
 
 class YearlyTest extends AbstractTestCase
 {
-    public function testYearlyWithoutParameters()
+    public function testYearlyWithoutParameters(): void
     {
         Carbon::setTestNow(Carbon::parse('2020-02-29 09:52:46.321654'));
         $period = CarbonPeriod::yearly();
@@ -61,7 +61,7 @@ class YearlyTest extends AbstractTestCase
         ], $this->getDates($period, expectedDateClass: CarbonImmutable::class));
     }
 
-    public function testYearlyWithStartDate()
+    public function testYearlyWithStartDate(): void
     {
         Carbon::setTestNow(Carbon::parse('2020-01-31 09:52:46.321654'));
 
@@ -99,7 +99,7 @@ class YearlyTest extends AbstractTestCase
         ], $this->getDates($period, expectedDateClass: CarbonImmutable::class));
     }
 
-    public function testYearlyWithStartDateAndRecurrences()
+    public function testYearlyWithStartDateAndRecurrences(): void
     {
         Carbon::setTestNow(Carbon::parse('2020-01-31 09:52:46.321654'));
 
@@ -178,7 +178,7 @@ class YearlyTest extends AbstractTestCase
         ], $this->getDates($period, expectedDateClass: Carbon::class));
     }
 
-    public function testYearlyWithTimestamps()
+    public function testYearlyWithTimestamps(): void
     {
         $period = CarbonPeriod::yearly(
             start: strtotime('2020-02-29 09:52:46.321654 UTC'),
@@ -216,7 +216,7 @@ class YearlyTest extends AbstractTestCase
     public function testYearlyWithOtherDateRepresentations(
         DateTimeInterface|string|float $start,
         DateTimeInterface|string|float $end,
-    ) {
+    ): void {
         $period = CarbonPeriod::yearly(
             start: $start,
             end: $end,
@@ -238,7 +238,7 @@ class YearlyTest extends AbstractTestCase
         ], $this->getDates($period, expectedDateClass: CarbonImmutable::class));
     }
 
-    public function testYearlyWithOverflow()
+    public function testYearlyWithOverflow(): void
     {
         $period = CarbonPeriod::yearly(
             '2020-02-29',
@@ -258,7 +258,7 @@ class YearlyTest extends AbstractTestCase
         ], $this->getDates($period, expectedDateClass: CarbonImmutable::class));
     }
 
-    public function testYearlyWithEndDateAndRecurrences()
+    public function testYearlyWithEndDateAndRecurrences(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'You must specify $end or $recurrences but not both',
@@ -270,7 +270,7 @@ class YearlyTest extends AbstractTestCase
         );
     }
 
-    public function testModeIncompatibility()
+    public function testModeIncompatibility(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             '$anchorDay parameter must not be set for $mode OverflowMode::NoOverflow',

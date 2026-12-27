@@ -21,7 +21,7 @@ class MemoryLeakTest extends AbstractTestCase
 {
     private const ITERATIONS = 2000;
 
-    public function testConstructorDoesNotLeakMemory()
+    public function testConstructorDoesNotLeakMemory(): void
     {
         $periodClass = static::$periodClass;
         $start = Carbon::parse('2026-01-01');
@@ -31,25 +31,25 @@ class MemoryLeakTest extends AbstractTestCase
         $this->assertNoRetainedMemory(static fn () => $periodClass::create($start, '1 day', $end));
     }
 
-    public function testIterationDoesNotLeakMemory()
+    public function testIterationDoesNotLeakMemory(): void
     {
         $periodClass = static::$periodClass;
         $start = Carbon::parse('2026-01-01');
         $end = Carbon::parse('2026-01-31');
 
-        $this->assertNoRetainedMemory(static function () use ($periodClass, $start, $end) {
+        $this->assertNoRetainedMemory(static function () use ($periodClass, $start, $end): void {
             foreach (new $periodClass($start, $end) as $date) {
                 $date->day;
             }
         });
     }
 
-    public function testSettersDoNotLeakMemory()
+    public function testSettersDoNotLeakMemory(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass('2026-01-01', '2026-01-31');
 
-        $this->assertNoRetainedMemory(static function () use (&$period) {
+        $this->assertNoRetainedMemory(static function () use (&$period): void {
             $period = $period->setStartDate('2025-12-01')->setEndDate('2026-02-01');
         });
     }

@@ -23,7 +23,7 @@ use Tests\AbstractTestCase;
 class ToStringTest extends AbstractTestCase
 {
     #[DataProvider('dataForToString')]
-    public function testToString($period, $expected)
+    public function testToString($period, $expected): void
     {
         Carbon::setLocale('en');
         Carbon::setTestNowAndTimezone(new Carbon('2015-09-01', 'America/Toronto'));
@@ -85,7 +85,7 @@ class ToStringTest extends AbstractTestCase
         );
     }
 
-    public function testMagicToString()
+    public function testMagicToString(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create(
@@ -101,7 +101,7 @@ class ToStringTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForToIso8601String')]
-    public function testToIso8601String($period, $expected)
+    public function testToIso8601String($period, $expected): void
     {
         Carbon::setTestNowAndTimezone(new Carbon('2015-09-01', 'America/Toronto'));
 
@@ -189,7 +189,7 @@ class ToStringTest extends AbstractTestCase
         );
     }
 
-    public function testSpec()
+    public function testSpec(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create(
@@ -204,7 +204,7 @@ class ToStringTest extends AbstractTestCase
         );
     }
 
-    public function testStartOfWeekForPeriod()
+    public function testStartOfWeekForPeriod(): void
     {
         $periodClass = static::$periodClass;
         $sunday = CarbonImmutable::parse('2019-12-01');
@@ -224,7 +224,7 @@ class ToStringTest extends AbstractTestCase
         );
     }
 
-    public function testToStringCustomization()
+    public function testToStringCustomization(): void
     {
         $periodClass = static::$periodClass;
         $sunday = CarbonImmutable::parse('2019-12-01');

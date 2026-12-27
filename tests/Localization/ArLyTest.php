@@ -231,7 +231,7 @@ class ArLyTest extends LocalizationTestCase
         'يوم 3 ساعات',
     ];
 
-    public function testPluralFormsAboveOneHundred()
+    public function testPluralFormsAboveOneHundred(): void
     {
         $this->assertSame('100 ثانية', CarbonInterval::seconds(100)->forHumans());
         $this->assertSame('101 دقيقة', CarbonInterval::minutes(101)->forHumans());
@@ -239,7 +239,7 @@ class ArLyTest extends LocalizationTestCase
         $this->assertSame('103 سنوات', CarbonInterval::years(103)->forHumans());
     }
 
-    public function testPeriod()
+    public function testPeriod(): void
     {
         $this->assertSame(
             'مرتين كل أسبوع من 2012-07-01 12:00:00',

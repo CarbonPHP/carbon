@@ -17,7 +17,7 @@ use Time\Duration;
 
 class FromDurationTest extends AbstractTestCase
 {
-    public function testCreateIntervalFromDuration()
+    public function testCreateIntervalFromDuration(): void
     {
         $interval = CarbonInterval::fromDuration(Duration::fromSeconds(3661, 500_000_000));
 
@@ -30,7 +30,7 @@ class FromDurationTest extends AbstractTestCase
         $this->assertSame('PT1H1M1S', $interval->spec());
     }
 
-    public function testCreateIntervalFromNegativeDuration()
+    public function testCreateIntervalFromNegativeDuration(): void
     {
         $interval = CarbonInterval::fromDuration(Duration::fromSeconds(5)->negate());
 
@@ -39,7 +39,7 @@ class FromDurationTest extends AbstractTestCase
         $this->assertSame(1, $interval->invert);
     }
 
-    public function testCreateIntervalFromSubMicrosecondDuration()
+    public function testCreateIntervalFromSubMicrosecondDuration(): void
     {
         // Nanoseconds below microsecond precision are truncated.
         $interval = CarbonInterval::fromDuration(Duration::fromSeconds(1, 500_999_999));
@@ -48,7 +48,7 @@ class FromDurationTest extends AbstractTestCase
         $this->assertSame(500999, $interval->microseconds);
     }
 
-    public function testInstancePreservesMicrosecondPrecision()
+    public function testInstancePreservesMicrosecondPrecision(): void
     {
         $duration = Duration::fromSeconds(1, 249_000);
         $interval = CarbonInterval::instance($duration);
@@ -56,7 +56,7 @@ class FromDurationTest extends AbstractTestCase
         $this->assertSame(249, $interval->microseconds);
     }
 
-    public function testCreateIntervalFromMinimum()
+    public function testCreateIntervalFromMinimum(): void
     {
         $interval = CarbonInterval::fromDuration(Duration::fromSeconds(9_223_372_035, 999_999_999)->negate());
 
@@ -95,7 +95,7 @@ class FromDurationTest extends AbstractTestCase
         $this->assertSame(1, $interval->invert);
     }
 
-    public function testCreateIntervalFromZero()
+    public function testCreateIntervalFromZero(): void
     {
         // Nanoseconds below microsecond precision are truncated.
         $interval = CarbonInterval::fromDuration(Duration::fromSeconds(0));
@@ -105,7 +105,7 @@ class FromDurationTest extends AbstractTestCase
         $this->assertSame(0, $interval->invert);
     }
 
-    public function testCreateIntervalFromMaximum()
+    public function testCreateIntervalFromMaximum(): void
     {
         $interval = CarbonInterval::fromDuration(Duration::fromSeconds(9_223_372_035, 999_999_999));
 
@@ -117,7 +117,7 @@ class FromDurationTest extends AbstractTestCase
         $this->assertSame(0, $interval->invert);
     }
 
-    public function testRoundtrip()
+    public function testRoundtrip(): void
     {
         $interval = CarbonInterval::hours(25)->minutes(59)->seconds(59)->microseconds(999_999);
 

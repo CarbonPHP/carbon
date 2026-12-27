@@ -61,7 +61,7 @@ class NoDiscardTest extends AbstractTestCase
         ];
 
         // Dynamic calls, so static analysis does not report the result is discarded on purpose
-        $this->assertSame(array_keys($calls), $this->getDiscardWarnings(static function () use ($date, $calls) {
+        $this->assertSame(array_keys($calls), $this->getDiscardWarnings(static function () use ($date, $calls): void {
             foreach ($calls as $method => $parameters) {
                 $date->$method(...$parameters);
             }
@@ -80,7 +80,7 @@ class NoDiscardTest extends AbstractTestCase
             'addDays' => [2],
         ];
 
-        $this->assertSame([], $this->getDiscardWarnings(static function () use ($date, $calls) {
+        $this->assertSame([], $this->getDiscardWarnings(static function () use ($date, $calls): void {
             foreach ($calls as $method => $parameters) {
                 $date->$method(...$parameters);
             }

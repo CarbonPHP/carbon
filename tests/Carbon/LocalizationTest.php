@@ -34,7 +34,7 @@ use Tests\Carbon\Fixtures\NoLocaleTranslator;
 #[Group('localization')]
 class LocalizationTest extends AbstractTestCase
 {
-    public function testGetTranslator()
+    public function testGetTranslator(): void
     {
         /** @var Translator $t */
         $t = Carbon::getTranslator();
@@ -42,7 +42,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertSame('en', $t->getLocale());
     }
 
-    public function testResetTranslator()
+    public function testResetTranslator(): void
     {
         /** @var Translator $t */
         $t = MyCarbon::getTranslator();
@@ -65,7 +65,7 @@ class LocalizationTest extends AbstractTestCase
         ['zh_TW.UTF-8', 'zh_TW.utf8', 'zh_TW', 'zh'],
         '2秒前',
     ])]
-    public function testSetLocaleToAutoFromSupportedLocale(string $language, array $locales, array|string $twoSecondsAgo)
+    public function testSetLocaleToAutoFromSupportedLocale(string $language, array $locales, array|string $twoSecondsAgo): void
     {
         $currentLocale = setlocale(LC_ALL, '0');
 
@@ -83,7 +83,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertContains($diff, (array) $twoSecondsAgo);
     }
 
-    public function testSetLocaleToAutoFromUnsupportedLocale()
+    public function testSetLocaleToAutoFromUnsupportedLocale(): void
     {
         $currentLocale = setlocale(LC_ALL, '0');
 
@@ -117,7 +117,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertSame('منذ ثانيتين', $diff);
     }
 
-    public function testSetLocaleToAutoFallback()
+    public function testSetLocaleToAutoFallback(): void
     {
         $currentLocale = setlocale(LC_ALL, '0');
 
@@ -339,14 +339,14 @@ class LocalizationTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForLocales')]
-    public function testSetLocale(string $locale)
+    public function testSetLocale(string $locale): void
     {
         Carbon::setLocale($locale);
         $this->assertTrue($this->areSameLocales($locale, Carbon::getLocale()));
     }
 
     #[DataProvider('dataForLocales')]
-    public function testSetTranslator(string $locale)
+    public function testSetTranslator(string $locale): void
     {
         $ori = Carbon::getTranslator();
         $t = new Translator($locale);
@@ -361,7 +361,7 @@ class LocalizationTest extends AbstractTestCase
         Carbon::setTranslator($ori);
     }
 
-    public function testSetLocaleWithKnownLocale()
+    public function testSetLocaleWithKnownLocale(): void
     {
         Carbon::setLocale('fr');
 
@@ -376,7 +376,7 @@ class LocalizationTest extends AbstractTestCase
     #[TestWith(['pt_br'])]
     #[TestWith(['PT_br'])]
     #[TestWith(['PT_BR'])]
-    public function testSetLocaleWithMalformedLocale(string $malformedLocale)
+    public function testSetLocaleWithMalformedLocale(string $malformedLocale): void
     {
         Carbon::setLocale($malformedLocale);
         $split = preg_split('/[-_]/', $malformedLocale);
@@ -387,21 +387,21 @@ class LocalizationTest extends AbstractTestCase
         );
     }
 
-    public function testSetLocaleWithNonExistingLocale()
+    public function testSetLocaleWithNonExistingLocale(): void
     {
         Carbon::setLocale('pt-XX');
 
         $this->assertSame('pt', Carbon::getLocale());
     }
 
-    public function testSetLocaleWithUnknownLocale()
+    public function testSetLocaleWithUnknownLocale(): void
     {
         Carbon::setLocale('zz');
 
         $this->assertSame('en', Carbon::getLocale());
     }
 
-    public function testCustomTranslation()
+    public function testCustomTranslation(): void
     {
         Carbon::setLocale('en');
         /** @var Translator $translator */
@@ -420,7 +420,7 @@ class LocalizationTest extends AbstractTestCase
         Carbon::setLocale('en');
     }
 
-    public function testCustomLocalTranslation()
+    public function testCustomLocalTranslation(): void
     {
         $boringLanguage = 'en_Overboring';
         $translator = Translator::get($boringLanguage);
@@ -450,7 +450,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertSame('утра', $meridiem);
     }
 
-    public function testAddCustomTranslation()
+    public function testAddCustomTranslation(): void
     {
         $enBoring = [
             'day' => '1 boring day|%count% boring days',
@@ -520,7 +520,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertSame('en', Carbon::getLocale());
     }
 
-    public function testLocaleOption()
+    public function testLocaleOption(): void
     {
         $translator = Translator::get('en_Boring');
         $translator->setTranslations([
@@ -540,7 +540,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertSame('3 boring days 4 hours', $diff);
     }
 
-    public function testCustomWeekStart()
+    public function testCustomWeekStart(): void
     {
         Carbon::setLocale('ru');
 
@@ -570,7 +570,7 @@ class LocalizationTest extends AbstractTestCase
         Carbon::setLocale('en');
     }
 
-    public function testAddAndRemoveDirectory()
+    public function testAddAndRemoveDirectory(): void
     {
         $directory = sys_get_temp_dir().'/carbon'.mt_rand(0, 9999999);
         mkdir($directory);
@@ -601,7 +601,7 @@ class LocalizationTest extends AbstractTestCase
         Carbon::setLocale('en');
     }
 
-    public function testLocaleHasShortUnits()
+    public function testLocaleHasShortUnits(): void
     {
         $withShortUnit = [
             'year' => 'foo',
@@ -640,7 +640,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertFalse(Carbon::localeHasShortUnits($withSameShortUnitLocale));
     }
 
-    public function testLocaleHasDiffSyntax()
+    public function testLocaleHasDiffSyntax(): void
     {
         $withDiffSyntax = [
             'year' => 'foo',
@@ -667,7 +667,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertFalse(Carbon::localeHasDiffSyntax('foobar'));
     }
 
-    public function testLocaleHasDiffOneDayWords()
+    public function testLocaleHasDiffOneDayWords(): void
     {
         $withOneDayWords = [
             'year' => 'foo',
@@ -690,7 +690,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertFalse(Carbon::localeHasDiffOneDayWords($withoutOneDayWordsLocale));
     }
 
-    public function testLocaleHasDiffTwoDayWords()
+    public function testLocaleHasDiffTwoDayWords(): void
     {
         $withTwoDayWords = [
             'year' => 'foo',
@@ -712,7 +712,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertFalse(Carbon::localeHasDiffTwoDayWords($withoutTwoDayWordsLocale));
     }
 
-    public function testLocaleHasPeriodSyntax()
+    public function testLocaleHasPeriodSyntax(): void
     {
         $withPeriodSyntax = [
             'year' => 'foo',
@@ -738,14 +738,14 @@ class LocalizationTest extends AbstractTestCase
         $this->assertTrue(Carbon::localeHasPeriodSyntax('nl'));
     }
 
-    public function testUnitWithArticleHasNoPlaceholderLeft()
+    public function testUnitWithArticleHasNoPlaceholderLeft(): void
     {
         $this->assertSame('higni 1', CarbonInterval::year()->locale('luo')->forHumans(['aUnit' => true]));
         $this->assertSame('imalass', CarbonInterval::week()->locale('tzm_Latn')->forHumans(['aUnit' => true]));
         $this->assertSame('3 imalass', CarbonInterval::weeks(3)->locale('tzm_Latn')->forHumans(['aUnit' => true]));
     }
 
-    public function testUnitWithArticleForAnyCount()
+    public function testUnitWithArticleForAnyCount(): void
     {
         $now = Carbon::parse('2026-01-01');
 
@@ -755,7 +755,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertSame('0 giây trước', $now->copy()->locale('vi')->diffForHumans($now, ['aUnit' => true]));
     }
 
-    public function testPeriodRecurrencesForAnyCount()
+    public function testPeriodRecurrencesForAnyCount(): void
     {
         Carbon::setLocale('lt');
 
@@ -765,7 +765,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertSame('21 kartą kiekvieną 1 diena nuo 2018-01-01', CarbonPeriod::create('2018-01-01', '1 day', 21)->toString());
     }
 
-    public function testGetAvailableLocales()
+    public function testGetAvailableLocales(): void
     {
         $this->assertCount(\count(glob(__DIR__.'/../../src/Carbon/Lang/*.php')), Carbon::getAvailableLocales());
 
@@ -778,7 +778,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertSame(['en'], Carbon::getAvailableLocales());
     }
 
-    public function testGetAvailableLocalesInfo()
+    public function testGetAvailableLocalesInfo(): void
     {
         $infos = Carbon::getAvailableLocalesInfo();
         $this->assertCount(\count(Carbon::getAvailableLocales()), Carbon::getAvailableLocalesInfo());
@@ -787,21 +787,21 @@ class LocalizationTest extends AbstractTestCase
         $this->assertSame('English', $infos['en']->getIsoName());
     }
 
-    public function testGeorgianSpecialFromNowTranslation()
+    public function testGeorgianSpecialFromNowTranslation(): void
     {
         $diff = Carbon::now()->locale('ka')->addWeeks(3)->diffForHumans();
 
         $this->assertSame('3 კვირაში', $diff);
     }
 
-    public function testSinhaleseSpecialAfterTranslation()
+    public function testSinhaleseSpecialAfterTranslation(): void
     {
         $diff = Carbon::now()->locale('si')->addDays(3)->diffForHumans(Carbon::now());
 
         $this->assertSame('දින 3 න්', $diff);
     }
 
-    public function testWeekDayMultipleForms()
+    public function testWeekDayMultipleForms(): void
     {
         $date = Carbon::parse('2018-10-10')->locale('ru');
 
@@ -817,7 +817,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertSame('минулої середи', $date->isoFormat('[минулої] dddd'));
     }
 
-    public function testTranslationCustomWithCustomTranslator()
+    public function testTranslationCustomWithCustomTranslator(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Translator does not implement Symfony\Contracts\Translation\TranslatorInterface '.
@@ -831,7 +831,7 @@ class LocalizationTest extends AbstractTestCase
         $date->getTranslationMessage('foo');
     }
 
-    public function testNoLocaleTranslator()
+    public function testNoLocaleTranslator(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage(
@@ -845,7 +845,7 @@ class LocalizationTest extends AbstractTestCase
         $date->locale;
     }
 
-    public function testTranslateTimeStringTo()
+    public function testTranslateTimeStringTo(): void
     {
         $date = Carbon::parse('2019-07-05')->locale('de');
         $baseString = $date->isoFormat('LLLL');
@@ -855,7 +855,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertSame('vendredi, 5. juillet 2019 00:00', $date->translateTimeStringTo($baseString, 'fr'));
     }
 
-    public function testTranslateTimeStringWithOptionalSpaceInUnits()
+    public function testTranslateTimeStringWithOptionalSpaceInUnits(): void
     {
         $this->assertSame('2 小时', Carbon::translateTimeString('2 hours', 'en', 'zh'));
         $this->assertSame('3 天', Carbon::translateTimeString('3 days', 'en', 'zh_TW'));
@@ -864,7 +864,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertSame('1 年', Carbon::parse('2019-07-05')->translateTimeStringTo('1 year', 'zh'));
     }
 
-    public function testParseFromLocaleWithOptionalSpaceInUnits()
+    public function testParseFromLocaleWithOptionalSpaceInUnits(): void
     {
         Carbon::setTestNow('2026-03-15 12:00:00 UTC');
 
@@ -872,7 +872,7 @@ class LocalizationTest extends AbstractTestCase
         $this->assertSame('2026-03-15 14:00:00', Carbon::parseFromLocale('+2小時', 'zh_TW', 'UTC')->format('Y-m-d H:i:s'));
     }
 
-    public function testFallbackLocales()
+    public function testFallbackLocales(): void
     {
         // /!\ Used for backward compatibility, please avoid this method
         // @see testMultiLocales() as preferred method
@@ -936,7 +936,7 @@ class LocalizationTest extends AbstractTestCase
         Carbon::setTranslator(new Translator('en'));
     }
 
-    public function testCallableMeridiemIsNotMaskedByFallbackLocale()
+    public function testCallableMeridiemIsNotMaskedByFallbackLocale(): void
     {
         // zh_CN, zh_TW (via zh_Hant) and bn define "meridiem" as a callable; en defines meridiem.0/meridiem.1.
         // With en as fallback, the indexed lookup must not win over the locale's callable.
@@ -967,7 +967,7 @@ class LocalizationTest extends AbstractTestCase
         Carbon::setTranslator(new Translator('en'));
     }
 
-    public function testMultiLocales()
+    public function testMultiLocales(): void
     {
         $myDialect = 'xx_MY_Dialect';
         $secondChoice = 'xy_MY_Dialect';
@@ -990,7 +990,7 @@ class LocalizationTest extends AbstractTestCase
         ]));
     }
 
-    public function testStandAloneMonthsInLLLFormat()
+    public function testStandAloneMonthsInLLLFormat(): void
     {
         $this->assertSame(
             '29 февраля 2020 г., 12:24',
@@ -999,7 +999,7 @@ class LocalizationTest extends AbstractTestCase
         );
     }
 
-    public function testStandAloneMonthName()
+    public function testStandAloneMonthName(): void
     {
         $this->assertSame(
             'февраль',
@@ -1008,7 +1008,7 @@ class LocalizationTest extends AbstractTestCase
         );
     }
 
-    public function testShortMonthNameInFormat()
+    public function testShortMonthNameInFormat(): void
     {
         $this->assertSame(
             '29. мая',
@@ -1022,7 +1022,7 @@ class LocalizationTest extends AbstractTestCase
         );
     }
 
-    public function testStandAloneShortMonthName()
+    public function testStandAloneShortMonthName(): void
     {
         $this->assertSame(
             'май',
@@ -1031,7 +1031,7 @@ class LocalizationTest extends AbstractTestCase
         );
     }
 
-    public function testAgoDeclension()
+    public function testAgoDeclension(): void
     {
         $this->assertSame(
             'година',
@@ -1044,7 +1044,7 @@ class LocalizationTest extends AbstractTestCase
         );
     }
 
-    public function testAustriaGermanJanuary()
+    public function testAustriaGermanJanuary(): void
     {
         $this->assertSame(
             'Jänner',
@@ -1067,7 +1067,7 @@ class LocalizationTest extends AbstractTestCase
         );
     }
 
-    public function testDeclensionModes()
+    public function testDeclensionModes(): void
     {
         Carbon::setTestNow('2022-12-30');
         $this->assertSame(
@@ -1094,7 +1094,7 @@ class LocalizationTest extends AbstractTestCase
 
     /** @see https://github.com/CarbonPHP/carbon/issues/57 */
     #[Group('memory')]
-    public function testResetMessagesMemoryConsumptionAbsolute()
+    public function testResetMessagesMemoryConsumptionAbsolute(): void
     {
         Carbon::getTranslator()->resetMessages('en');
 
@@ -1111,7 +1111,7 @@ class LocalizationTest extends AbstractTestCase
 
     /** @see https://github.com/CarbonPHP/carbon/issues/57 */
     #[Group('memory')]
-    public function testResetMessagesMemoryConsumptionRelative()
+    public function testResetMessagesMemoryConsumptionRelative(): void
     {
         $n = 1000;
 
@@ -1138,7 +1138,7 @@ class LocalizationTest extends AbstractTestCase
     #[TestWith(['май', 'May'])]
     #[TestWith(['февраль', 'February'])]
     #[TestWith(['февраля', 'February'])]
-    public function testTranslateMonthsEitherStandaloneOrNot(string $ru, string $en)
+    public function testTranslateMonthsEitherStandaloneOrNot(string $ru, string $en): void
     {
         $this->assertSame($en, Carbon::translateTimeString($ru, 'ru', 'en'));
     }

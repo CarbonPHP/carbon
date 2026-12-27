@@ -21,7 +21,7 @@ use Time\Duration;
 
 class ToDurationTest extends AbstractTestCase
 {
-    public function testConvertTimeOnlyIntervalToDuration()
+    public function testConvertTimeOnlyIntervalToDuration(): void
     {
         $duration = CarbonInterval::hours(1)->minutes(1)->seconds(1)->toDuration();
 
@@ -39,7 +39,7 @@ class ToDurationTest extends AbstractTestCase
         65,
         65_000,
     ])]
-    public function testConvertMicrosecondsToDurationNanoseconds(int $microseconds, int $nanoseconds)
+    public function testConvertMicrosecondsToDurationNanoseconds(int $microseconds, int $nanoseconds): void
     {
         $duration = CarbonInterval::seconds(1)->microseconds($microseconds)->toDuration();
 
@@ -48,7 +48,7 @@ class ToDurationTest extends AbstractTestCase
         $this->assertFalse($duration->negative);
     }
 
-    public function testTruncateSubMicrosecondRemainder()
+    public function testTruncateSubMicrosecondRemainder(): void
     {
         // CarbonInterval stores microseconds; nanosecond remainder is truncated.
         $duration = CarbonInterval::seconds(2)->microseconds(123456)->toDuration();
@@ -57,7 +57,7 @@ class ToDurationTest extends AbstractTestCase
         $this->assertSame(123456000, $duration->nanoseconds);
     }
 
-    public function testConvertNegativeIntervalToDuration()
+    public function testConvertNegativeIntervalToDuration(): void
     {
         $duration = CarbonInterval::seconds(-5)->toDuration();
 
@@ -65,7 +65,7 @@ class ToDurationTest extends AbstractTestCase
         $this->assertSame(5, $duration->seconds);
     }
 
-    public function testConvertNegativeMillisecondsIntervalToDuration()
+    public function testConvertNegativeMillisecondsIntervalToDuration(): void
     {
         $duration = CarbonInterval::create(seconds: -5, microseconds: -300_000)->toDuration();
 
@@ -80,7 +80,7 @@ class ToDurationTest extends AbstractTestCase
         $this->assertSame(700_000_000, $duration->nanoseconds);
     }
 
-    public function testConvertInvertedIntervalToDuration()
+    public function testConvertInvertedIntervalToDuration(): void
     {
         $duration = CarbonInterval::minutes(3)->invert()->toDuration();
 
@@ -88,7 +88,7 @@ class ToDurationTest extends AbstractTestCase
         $this->assertSame(180, $duration->seconds);
     }
 
-    public function testCastIntervalToDuration()
+    public function testCastIntervalToDuration(): void
     {
         $duration = CarbonInterval::minutes(3)->invert()->cast(Duration::class);
 
@@ -96,28 +96,28 @@ class ToDurationTest extends AbstractTestCase
         $this->assertSame(180, $duration->seconds);
     }
 
-    public function testConvertDateBearingIntervalToDurationThrows()
+    public function testConvertDateBearingIntervalToDurationThrows(): void
     {
         $this->expectException(InvalidIntervalException::class);
 
         CarbonInterval::days(1)->toDuration();
     }
 
-    public function testConvertMonthsBearingIntervalToDurationThrows()
+    public function testConvertMonthsBearingIntervalToDurationThrows(): void
     {
         $this->expectException(InvalidIntervalException::class);
 
         CarbonInterval::months(2)->toDuration();
     }
 
-    public function testMaximumMicrosedondsForConversion()
+    public function testMaximumMicrosedondsForConversion(): void
     {
         $this->expectException(InvalidIntervalException::class);
 
         CarbonInterval::create(seconds: -5, microseconds: 1_300_000)->toDuration();
     }
 
-    public function testRoundtrip()
+    public function testRoundtrip(): void
     {
         $interval = CarbonInterval::hours(25)->minutes(59)->seconds(59)->microseconds(999999);
 

@@ -5303,7 +5303,7 @@ class WeekTest extends AbstractTestCase
         ],
     ];
 
-    public function testWeekUtils()
+    public function testWeekUtils(): void
     {
         foreach (static::SAMPLE as $date => [$weekYear, $isoWeekYear, $week, $isoWeek, $weeksInYear, $isoWeeksInYear]) {
             $carbon = Carbon::parse("$date 00:00:00")->locale('en_US');
@@ -5317,7 +5317,7 @@ class WeekTest extends AbstractTestCase
         }
     }
 
-    public function testSetters()
+    public function testSetters(): void
     {
         $d = Carbon::parse('2018-01-01');
         $this->assertSame(52, $d->weeksInYear);
@@ -5410,7 +5410,7 @@ class WeekTest extends AbstractTestCase
         $this->assertSame('2019-01-25', $d->format('Y-m-d'));
     }
 
-    public function testWeekYearSettersKeepTime()
+    public function testWeekYearSettersKeepTime(): void
     {
         $d = Carbon::parse('2017-01-01 15:42:07.123456')->locale('en_US');
         $d->weekYear = 2015;
@@ -5433,7 +5433,7 @@ class WeekTest extends AbstractTestCase
         $this->assertSame('2028-03-02 08:15:30.500000', $d->format('Y-m-d H:i:s.u'));
     }
 
-    public function testWeekday()
+    public function testWeekday(): void
     {
         $d = Carbon::parse('2018-08-08')->locale('en_US');
         $this->assertSame(CarbonInterface::WEDNESDAY, $d->weekday());
@@ -5462,7 +5462,7 @@ class WeekTest extends AbstractTestCase
         $this->assertSame('2022-10-18 00:00', Carbon::today()->weekday(CarbonInterface::TUESDAY)->format('Y-m-d H:i'));
     }
 
-    public function testWeekStartAndEnd()
+    public function testWeekStartAndEnd(): void
     {
         $this->assertSame(CarbonInterface::MONDAY, Carbon::getWeekStartsAt());
         $this->assertSame(CarbonInterface::SUNDAY, Carbon::getWeekEndsAt());
@@ -5484,7 +5484,7 @@ class WeekTest extends AbstractTestCase
     }
 
     #[DataProvider('getDaysFromStartOfWeekDataProvider')]
-    public function testGetDaysFromStartOfWeek(string $locale, string $date, int $daysCount)
+    public function testGetDaysFromStartOfWeek(string $locale, string $date, int $daysCount): void
     {
         $this->assertSame(
             $daysCount,
@@ -5517,7 +5517,7 @@ class WeekTest extends AbstractTestCase
     }
 
     #[DataProvider('getDaysFromStartOfWeekDataProviderExplicit')]
-    public function testGetDaysFromStartOfWeekExplicit(int $start, string $date, int $daysCount)
+    public function testGetDaysFromStartOfWeekExplicit(int $start, string $date, int $daysCount): void
     {
         static $locales = [null, 'pt_BR', 'de_CH', 'ar_MA'];
         $carbon = Carbon::parse($date);
@@ -5554,7 +5554,7 @@ class WeekTest extends AbstractTestCase
         ];
     }
 
-    public function testSetDaysFromStartOfWeek()
+    public function testSetDaysFromStartOfWeek(): void
     {
         $this->assertSame(
             '2022-11-29 23:59:59.999999',

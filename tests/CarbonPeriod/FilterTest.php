@@ -33,7 +33,7 @@ class FilterTest extends AbstractTestCase
         };
     }
 
-    public function testGetAndSetFilters()
+    public function testGetAndSetFilters(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass();
@@ -46,7 +46,7 @@ class FilterTest extends AbstractTestCase
         $this->assertMutatorResult($period, $result);
     }
 
-    public function testUpdateInternalStateWhenBuiltInFiltersAreRemoved()
+    public function testUpdateInternalStateWhenBuiltInFiltersAreRemoved(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass(
@@ -71,7 +71,7 @@ class FilterTest extends AbstractTestCase
         $this->assertNull($result->getRecurrences());
     }
 
-    public function testResetFilters()
+    public function testResetFilters(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass(
@@ -93,7 +93,7 @@ class FilterTest extends AbstractTestCase
         ], $period->getFilters());
     }
 
-    public function testAddAndPrependFilters()
+    public function testAddAndPrependFilters(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass();
@@ -110,7 +110,7 @@ class FilterTest extends AbstractTestCase
         ], $result->getFilters());
     }
 
-    public function testRemoveFilterByInstance()
+    public function testRemoveFilterByInstance(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass();
@@ -136,7 +136,7 @@ class FilterTest extends AbstractTestCase
         ], $result->getFilters());
     }
 
-    public function testRemoveFilterByName()
+    public function testRemoveFilterByName(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass();
@@ -165,7 +165,7 @@ class FilterTest extends AbstractTestCase
         ], $result->getFilters());
     }
 
-    public function testAcceptOnlyWeekdays()
+    public function testAcceptOnlyWeekdays(): void
     {
         $periodClass = static::$periodClass;
 
@@ -191,7 +191,7 @@ class FilterTest extends AbstractTestCase
     /**
      * @throws \Exception
      */
-    public function testAcceptOnlySingleYear()
+    public function testAcceptOnlySingleYear(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass(
@@ -215,7 +215,7 @@ class FilterTest extends AbstractTestCase
     /**
      * @throws \Exception
      */
-    public function testEndIteration()
+    public function testEndIteration(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass(
@@ -236,7 +236,7 @@ class FilterTest extends AbstractTestCase
         );
     }
 
-    public function testRecurrences()
+    public function testRecurrences(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass(
@@ -268,7 +268,7 @@ class FilterTest extends AbstractTestCase
         );
     }
 
-    public function testChangeNumberOfRecurrences()
+    public function testChangeNumberOfRecurrences(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass(
@@ -286,7 +286,7 @@ class FilterTest extends AbstractTestCase
         );
     }
 
-    public function testCallbackArguments()
+    public function testCallbackArguments(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass(
@@ -310,7 +310,7 @@ class FilterTest extends AbstractTestCase
         $this->assertTrue($wasCalled);
     }
 
-    public function testThrowExceptionWhenNextValidDateCannotBeFound()
+    public function testThrowExceptionWhenNextValidDateCannotBeFound(): void
     {
         $this->expectExceptionObject(new RuntimeException(
             'Could not find next valid date.',
@@ -330,7 +330,7 @@ class FilterTest extends AbstractTestCase
         iterator_to_array($period);
     }
 
-    public function testRemoveBuildInFilters()
+    public function testRemoveBuildInFilters(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create(new DateTime('2018-04-16'), new DateTime('2018-07-15'))->setRecurrences(3);
@@ -341,7 +341,7 @@ class FilterTest extends AbstractTestCase
         $this->assertSame([], $result->getFilters());
     }
 
-    public function testAcceptEveryOther()
+    public function testAcceptEveryOther(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass(
@@ -364,7 +364,7 @@ class FilterTest extends AbstractTestCase
         );
     }
 
-    public function testEndIterationFilter()
+    public function testEndIterationFilter(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass('2018-04-16', 5);
@@ -375,7 +375,7 @@ class FilterTest extends AbstractTestCase
         $this->assertSame([], $this->standardizeDates($result));
     }
 
-    public function testAcceptOnlyEvenDays()
+    public function testAcceptOnlyEvenDays(): void
     {
         $period = CarbonPeriodFactory::withEvenDaysFilter(static::$periodClass);
 
@@ -385,7 +385,7 @@ class FilterTest extends AbstractTestCase
         );
     }
 
-    public function testAddFilterFromCarbonMethod()
+    public function testAddFilterFromCarbonMethod(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2018-01-01', '2018-06-01');
@@ -399,7 +399,7 @@ class FilterTest extends AbstractTestCase
         );
     }
 
-    public function testAddFilterFromCarbonMacro()
+    public function testAddFilterFromCarbonMacro(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2018-01-01', '2018-06-01');
@@ -420,7 +420,7 @@ class FilterTest extends AbstractTestCase
         );
     }
 
-    public function testAddFilterFromCarbonMethodWithArguments()
+    public function testAddFilterFromCarbonMethodWithArguments(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2017-01-01', 'P2M16D', '2018-12-31');
@@ -434,7 +434,7 @@ class FilterTest extends AbstractTestCase
         );
     }
 
-    public function testRemoveFilterFromCarbonMethod()
+    public function testRemoveFilterFromCarbonMethod(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('1970-01-01', '1970-01-03')->addFilter('isFuture');
@@ -448,7 +448,7 @@ class FilterTest extends AbstractTestCase
         );
     }
 
-    public function testInvalidCarbonMethodShouldNotBeConvertedToCallback()
+    public function testInvalidCarbonMethodShouldNotBeConvertedToCallback(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass();
@@ -461,7 +461,7 @@ class FilterTest extends AbstractTestCase
         ], $result->getFilters());
     }
 
-    public function testAddCallableFilters()
+    public function testAddCallableFilters(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass();
@@ -476,7 +476,7 @@ class FilterTest extends AbstractTestCase
         ], $result->getFilters());
     }
 
-    public function testRemoveCallableFilters()
+    public function testRemoveCallableFilters(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass();
@@ -494,7 +494,7 @@ class FilterTest extends AbstractTestCase
         $this->assertSame([], $result->getFilters());
     }
 
-    public function testRunCallableFilters()
+    public function testRunCallableFilters(): void
     {
         include_once 'Fixtures/filters.php';
 

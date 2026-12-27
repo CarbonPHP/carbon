@@ -32,88 +32,88 @@ class DiffTest extends AbstractTestCase
         parent::wrapWithTestNow($func, $dt ?: Carbon::createMidnightDate(2012, 1, 1));
     }
 
-    public function testDiffAsCarbonInterval()
+    public function testDiffAsCarbonInterval(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertCarbonInterval($dt->diff($dt->copy()->addYear()), 1, 0, 0, 0, 0, 0);
         $this->assertTrue($dt->diff($dt)->isEmpty());
     }
 
-    public function testDiffInYearsPositive()
+    public function testDiffInYearsPositive(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(1, (int) $dt->diffInYears($dt->copy()->addYear()));
     }
 
-    public function testDiffInYearsNegativeWithSign()
+    public function testDiffInYearsNegativeWithSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(-1, (int) $dt->diffInYears($dt->copy()->subYear()));
     }
 
-    public function testDiffInYearsNegativeNoSign()
+    public function testDiffInYearsNegativeNoSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(1, (int) $dt->diffInYears($dt->copy()->subYear(), true));
     }
 
-    public function testDiffInYearsVsDefaultNow()
+    public function testDiffInYearsVsDefaultNow(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame(1, (int) Carbon::now()->subYear()->diffInYears());
         });
     }
 
-    public function testDiffInYearsEnsureIsTruncated()
+    public function testDiffInYearsEnsureIsTruncated(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(1, (int) $dt->diffInYears($dt->copy()->addYear()->addMonths(7)));
     }
 
-    public function testDiffInQuartersPositive()
+    public function testDiffInQuartersPositive(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(1, (int) $dt->diffInQuarters($dt->copy()->addQuarter()->addDay()));
     }
 
-    public function testDiffInQuartersNegativeWithSign()
+    public function testDiffInQuartersNegativeWithSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(-4, (int) $dt->diffInQuarters($dt->copy()->subQuarters(4)));
     }
 
-    public function testDiffInQuartersNegativeWithNoSign()
+    public function testDiffInQuartersNegativeWithNoSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(4, (int) $dt->diffInQuarters($dt->copy()->subQuarters(4), true));
     }
 
-    public function testDiffInQuartersVsDefaultNow()
+    public function testDiffInQuartersVsDefaultNow(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame(4, (int) Carbon::now()->subYear()->diffInQuarters());
         });
     }
 
-    public function testDiffInQuartersEnsureIsTruncated()
+    public function testDiffInQuartersEnsureIsTruncated(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(1, (int) $dt->diffInQuarters($dt->copy()->addQuarter()->addDays(12)));
     }
 
-    public function testDiffInMonthsPositive()
+    public function testDiffInMonthsPositive(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(13, (int) $dt->diffInMonths($dt->copy()->addYear()->addMonth()));
     }
 
-    public function testDiffInMonthsNegativeWithSign()
+    public function testDiffInMonthsNegativeWithSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(-11, (int) $dt->diffInMonths($dt->copy()->subYear()->addMonth()));
     }
 
-    public function testDiffInMonthsWithTimezone()
+    public function testDiffInMonthsWithTimezone(): void
     {
         $first = new Carbon('2022-12-01 00:00:00.0 Africa/Nairobi');
         $second = new Carbon('2022-11-01 00:00:00.0 Africa/Nairobi');
@@ -154,57 +154,57 @@ class DiffTest extends AbstractTestCase
         $this->assertVeryClose(1 - 5 / 24 / 31, $second->diffInMonths($first));
     }
 
-    public function testDiffInMonthsNegativeNoSign()
+    public function testDiffInMonthsNegativeNoSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(11, (int) $dt->diffInMonths($dt->copy()->subYear()->addMonth(), true));
     }
 
-    public function testDiffInMonthsVsDefaultNow()
+    public function testDiffInMonthsVsDefaultNow(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame(12, (int) Carbon::now()->subYear()->diffInMonths());
         });
     }
 
-    public function testDiffInMonthsEnsureIsTruncated()
+    public function testDiffInMonthsEnsureIsTruncated(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(1, (int) $dt->diffInMonths($dt->copy()->addMonth()->addDays(16)));
     }
 
-    public function testDiffInDaysPositive()
+    public function testDiffInDaysPositive(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(366, (int) $dt->diffInDays($dt->copy()->addYear()));
     }
 
-    public function testDiffInDaysNegativeWithSign()
+    public function testDiffInDaysNegativeWithSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(-365, (int) $dt->diffInDays($dt->copy()->subYear(), false));
     }
 
-    public function testDiffInDaysNegativeNoSign()
+    public function testDiffInDaysNegativeNoSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(-365, (int) $dt->diffInDays($dt->copy()->subYear()));
     }
 
-    public function testDiffInDaysVsDefaultNow()
+    public function testDiffInDaysVsDefaultNow(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame(7, (int) Carbon::now()->subWeek()->diffInDays());
         });
     }
 
-    public function testDiffInDaysEnsureIsTruncated()
+    public function testDiffInDaysEnsureIsTruncated(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(1, (int) $dt->diffInDays($dt->copy()->addDay()->addHours(13)));
     }
 
-    public function testDiffInDaysFilteredPositiveWithMutated()
+    public function testDiffInDaysFilteredPositiveWithMutated(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(5, (int) $dt->diffInDaysFiltered(function (Carbon $date) {
@@ -212,7 +212,7 @@ class DiffTest extends AbstractTestCase
         }, $dt->copy()->endOfMonth()));
     }
 
-    public function testDiffInDaysFilteredPositiveWithSecondObject()
+    public function testDiffInDaysFilteredPositiveWithSecondObject(): void
     {
         $dt1 = Carbon::createFromDate(2000, 1, 1);
         $dt2 = Carbon::createFromDate(2000, 1, 31);
@@ -222,7 +222,7 @@ class DiffTest extends AbstractTestCase
         }, $dt2));
     }
 
-    public function testDiffInDaysFilteredNegativeNoSignWithMutated()
+    public function testDiffInDaysFilteredNegativeNoSignWithMutated(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 31);
         $this->assertSame(-5, $dt->diffInDaysFiltered(function (Carbon $date) {
@@ -230,7 +230,7 @@ class DiffTest extends AbstractTestCase
         }, $dt->copy()->startOfMonth()));
     }
 
-    public function testDiffInDaysFilteredNegativeNoSignWithSecondObject()
+    public function testDiffInDaysFilteredNegativeNoSignWithSecondObject(): void
     {
         $dt1 = Carbon::createFromDate(2000, 1, 31);
         $dt2 = Carbon::createFromDate(2000, 1, 1);
@@ -240,7 +240,7 @@ class DiffTest extends AbstractTestCase
         }, $dt2, true));
     }
 
-    public function testDiffInDaysFilteredNegativeWithSignWithMutated()
+    public function testDiffInDaysFilteredNegativeWithSignWithMutated(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 31);
         $this->assertSame(-5, $dt->diffInDaysFiltered(function (Carbon $date) {
@@ -248,7 +248,7 @@ class DiffTest extends AbstractTestCase
         }, $dt->copy()->startOfMonth()));
     }
 
-    public function testDiffInDaysFilteredNegativeWithSignWithSecondObject()
+    public function testDiffInDaysFilteredNegativeWithSignWithSecondObject(): void
     {
         $dt1 = Carbon::createFromDate(2000, 1, 31);
         $dt2 = Carbon::createFromDate(2000, 1, 1);
@@ -258,7 +258,7 @@ class DiffTest extends AbstractTestCase
         }, $dt2));
     }
 
-    public function testDiffInHoursFiltered()
+    public function testDiffInHoursFiltered(): void
     {
         $dt1 = Carbon::createFromDate(2000, 1, 31)->endOfDay();
         $dt2 = Carbon::createFromDate(2000, 1, 1)->startOfDay();
@@ -268,7 +268,7 @@ class DiffTest extends AbstractTestCase
         }, $dt2));
     }
 
-    public function testDiffInHoursFilteredNegative()
+    public function testDiffInHoursFilteredNegative(): void
     {
         $dt1 = Carbon::createFromDate(2000, 1, 31)->endOfDay();
         $dt2 = Carbon::createFromDate(2000, 1, 1)->startOfDay();
@@ -278,7 +278,7 @@ class DiffTest extends AbstractTestCase
         }, $dt2));
     }
 
-    public function testDiffInHoursFilteredWorkHoursPerWeek()
+    public function testDiffInHoursFilteredWorkHoursPerWeek(): void
     {
         $dt1 = Carbon::createFromDate(2000, 1, 5)->endOfDay();
         $dt2 = Carbon::createFromDate(2000, 1, 1)->startOfDay();
@@ -288,7 +288,7 @@ class DiffTest extends AbstractTestCase
         }, $dt2));
     }
 
-    public function testDiffFilteredUsingMinutesPositiveWithMutated()
+    public function testDiffFilteredUsingMinutesPositiveWithMutated(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1)->startOfDay();
         $this->assertSame(60, $dt->diffFiltered(CarbonInterval::minute(), function (Carbon $date) {
@@ -296,7 +296,7 @@ class DiffTest extends AbstractTestCase
         }, Carbon::createFromDate(2000, 1, 1)->endOfDay()));
     }
 
-    public function testDiffFilteredPositiveWithSecondObject()
+    public function testDiffFilteredPositiveWithSecondObject(): void
     {
         $dt1 = Carbon::create(2000, 1, 1);
         $dt2 = $dt1->copy()->addSeconds(80);
@@ -306,7 +306,7 @@ class DiffTest extends AbstractTestCase
         }, $dt2));
     }
 
-    public function testDiffFilteredNegativeNoSignWithMutated()
+    public function testDiffFilteredNegativeNoSignWithMutated(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 31);
 
@@ -315,7 +315,7 @@ class DiffTest extends AbstractTestCase
         }, $dt->copy()->startOfMonth()));
     }
 
-    public function testDiffFilteredNegativeNoSignWithSecondObject()
+    public function testDiffFilteredNegativeNoSignWithSecondObject(): void
     {
         $dt1 = Carbon::createFromDate(2006, 1, 31);
         $dt2 = Carbon::createFromDate(2000, 1, 1);
@@ -325,7 +325,7 @@ class DiffTest extends AbstractTestCase
         }, $dt2));
     }
 
-    public function testDiffFilteredNegativeWithSignWithMutated()
+    public function testDiffFilteredNegativeWithSignWithMutated(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 31);
         $this->assertSame(-4, $dt->diffFiltered(CarbonInterval::week(), function (Carbon $date) {
@@ -333,7 +333,7 @@ class DiffTest extends AbstractTestCase
         }, $dt->copy()->subMonths(3), false));
     }
 
-    public function testDiffFilteredNegativeWithSignWithSecondObject()
+    public function testDiffFilteredNegativeWithSignWithSecondObject(): void
     {
         $dt1 = Carbon::createFromDate(2001, 1, 31);
         $dt2 = Carbon::createFromDate(1999, 1, 1);
@@ -343,7 +343,7 @@ class DiffTest extends AbstractTestCase
         }, $dt2, false));
     }
 
-    public function testBug188DiffWithSameDates()
+    public function testBug188DiffWithSameDates(): void
     {
         $start = Carbon::create(2014, 10, 8, 15, 20, 0);
         $end = $start->copy();
@@ -352,7 +352,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(0, $start->diffInWeekdays($end));
     }
 
-    public function testBug188DiffWithDatesOnlyHoursApart()
+    public function testBug188DiffWithDatesOnlyHoursApart(): void
     {
         $start = Carbon::create(2014, 10, 8, 15, 20, 0);
         $end = $start->copy();
@@ -361,7 +361,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(0, $start->diffInWeekdays($end));
     }
 
-    public function testBug188DiffWithSameDates1DayApart()
+    public function testBug188DiffWithSameDates1DayApart(): void
     {
         $start = Carbon::create(2014, 10, 8, 15, 20, 0);
         $end = $start->copy()->addDay();
@@ -370,7 +370,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(1, $start->diffInWeekdays($end));
     }
 
-    public function testBug188DiffWithDatesOnTheWeekend()
+    public function testBug188DiffWithDatesOnTheWeekend(): void
     {
         $start = Carbon::create(2014, 1, 1, 0, 0, 0);
         $start->next(Carbon::SATURDAY);
@@ -380,7 +380,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(0, $start->diffInWeekdays($end));
     }
 
-    public function testNearlyOneDayDiff()
+    public function testNearlyOneDayDiff(): void
     {
         $this->assertVeryClose(
             -0.9999999999884258,
@@ -392,7 +392,7 @@ class DiffTest extends AbstractTestCase
         );
     }
 
-    public function testBug2798ConsistencyWithDiffInDays()
+    public function testBug2798ConsistencyWithDiffInDays(): void
     {
         // 0 hour diff
         $s1 = Carbon::create(2023, 6, 6, 15, 0, 0);
@@ -440,105 +440,105 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(1, (int) $s5->diffInDays($e5));
     }
 
-    public function testDiffInWeekdaysPositive()
+    public function testDiffInWeekdaysPositive(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(21, $dt->diffInWeekdays($dt->copy()->addMonth()));
     }
 
-    public function testDiffInWeekdaysNegativeNoSign()
+    public function testDiffInWeekdaysNegativeNoSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 31);
         $this->assertSame(20, $dt->diffInWeekdays($dt->copy()->startOfMonth(), true));
     }
 
-    public function testDiffInWeekdaysNegativeWithSign()
+    public function testDiffInWeekdaysNegativeWithSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 31);
         $this->assertSame(-20, $dt->diffInWeekdays($dt->copy()->startOfMonth()));
     }
 
-    public function testDiffInWeekendDaysPositive()
+    public function testDiffInWeekendDaysPositive(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(10, $dt->diffInWeekendDays($dt->copy()->addMonth()));
     }
 
-    public function testDiffInWeekendDaysNegativeNoSign()
+    public function testDiffInWeekendDaysNegativeNoSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 31);
         $this->assertSame(10, $dt->diffInWeekendDays($dt->copy()->startOfMonth(), true));
     }
 
-    public function testDiffInWeekendDaysNegativeWithSign()
+    public function testDiffInWeekendDaysNegativeWithSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 31);
         $this->assertSame(-10, $dt->diffInWeekendDays($dt->copy()->startOfMonth()));
     }
 
-    public function testDiffInWeeksPositive()
+    public function testDiffInWeeksPositive(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(52, (int) $dt->diffInWeeks($dt->copy()->addYear()));
     }
 
-    public function testDiffInWeeksNegativeWithSign()
+    public function testDiffInWeeksNegativeWithSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(-52, (int) $dt->diffInWeeks($dt->copy()->subYear()));
     }
 
-    public function testDiffInWeeksNegativeNoSign()
+    public function testDiffInWeeksNegativeNoSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(52, (int) $dt->diffInWeeks($dt->copy()->subYear(), true));
     }
 
-    public function testDiffInWeeksVsDefaultNow()
+    public function testDiffInWeeksVsDefaultNow(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame(1, (int) Carbon::now()->subWeek()->diffInWeeks());
         });
     }
 
-    public function testDiffInWeeksEnsureIsTruncated()
+    public function testDiffInWeeksEnsureIsTruncated(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(0, (int) $dt->diffInWeeks($dt->copy()->addWeek()->subDay()));
     }
 
-    public function testDiffInHoursPositive()
+    public function testDiffInHoursPositive(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(26, (int) $dt->diffInHours($dt->copy()->addDay()->addHours(2)));
     }
 
-    public function testDiffInHoursNegativeWithSign()
+    public function testDiffInHoursNegativeWithSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(-22.0, $dt->diffInHours($dt->copy()->subDay()->addHours(2)));
     }
 
-    public function testDiffInHoursNegativeNoSign()
+    public function testDiffInHoursNegativeNoSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(22.0, $dt->diffInHours($dt->copy()->subDay()->addHours(2), true));
     }
 
-    public function testDiffInHoursVsDefaultNow()
+    public function testDiffInHoursVsDefaultNow(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame(48, (int) Carbon::now()->subDays(2)->diffInHours());
         }, Carbon::create(2012, 1, 15));
     }
 
-    public function testDiffInHoursEnsureIsTruncated()
+    public function testDiffInHoursEnsureIsTruncated(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(1, (int) $dt->diffInHours($dt->copy()->addHour()->addMinutes(31)));
     }
 
-    public function testDiffInHoursWithTimezones()
+    public function testDiffInHoursWithTimezones(): void
     {
         date_default_timezone_set('Africa/Algiers');
         // A fixed January now, because America/Vancouver has stayed on UTC-7 since November 2026 and was UTC-8 in January 2012.
@@ -561,81 +561,81 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(-3.0, $dtVancouver->diffInHours($dtToronto), 'Midnight in Toronto is 3 hours from midnight in Vancouver');
     }
 
-    public function testDiffInMinutesPositive()
+    public function testDiffInMinutesPositive(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(62, (int) $dt->diffInMinutes($dt->copy()->addHour()->addMinutes(2)));
     }
 
-    public function testDiffInMinutesPositiveALot()
+    public function testDiffInMinutesPositiveALot(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(1502, (int) $dt->diffInMinutes($dt->copy()->addHours(25)->addMinutes(2)));
     }
 
-    public function testDiffInMinutesNegativeWithSign()
+    public function testDiffInMinutesNegativeWithSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(-58.0, $dt->diffInMinutes($dt->copy()->subHour()->addMinutes(2)));
     }
 
-    public function testDiffInMinutesNegativeNoSign()
+    public function testDiffInMinutesNegativeNoSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(58.0, $dt->diffInMinutes($dt->copy()->subHour()->addMinutes(2), true));
     }
 
-    public function testDiffInMinutesVsDefaultNow()
+    public function testDiffInMinutesVsDefaultNow(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame(60, (int) Carbon::now()->subHour()->diffInMinutes());
         });
     }
 
-    public function testDiffInMinutesEnsureIsTruncated()
+    public function testDiffInMinutesEnsureIsTruncated(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(1, (int) $dt->diffInMinutes($dt->copy()->addMinute()->addSeconds(31)));
     }
 
-    public function testDiffInSecondsPositive()
+    public function testDiffInSecondsPositive(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(62, (int) $dt->diffInSeconds($dt->copy()->addMinute()->addSeconds(2)));
     }
 
-    public function testDiffInSecondsPositiveALot()
+    public function testDiffInSecondsPositiveALot(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(7202, (int) $dt->diffInSeconds($dt->copy()->addHours(2)->addSeconds(2)));
     }
 
-    public function testDiffInSecondsNegativeWithSign()
+    public function testDiffInSecondsNegativeWithSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(-58.0, $dt->diffInSeconds($dt->copy()->subMinute()->addSeconds(2)));
     }
 
-    public function testDiffInSecondsNegativeNoSign()
+    public function testDiffInSecondsNegativeNoSign(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(58.0, $dt->diffInSeconds($dt->copy()->subMinute()->addSeconds(2), true));
     }
 
-    public function testDiffInSecondsVsDefaultNow()
+    public function testDiffInSecondsVsDefaultNow(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame(3600, (int) Carbon::now()->subHour()->diffInSeconds());
         });
     }
 
-    public function testDiffInSecondsEnsureIsTruncated()
+    public function testDiffInSecondsEnsureIsTruncated(): void
     {
         $dt = Carbon::createFromDate(2000, 1, 1);
         $this->assertSame(1.0, $dt->diffInSeconds($dt->copy()->addSeconds((int) 1.9)));
     }
 
-    public function testDiffInSecondsWithTimezones()
+    public function testDiffInSecondsWithTimezones(): void
     {
         // A fixed January now, because America/Vancouver has stayed on UTC-7 since November 2026 and was UTC-8 in January 2000.
         Carbon::setTestNow(Carbon::create(2000, 1, 1, 12, 0, 0, 'UTC'));
@@ -649,7 +649,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(3 * 60 * 60, (int) $dtOttawa->diffInSeconds($dtVancouver));
     }
 
-    public function testDiffInSecondsWithTimezonesAndVsDefault()
+    public function testDiffInSecondsWithTimezonesAndVsDefault(): void
     {
         $vanNow = Carbon::now('America/Vancouver');
         $hereNow = $vanNow->copy()->setTimezone(Carbon::now()->tz);
@@ -658,7 +658,7 @@ class DiffTest extends AbstractTestCase
         }, $hereNow);
     }
 
-    public function testDiffForHumansNowAndSecond()
+    public function testDiffForHumansNowAndSecond(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('0 seconds ago', Carbon::now()->diffForHumans());
@@ -668,7 +668,7 @@ class DiffTest extends AbstractTestCase
     /**
      * @see https://github.com/briannesbitt/Carbon/issues/2136
      */
-    public function testDiffInTheFuture()
+    public function testDiffInTheFuture(): void
     {
         Carbon::setTestNow('2020-07-22 09:15');
 
@@ -679,7 +679,7 @@ class DiffTest extends AbstractTestCase
         );
     }
 
-    public function testDiffWithSkippedUnits()
+    public function testDiffWithSkippedUnits(): void
     {
         Carbon::setTestNow('2021-11-04 15:42');
 
@@ -725,7 +725,7 @@ class DiffTest extends AbstractTestCase
         );
     }
 
-    public function testDiffForHumansNowAndSecondWithTimezone()
+    public function testDiffForHumansNowAndSecondWithTimezone(): void
     {
         $vanNow = Carbon::now('America/Vancouver');
         $hereNow = $vanNow->copy()->setTimezone(Carbon::now()->tz);
@@ -734,245 +734,245 @@ class DiffTest extends AbstractTestCase
         }, $hereNow);
     }
 
-    public function testDiffForHumansNowAndSeconds()
+    public function testDiffForHumansNowAndSeconds(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 seconds ago', Carbon::now()->subSeconds(2)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndNearlyMinute()
+    public function testDiffForHumansNowAndNearlyMinute(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('59 seconds ago', Carbon::now()->subSeconds(59)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndMinute()
+    public function testDiffForHumansNowAndMinute(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 minute ago', Carbon::now()->subMinute()->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndMinutes()
+    public function testDiffForHumansNowAndMinutes(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 minutes ago', Carbon::now()->subMinutes(2)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndNearlyHour()
+    public function testDiffForHumansNowAndNearlyHour(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('59 minutes ago', Carbon::now()->subMinutes(59)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndHour()
+    public function testDiffForHumansNowAndHour(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 hour ago', Carbon::now()->subHour()->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndHours()
+    public function testDiffForHumansNowAndHours(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 hours ago', Carbon::now()->subHours(2)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndNearlyDay()
+    public function testDiffForHumansNowAndNearlyDay(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('23 hours ago', Carbon::now()->subHours(23)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndDay()
+    public function testDiffForHumansNowAndDay(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 day ago', Carbon::now()->subDay()->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndDays()
+    public function testDiffForHumansNowAndDays(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 days ago', Carbon::now()->subDays(2)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndNearlyWeek()
+    public function testDiffForHumansNowAndNearlyWeek(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('6 days ago', Carbon::now()->subDays(6)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndWeek()
+    public function testDiffForHumansNowAndWeek(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 week ago', Carbon::now()->subWeek()->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndWeeks()
+    public function testDiffForHumansNowAndWeeks(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 weeks ago', Carbon::now()->subWeeks(2)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndNearlyMonth()
+    public function testDiffForHumansNowAndNearlyMonth(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('3 weeks ago', Carbon::now()->subWeeks(3)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndMonth()
+    public function testDiffForHumansNowAndMonth(): void
     {
         Carbon::setTestNow('2018-12-01');
         $this->assertSame('4 weeks ago', Carbon::now()->subWeeks(4)->diffForHumans());
         $this->assertSame('1 month ago', Carbon::now()->subMonth()->diffForHumans());
     }
 
-    public function testDiffForHumansNowAndMonths()
+    public function testDiffForHumansNowAndMonths(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 months ago', Carbon::now()->subMonthsNoOverflow(2)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndNearlyYear()
+    public function testDiffForHumansNowAndNearlyYear(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('11 months ago', Carbon::now()->subMonthsNoOverflow(11)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndYear()
+    public function testDiffForHumansNowAndYear(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 year ago', Carbon::now()->subYear()->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndYears()
+    public function testDiffForHumansNowAndYears(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 years ago', Carbon::now()->subYears(2)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndFutureSecond()
+    public function testDiffForHumansNowAndFutureSecond(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 second from now', Carbon::now()->addSecond()->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndFutureSeconds()
+    public function testDiffForHumansNowAndFutureSeconds(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 seconds from now', Carbon::now()->addSeconds(2)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndNearlyFutureMinute()
+    public function testDiffForHumansNowAndNearlyFutureMinute(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('59 seconds from now', Carbon::now()->addSeconds(59)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndFutureMinute()
+    public function testDiffForHumansNowAndFutureMinute(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 minute from now', Carbon::now()->addMinute()->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndFutureMinutes()
+    public function testDiffForHumansNowAndFutureMinutes(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 minutes from now', Carbon::now()->addMinutes(2)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndNearlyFutureHour()
+    public function testDiffForHumansNowAndNearlyFutureHour(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('59 minutes from now', Carbon::now()->addMinutes(59)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndFutureHour()
+    public function testDiffForHumansNowAndFutureHour(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 hour from now', Carbon::now()->addHour()->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndFutureHours()
+    public function testDiffForHumansNowAndFutureHours(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 hours from now', Carbon::now()->addHours(2)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndNearlyFutureDay()
+    public function testDiffForHumansNowAndNearlyFutureDay(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('23 hours from now', Carbon::now()->addHours(23)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndFutureDay()
+    public function testDiffForHumansNowAndFutureDay(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 day from now', Carbon::now()->addDay()->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndFutureDays()
+    public function testDiffForHumansNowAndFutureDays(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 days from now', Carbon::now()->addDays(2)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndNearlyFutureWeek()
+    public function testDiffForHumansNowAndNearlyFutureWeek(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('6 days from now', Carbon::now()->addDays(6)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndFutureWeek()
+    public function testDiffForHumansNowAndFutureWeek(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 week from now', Carbon::now()->addWeek()->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndFutureWeeks()
+    public function testDiffForHumansNowAndFutureWeeks(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 weeks from now', Carbon::now()->addWeeks(2)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndNearlyFutureMonth()
+    public function testDiffForHumansNowAndNearlyFutureMonth(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('3 weeks from now', Carbon::now()->addWeeks(3)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndFutureMonth()
+    public function testDiffForHumansNowAndFutureMonth(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('4 weeks from now', Carbon::now()->addWeeks(4)->diffForHumans());
@@ -980,126 +980,126 @@ class DiffTest extends AbstractTestCase
         });
     }
 
-    public function testDiffForHumansNowAndFutureMonths()
+    public function testDiffForHumansNowAndFutureMonths(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 months from now', Carbon::now()->addMonths(2)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndNearlyFutureYear()
+    public function testDiffForHumansNowAndNearlyFutureYear(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('11 months from now', Carbon::now()->addMonths(11)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndFutureYear()
+    public function testDiffForHumansNowAndFutureYear(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 year from now', Carbon::now()->addYear()->diffForHumans());
         });
     }
 
-    public function testDiffForHumansNowAndFutureYears()
+    public function testDiffForHumansNowAndFutureYears(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 years from now', Carbon::now()->addYears(2)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansOtherAndSecond()
+    public function testDiffForHumansOtherAndSecond(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 second before', Carbon::now()->diffForHumans(Carbon::now()->addSecond()));
         });
     }
 
-    public function testDiffForHumansOtherAndSeconds()
+    public function testDiffForHumansOtherAndSeconds(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 seconds before', Carbon::now()->diffForHumans(Carbon::now()->addSeconds(2)));
         });
     }
 
-    public function testDiffForHumansOtherAndNearlyMinute()
+    public function testDiffForHumansOtherAndNearlyMinute(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('59 seconds before', Carbon::now()->diffForHumans(Carbon::now()->addSeconds(59)));
         });
     }
 
-    public function testDiffForHumansOtherAndMinute()
+    public function testDiffForHumansOtherAndMinute(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 minute before', Carbon::now()->diffForHumans(Carbon::now()->addMinute()));
         });
     }
 
-    public function testDiffForHumansOtherAndMinutes()
+    public function testDiffForHumansOtherAndMinutes(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 minutes before', Carbon::now()->diffForHumans(Carbon::now()->addMinutes(2)));
         });
     }
 
-    public function testDiffForHumansOtherAndNearlyHour()
+    public function testDiffForHumansOtherAndNearlyHour(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('59 minutes before', Carbon::now()->diffForHumans(Carbon::now()->addMinutes(59)));
         });
     }
 
-    public function testDiffForHumansOtherAndHour()
+    public function testDiffForHumansOtherAndHour(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 hour before', Carbon::now()->diffForHumans(Carbon::now()->addHour()));
         });
     }
 
-    public function testDiffForHumansOtherAndHours()
+    public function testDiffForHumansOtherAndHours(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 hours before', Carbon::now()->diffForHumans(Carbon::now()->addHours(2)));
         });
     }
 
-    public function testDiffForHumansOtherAndNearlyDay()
+    public function testDiffForHumansOtherAndNearlyDay(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('23 hours before', Carbon::now()->diffForHumans(Carbon::now()->addHours(23)));
         });
     }
 
-    public function testDiffForHumansOtherAndDay()
+    public function testDiffForHumansOtherAndDay(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 day before', Carbon::now()->diffForHumans(Carbon::now()->addDay()));
         });
     }
 
-    public function testDiffForHumansOtherAndDays()
+    public function testDiffForHumansOtherAndDays(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 days before', Carbon::now()->diffForHumans(Carbon::now()->addDays(2)));
         });
     }
 
-    public function testDiffForHumansOtherAndNearlyWeek()
+    public function testDiffForHumansOtherAndNearlyWeek(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('6 days before', Carbon::now()->diffForHumans(Carbon::now()->addDays(6)));
         });
     }
 
-    public function testDiffForHumansOverWeekWithDefaultPartsCount()
+    public function testDiffForHumansOverWeekWithDefaultPartsCount(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 week ago', Carbon::now()->subDays(8)->diffForHumans());
         });
     }
 
-    public function testDiffForHumansOverWeekWithPartsCount1()
+    public function testDiffForHumansOverWeekWithPartsCount1(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame(
@@ -1109,7 +1109,7 @@ class DiffTest extends AbstractTestCase
         });
     }
 
-    public function testDiffForHumansOverWeekWithPartsCount2()
+    public function testDiffForHumansOverWeekWithPartsCount2(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame(
@@ -1119,7 +1119,7 @@ class DiffTest extends AbstractTestCase
         });
     }
 
-    public function testDiffForHumansOverWeekWithMicrosecondsBuggyGap()
+    public function testDiffForHumansOverWeekWithMicrosecondsBuggyGap(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame(
@@ -1130,28 +1130,28 @@ class DiffTest extends AbstractTestCase
         });
     }
 
-    public function testDiffForHumansOtherAndWeek()
+    public function testDiffForHumansOtherAndWeek(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 week before', Carbon::now()->diffForHumans(Carbon::now()->addWeek()));
         });
     }
 
-    public function testDiffForHumansOtherAndWeeks()
+    public function testDiffForHumansOtherAndWeeks(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 weeks before', Carbon::now()->diffForHumans(Carbon::now()->addWeeks(2)));
         });
     }
 
-    public function testDiffForHumansOtherAndNearlyMonth()
+    public function testDiffForHumansOtherAndNearlyMonth(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('3 weeks before', Carbon::now()->diffForHumans(Carbon::now()->addWeeks(3)));
         });
     }
 
-    public function testDiffForHumansOtherAndMonth()
+    public function testDiffForHumansOtherAndMonth(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('4 weeks before', Carbon::now()->diffForHumans(Carbon::now()->addWeeks(4)));
@@ -1159,175 +1159,175 @@ class DiffTest extends AbstractTestCase
         });
     }
 
-    public function testDiffForHumansOtherAndMonths()
+    public function testDiffForHumansOtherAndMonths(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 months before', Carbon::now()->diffForHumans(Carbon::now()->addMonths(2)));
         });
     }
 
-    public function testDiffForHumansOtherAndNearlyYear()
+    public function testDiffForHumansOtherAndNearlyYear(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('11 months before', Carbon::now()->diffForHumans(Carbon::now()->addMonths(11)));
         });
     }
 
-    public function testDiffForHumansOtherAndYear()
+    public function testDiffForHumansOtherAndYear(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 year before', Carbon::now()->diffForHumans(Carbon::now()->addYear()));
         });
     }
 
-    public function testDiffForHumansOtherAndYears()
+    public function testDiffForHumansOtherAndYears(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 years before', Carbon::now()->diffForHumans(Carbon::now()->addYears(2)));
         });
     }
 
-    public function testDiffForHumansOtherAndFutureSecond()
+    public function testDiffForHumansOtherAndFutureSecond(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 second after', Carbon::now()->diffForHumans(Carbon::now()->subSecond()));
         });
     }
 
-    public function testDiffForHumansOtherAndFutureSeconds()
+    public function testDiffForHumansOtherAndFutureSeconds(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 seconds after', Carbon::now()->diffForHumans(Carbon::now()->subSeconds(2)));
         });
     }
 
-    public function testDiffForHumansOtherAndNearlyFutureMinute()
+    public function testDiffForHumansOtherAndNearlyFutureMinute(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('59 seconds after', Carbon::now()->diffForHumans(Carbon::now()->subSeconds(59)));
         });
     }
 
-    public function testDiffForHumansOtherAndFutureMinute()
+    public function testDiffForHumansOtherAndFutureMinute(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 minute after', Carbon::now()->diffForHumans(Carbon::now()->subMinute()));
         });
     }
 
-    public function testDiffForHumansOtherAndFutureMinutes()
+    public function testDiffForHumansOtherAndFutureMinutes(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 minutes after', Carbon::now()->diffForHumans(Carbon::now()->subMinutes(2)));
         });
     }
 
-    public function testDiffForHumansOtherAndNearlyFutureHour()
+    public function testDiffForHumansOtherAndNearlyFutureHour(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('59 minutes after', Carbon::now()->diffForHumans(Carbon::now()->subMinutes(59)));
         });
     }
 
-    public function testDiffForHumansOtherAndFutureHour()
+    public function testDiffForHumansOtherAndFutureHour(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 hour after', Carbon::now()->diffForHumans(Carbon::now()->subHour()));
         });
     }
 
-    public function testDiffForHumansOtherAndFutureHours()
+    public function testDiffForHumansOtherAndFutureHours(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 hours after', Carbon::now()->diffForHumans(Carbon::now()->subHours(2)));
         });
     }
 
-    public function testDiffForHumansOtherAndNearlyFutureDay()
+    public function testDiffForHumansOtherAndNearlyFutureDay(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('23 hours after', Carbon::now()->diffForHumans(Carbon::now()->subHours(23)));
         });
     }
 
-    public function testDiffForHumansOtherAndFutureDay()
+    public function testDiffForHumansOtherAndFutureDay(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 day after', Carbon::now()->diffForHumans(Carbon::now()->subDay()));
         });
     }
 
-    public function testDiffForHumansOtherAndFutureDays()
+    public function testDiffForHumansOtherAndFutureDays(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 days after', Carbon::now()->diffForHumans(Carbon::now()->subDays(2)));
         });
     }
 
-    public function testDiffForHumansOtherAndNearlyFutureWeek()
+    public function testDiffForHumansOtherAndNearlyFutureWeek(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('6 days after', Carbon::now()->diffForHumans(Carbon::now()->subDays(6)));
         });
     }
 
-    public function testDiffForHumansOtherAndFutureWeek()
+    public function testDiffForHumansOtherAndFutureWeek(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 week after', Carbon::now()->diffForHumans(Carbon::now()->subWeek()));
         });
     }
 
-    public function testDiffForHumansOtherAndFutureWeeks()
+    public function testDiffForHumansOtherAndFutureWeeks(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 weeks after', Carbon::now()->diffForHumans(Carbon::now()->subWeeks(2)));
         });
     }
 
-    public function testDiffForHumansOtherAndNearlyFutureMonth()
+    public function testDiffForHumansOtherAndNearlyFutureMonth(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('3 weeks after', Carbon::now()->diffForHumans(Carbon::now()->subWeeks(3)));
         });
     }
 
-    public function testDiffForHumansOtherAndFutureMonth()
+    public function testDiffForHumansOtherAndFutureMonth(): void
     {
         Carbon::setTestNow('2018-12-01');
         $this->assertSame('4 weeks after', Carbon::now()->diffForHumans(Carbon::now()->subWeeks(4)));
         $this->assertSame('1 month after', Carbon::now()->diffForHumans(Carbon::now()->subMonth()));
     }
 
-    public function testDiffForHumansOtherAndFutureMonths()
+    public function testDiffForHumansOtherAndFutureMonths(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 months after', Carbon::now()->diffForHumans(Carbon::now()->subMonthsNoOverflow(2)));
         });
     }
 
-    public function testDiffForHumansOtherAndNearlyFutureYear()
+    public function testDiffForHumansOtherAndNearlyFutureYear(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('11 months after', Carbon::now()->diffForHumans(Carbon::now()->subMonthsNoOverflow(11)));
         });
     }
 
-    public function testDiffForHumansOtherAndFutureYear()
+    public function testDiffForHumansOtherAndFutureYear(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 year after', Carbon::now()->diffForHumans(Carbon::now()->subYear()));
         });
     }
 
-    public function testDiffForHumansOtherAndFutureYears()
+    public function testDiffForHumansOtherAndFutureYears(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 years after', Carbon::now()->diffForHumans(Carbon::now()->subYears(2)));
         });
     }
 
-    public function testDiffForHumansAbsoluteSeconds()
+    public function testDiffForHumansAbsoluteSeconds(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('59 seconds', Carbon::now()->diffForHumans(Carbon::now()->subSeconds(59), true));
@@ -1335,7 +1335,7 @@ class DiffTest extends AbstractTestCase
         });
     }
 
-    public function testDiffForHumansAbsoluteMinutes()
+    public function testDiffForHumansAbsoluteMinutes(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('30 minutes', Carbon::now()->diffForHumans(Carbon::now()->subMinutes(30), true));
@@ -1343,7 +1343,7 @@ class DiffTest extends AbstractTestCase
         });
     }
 
-    public function testDiffForHumansAbsoluteHours()
+    public function testDiffForHumansAbsoluteHours(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('3 hours', Carbon::now()->diffForHumans(Carbon::now()->subHours(3), true));
@@ -1351,7 +1351,7 @@ class DiffTest extends AbstractTestCase
         });
     }
 
-    public function testDiffForHumansAbsoluteDays()
+    public function testDiffForHumansAbsoluteDays(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 days', Carbon::now()->diffForHumans(Carbon::now()->subDays(2), true));
@@ -1359,7 +1359,7 @@ class DiffTest extends AbstractTestCase
         });
     }
 
-    public function testDiffForHumansAbsoluteWeeks()
+    public function testDiffForHumansAbsoluteWeeks(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 weeks', Carbon::now()->diffForHumans(Carbon::now()->subWeeks(2), true));
@@ -1367,7 +1367,7 @@ class DiffTest extends AbstractTestCase
         });
     }
 
-    public function testDiffForHumansAbsoluteMonths()
+    public function testDiffForHumansAbsoluteMonths(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('2 months', Carbon::now()->diffForHumans(Carbon::now()->subMonthsNoOverflow(2), true));
@@ -1375,7 +1375,7 @@ class DiffTest extends AbstractTestCase
         });
     }
 
-    public function testDiffForHumansAbsoluteYears()
+    public function testDiffForHumansAbsoluteYears(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 year', Carbon::now()->diffForHumans(Carbon::now()->subYears(1), true));
@@ -1383,7 +1383,7 @@ class DiffTest extends AbstractTestCase
         });
     }
 
-    public function testDiffForHumansWithOptions()
+    public function testDiffForHumansWithOptions(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 year', Carbon::now()->diffForHumans(Carbon::now()->subYears(1), CarbonInterface::DIFF_ABSOLUTE));
@@ -1405,7 +1405,7 @@ class DiffTest extends AbstractTestCase
         });
     }
 
-    public function testDiffForHumansWithMagicMethods()
+    public function testDiffForHumansWithMagicMethods(): void
     {
         $this->wrapWithTestNow(function () {
             $this->assertSame('1 year', Carbon::now()->longAbsoluteDiffForHumans(Carbon::now()->subYears(1)->subMonth()));
@@ -1446,33 +1446,33 @@ class DiffTest extends AbstractTestCase
         });
     }
 
-    public function testDiffForHumansWithShorterMonthShouldStillBeAMonth()
+    public function testDiffForHumansWithShorterMonthShouldStillBeAMonth(): void
     {
         $feb15 = Carbon::parse('2015-02-15');
         $mar15 = Carbon::parse('2015-03-15');
         $this->assertSame('1 month after', $mar15->diffForHumans($feb15));
     }
 
-    public function testDiffForHumansWithDateTimeInstance()
+    public function testDiffForHumansWithDateTimeInstance(): void
     {
         $feb15 = new DateTime('2015-02-15');
         $mar15 = Carbon::parse('2015-03-15');
         $this->assertSame('1 month after', $mar15->diffForHumans($feb15));
     }
 
-    public function testDiffForHumansWithDateString()
+    public function testDiffForHumansWithDateString(): void
     {
         $mar13 = Carbon::parse('2018-03-13');
         $this->assertSame('1 month before', $mar13->diffForHumans('2018-04-13'));
     }
 
-    public function testDiffForHumansWithDateTimeString()
+    public function testDiffForHumansWithDateTimeString(): void
     {
         $mar13 = Carbon::parse('2018-03-13');
         $this->assertSame('1 month before', $mar13->diffForHumans('2018-04-13 08:00:00'));
     }
 
-    public function testDiffWithString()
+    public function testDiffWithString(): void
     {
         $dt1 = Carbon::createFromDate(2000, 1, 25)->endOfDay();
 
@@ -1480,7 +1480,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(383.0, floor($dt1->diffInHours('2000-01-10', true)));
     }
 
-    public function testDiffWithDateTime()
+    public function testDiffWithDateTime(): void
     {
         $dt1 = Carbon::createFromDate(2000, 1, 25)->endOfDay();
         $dt2 = new DateTime('2000-01-10');
@@ -1488,7 +1488,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(-384.0, round($dt1->diffInHours($dt2)));
     }
 
-    public function testDiffOptions()
+    public function testDiffOptions(): void
     {
         $this->assertSame(1, Carbon::NO_ZERO_DIFF);
         $this->assertSame(2, Carbon::JUST_NOW);
@@ -1628,7 +1628,7 @@ class DiffTest extends AbstractTestCase
         Carbon::setHumanDiffOptions($options);
     }
 
-    public function testDiffForHumansArrayParameter()
+    public function testDiffForHumansArrayParameter(): void
     {
         Carbon::setTestNow('2000-01-01 00:00:00');
         $date = Carbon::now()->subtract('2 days, 3 hours and 40 minutes');
@@ -1679,7 +1679,7 @@ class DiffTest extends AbstractTestCase
         ]));
     }
 
-    public function testFromNow()
+    public function testFromNow(): void
     {
         Carbon::setLocale('en');
         $this->assertSame('2 days from now', Carbon::now('UTC')->addDays(2)->fromNow());
@@ -1691,7 +1691,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame('2 days 5 hours', Carbon::now('UTC')->addDays(2)->addHours(5)->fromNow(true, false, 2));
     }
 
-    public function testFromNowBackwardCompatibleSyntax()
+    public function testFromNowBackwardCompatibleSyntax(): void
     {
         $date = Carbon::parse('-5 days');
         $this->assertSame('5 days', $date->fromNow(Carbon::now(), true));
@@ -1700,7 +1700,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame('5 days', $date->fromNow(Carbon::now(), true));
     }
 
-    public function testFrom()
+    public function testFrom(): void
     {
         Carbon::setLocale('en');
         $this->assertSame('2 days from now', Carbon::now()->addDays(2)->from());
@@ -1714,7 +1714,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame('2 days 5 hours', Carbon::now()->addDay()->addHours(5)->from(Carbon::now()->subDay(), true, false, 2));
     }
 
-    public function testSince()
+    public function testSince(): void
     {
         Carbon::setLocale('en');
         $this->assertSame('2 days from now', Carbon::now()->addDays(2)->since());
@@ -1728,7 +1728,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame('2 days 5 hours', Carbon::now()->addDay()->addHours(5)->since(Carbon::now()->subDay(), true, false, 2));
     }
 
-    public function testToNow()
+    public function testToNow(): void
     {
         Carbon::setLocale('en');
         $this->assertSame('2 days ago', Carbon::now('UTC')->addDays(2)->toNow());
@@ -1740,7 +1740,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame('2 days 5 hours', Carbon::now('UTC')->addDays(2)->addHours(5)->toNow(true, false, 2));
     }
 
-    public function testTo()
+    public function testTo(): void
     {
         Carbon::setLocale('en');
         $this->assertSame('2 days ago', Carbon::now()->addDays(2)->to());
@@ -1754,7 +1754,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame('2 days 5 hours', Carbon::now()->addDay()->addHours(5)->to(Carbon::now()->subDay(), true, false, 2));
     }
 
-    public function testUntil()
+    public function testUntil(): void
     {
         Carbon::setLocale('en');
         $this->assertSame('2 days ago', Carbon::now()->addDays(2)->until());
@@ -1768,21 +1768,21 @@ class DiffTest extends AbstractTestCase
         $this->assertSame('2 days 5 hours', Carbon::now()->addDay()->addHours(5)->until(Carbon::now()->subDay(), true, false, 2));
     }
 
-    public function testDiffWithInvalidType()
+    public function testDiffWithInvalidType(): void
     {
         $this->expectException(TypeError::class);
 
         Carbon::createFromDate(2000, 1, 25)->diffInHours(10);
     }
 
-    public function testDiffWithInvalidObject()
+    public function testDiffWithInvalidObject(): void
     {
         $this->expectException(TypeError::class);
 
         Carbon::createFromDate(2000, 1, 25)->diffInHours(new CarbonInterval());
     }
 
-    public function testDiffForHumansWithIncorrectDateTimeStringWhichIsNotACarbonInstance()
+    public function testDiffForHumansWithIncorrectDateTimeStringWhichIsNotACarbonInstance(): void
     {
         $this->expectException(InvalidFormatException::class);
         $this->expectExceptionMessage('Failed to parse time string (2018-04-13---08:00:00) at position 10');
@@ -1791,7 +1791,7 @@ class DiffTest extends AbstractTestCase
         $mar13->diffForHumans('2018-04-13---08:00:00');
     }
 
-    public function testFloatDiff()
+    public function testFloatDiff(): void
     {
         date_default_timezone_set('UTC');
 
@@ -1843,7 +1843,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(-1.0, Carbon::parse('2018-11-28 00:00:00', 'Europe/Paris')->floatDiffInMonths(Carbon::parse('2018-10-28 00:00:00', 'Europe/Paris')));
     }
 
-    public function testDiffDayMinusOneMicrosecond()
+    public function testDiffDayMinusOneMicrosecond(): void
     {
         $now = new Carbon('2019-07-29 14:02:54.000000 UTC');
         $then1 = new Carbon('2019-07-28 14:02:54.000001 UTC');
@@ -1864,7 +1864,7 @@ class DiffTest extends AbstractTestCase
         );
     }
 
-    public function testFloatDiffWithRealUnits()
+    public function testFloatDiffWithRealUnits(): void
     {
         $from = Carbon::parse('2021-03-27 20:00 Europe/Warsaw');
         $to = Carbon::parse('2021-03-27 20:00 Europe/London');
@@ -1929,7 +1929,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(0.9583333333333334, Carbon::parse('2021-03-27 20:00 Europe/Warsaw')->floatDiffInRealDays());
     }
 
-    public function testFloatDiffWithUTCUnits()
+    public function testFloatDiffWithUTCUnits(): void
     {
         $from = Carbon::parse('2021-03-27 20:00 Europe/Warsaw');
         $to = Carbon::parse('2021-03-27 20:00 Europe/London');
@@ -1998,7 +1998,7 @@ class DiffTest extends AbstractTestCase
      * https://bugs.php.net/bug.php?id=77007
      * https://github.com/briannesbitt/Carbon/issues/1503
      */
-    public function testPhpBug77007()
+    public function testPhpBug77007(): void
     {
         $this->assertSame(-3.0, Carbon::now()->addMinutes(3)->diffInMinutes());
 
@@ -2038,7 +2038,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(0.322766, $startDate->diffInSeconds($endDate));
     }
 
-    public function testPHPBug80974()
+    public function testPHPBug80974(): void
     {
         $this->assertSame(3, Carbon::parse('2018-07-01 America/Toronto')->diffAsDateInterval('2018-07-02 America/Vancouver')->h);
         $this->assertSame(0, Carbon::parse('2018-07-01')->utc()->diffAsDateInterval('2018-07-02')->days);
@@ -2046,7 +2046,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(1, Carbon::parse('2018-07-01')->diffAsDateInterval(Carbon::parse('2018-07-02')->utc())->days);
     }
 
-    public function testThreeMonthMinusOneDay()
+    public function testThreeMonthMinusOneDay(): void
     {
         $start = new Carbon('2022-11-11 22:29:50.000000');
         $end = $start->copy()->addMonths(3);
@@ -2063,7 +2063,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(3 - 1 / 30, $now->diffInMonths($end));
     }
 
-    public function testDiffWithZeroAndNonZeroMicroseconds()
+    public function testDiffWithZeroAndNonZeroMicroseconds(): void
     {
         $requestTime = new Carbon('2018-11-14 18:23:12.0 +00:00');
         $serverTime = new Carbon('2018-11-14 18:23:12.307628 +00:00');
@@ -2076,7 +2076,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(-0.307628, $serverTime->diffInSeconds($requestTime));
     }
 
-    public function testNearlyFullDayDiffInSeconds()
+    public function testNearlyFullDayDiffInSeconds(): void
     {
         $d1 = Carbon::parse('2019-06-15 12:34:56.123456');
         $d2 = Carbon::parse('2019-06-16 12:34:56.123455');
@@ -2084,7 +2084,7 @@ class DiffTest extends AbstractTestCase
         $this->assertVeryClose(-86399.99999899999, $d2->diffInSeconds($d1));
     }
 
-    public function testNearlyFullDayDiffInMicroseconds()
+    public function testNearlyFullDayDiffInMicroseconds(): void
     {
         $d1 = Carbon::parse('2019-06-15 12:34:56.123456');
         $d2 = Carbon::parse('2019-06-16 12:34:56.123455');
@@ -2092,7 +2092,7 @@ class DiffTest extends AbstractTestCase
         $this->assertVeryClose(-86399999999.0, $d2->diffInMicroseconds($d1));
     }
 
-    public function testExactMonthDiffInSeconds()
+    public function testExactMonthDiffInSeconds(): void
     {
         $d1 = Carbon::make('2019-01-23 12:00:00');
         $d2 = Carbon::make('2019-02-23 12:00:00');
@@ -2100,20 +2100,20 @@ class DiffTest extends AbstractTestCase
         $this->assertSame(-2678400.0, $d2->diffInSeconds($d1));
     }
 
-    public function testDiffInUnit()
+    public function testDiffInUnit(): void
     {
         $this->assertSame(5.5, Carbon::make('2020-08-13 05:00')->diffInUnit('hour', '2020-08-13 10:30'));
         $this->assertSame(4.5, Carbon::make('2020-08-13 06:00')->diffInUnit(Unit::Hour, '2020-08-13 10:30'));
     }
 
-    public function testDiffInUnitException()
+    public function testDiffInUnitException(): void
     {
         $this->expectException(UnknownUnitException::class);
         $this->expectExceptionMessage("Unknown unit 'moons'.");
         $this->assertSame(5.5, Carbon::make('2020-08-13 05:00')->diffInUnit('moon', '2020-08-13 10:30'));
     }
 
-    public function testDaysDiffPreservation()
+    public function testDaysDiffPreservation(): void
     {
         $deletedDate = Carbon::now()->startOfDay()->addDays(31);
 
@@ -2145,7 +2145,7 @@ class DiffTest extends AbstractTestCase
      * instance) are not considered the same timezone because they may potentially become
      * different in the future.
      */
-    public function testDiffWithTimezones()
+    public function testDiffWithTimezones(): void
     {
         $this->assertSame(
             -132.0,
@@ -2191,7 +2191,7 @@ class DiffTest extends AbstractTestCase
         );
     }
 
-    public function testBigGapInDays()
+    public function testBigGapInDays(): void
     {
         $start = Carbon::parse('2030-11-03 01:24:22.848816', 'UTC');
         $end = Carbon::parse('2027-05-02 01:24:22.848816', 'UTC');
@@ -2215,7 +2215,7 @@ class DiffTest extends AbstractTestCase
         $this->assertVeryClose(24 / 25, $start->diffInDays($end));
     }
 
-    public function testAFormat()
+    public function testAFormat(): void
     {
         $past = new Carbon('-3 Days');
         $today = new Carbon('today');
@@ -2224,7 +2224,7 @@ class DiffTest extends AbstractTestCase
         $this->assertSame('2', $interval->format('%a'));
     }
 
-    public function testDiffAsDuration()
+    public function testDiffAsDuration(): void
     {
         $d1 = Carbon::make('2019-01-23 12:00:03.456789');
 

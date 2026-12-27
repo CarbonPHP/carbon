@@ -33,7 +33,7 @@ class SettersTest extends AbstractTestCase
 {
     public const SET_UNIT_NO_OVERFLOW_SAMPLE = 200;
 
-    public function testMonthEnum()
+    public function testMonthEnum(): void
     {
         $d = Carbon::parse('2023-10-25 21:14:51');
         $d->month = Month::February;
@@ -45,7 +45,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame('2023-07-25 21:14:51', $d->format('Y-m-d H:i:s'));
     }
 
-    public function testSetMonthUnit()
+    public function testSetMonthUnit(): void
     {
         $d = Carbon::parse('2023-10-25 21:14:51');
         $d->set(Unit::Month, Month::February);
@@ -54,7 +54,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame('2023-02-25 21:14:51', $d->format('Y-m-d H:i:s'));
     }
 
-    public function testMonthEnumOnWrongUnit()
+    public function testMonthEnumOnWrongUnit(): void
     {
         $this->expectExceptionObject(new UnitException(
             'Month enum cannot be used to set year',
@@ -65,7 +65,7 @@ class SettersTest extends AbstractTestCase
         $d->year = Month::February;
     }
 
-    public function testSingularUnit()
+    public function testSingularUnit(): void
     {
         $this->assertSame('year', Carbon::singularUnit('year'));
         $this->assertSame('year', Carbon::singularUnit('Years'));
@@ -74,7 +74,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame('millennium', Carbon::singularUnit('millenniums'));
     }
 
-    public function testPluralUnit()
+    public function testPluralUnit(): void
     {
         $this->assertSame('years', Carbon::pluralUnit('year'));
         $this->assertSame('years', Carbon::pluralUnit('Years'));
@@ -85,7 +85,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame('millennia', Carbon::pluralUnit('millennium'));
     }
 
-    public function testSet()
+    public function testSet(): void
     {
         $d = Carbon::parse('2000-01-12 00:00:00.123456', 'UTC');
         $d->set([
@@ -98,77 +98,77 @@ class SettersTest extends AbstractTestCase
         $this->assertSame(123456, $d->microsecond);
     }
 
-    public function testYearSetter()
+    public function testYearSetter(): void
     {
         $d = Carbon::now();
         $d->year = 1995;
         $this->assertSame(1995, $d->year);
     }
 
-    public function testMonthSetter()
+    public function testMonthSetter(): void
     {
         $d = Carbon::now();
         $d->month = 3;
         $this->assertSame(3, $d->month);
     }
 
-    public function testMonthSetterWithWrap()
+    public function testMonthSetterWithWrap(): void
     {
         $d = Carbon::now();
         $d->month = 13;
         $this->assertSame(1, $d->month);
     }
 
-    public function testDaySetter()
+    public function testDaySetter(): void
     {
         $d = Carbon::now();
         $d->day = 2;
         $this->assertSame(2, $d->day);
     }
 
-    public function testDaySetterWithWrap()
+    public function testDaySetterWithWrap(): void
     {
         $d = Carbon::createFromDate(2012, 8, 5);
         $d->day = 32;
         $this->assertSame(1, $d->day);
     }
 
-    public function testHourSetter()
+    public function testHourSetter(): void
     {
         $d = Carbon::now();
         $d->hour = 2;
         $this->assertSame(2, $d->hour);
     }
 
-    public function testHourSetterWithWrap()
+    public function testHourSetterWithWrap(): void
     {
         $d = Carbon::now();
         $d->hour = 25;
         $this->assertSame(1, $d->hour);
     }
 
-    public function testMinuteSetter()
+    public function testMinuteSetter(): void
     {
         $d = Carbon::now();
         $d->minute = 2;
         $this->assertSame(2, $d->minute);
     }
 
-    public function testMinuteSetterWithWrap()
+    public function testMinuteSetterWithWrap(): void
     {
         $d = Carbon::now();
         $d->minute = 65;
         $this->assertSame(5, $d->minute);
     }
 
-    public function testSecondSetter()
+    public function testSecondSetter(): void
     {
         $d = Carbon::now();
         $d->second = 2;
         $this->assertSame(2, $d->second);
     }
 
-    public function testUnitOfUnit()
+    public function testUnitOfUnit(): void
     {
         $date = Carbon::create(2023, 1, 27, 20, 12, 42, 'America/Toronto');
         $date->minuteOfYear = (95 * 24 + 3) * 60 + 50;
@@ -200,7 +200,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame('2023-04-09 04:50:42 America/Toronto', $date->format('Y-m-d H:i:s e'));
     }
 
-    public function testUnitOfUnitMethod()
+    public function testUnitOfUnitMethod(): void
     {
         $date = Carbon::create(2023, 1, 27, 20, 12, 42, 'America/Toronto');
         $date->minuteOfYear((95 * 24 + 3) * 60 + 50);
@@ -208,7 +208,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame('2023-04-06 04:50:42 America/Toronto', $date->format('Y-m-d H:i:s e'));
     }
 
-    public function testUnitOfUnitUnknownMethod()
+    public function testUnitOfUnitUnknownMethod(): void
     {
         $this->expectExceptionObject(new BadMethodCallException(
             'Method fooOfBar does not exist.',
@@ -218,7 +218,7 @@ class SettersTest extends AbstractTestCase
         $date->fooOfBar((95 * 24 + 3) * 60 + 50);
     }
 
-    public function testUnitOfUnitFloat()
+    public function testUnitOfUnitFloat(): void
     {
         $this->expectExceptionObject(new UnitException(
             '->minuteOfYear expects integer value',
@@ -228,7 +228,7 @@ class SettersTest extends AbstractTestCase
         $date->minuteOfYear = (float) ((95 * 24 + 3) * 60 + 50);
     }
 
-    public function testTimeSetter()
+    public function testTimeSetter(): void
     {
         $d = Carbon::now();
         $d->setTime(1, 1, 1);
@@ -237,7 +237,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame(0, $d->second);
     }
 
-    public function testTimeSetterWithChaining()
+    public function testTimeSetterWithChaining(): void
     {
         $d = Carbon::now();
         $d->setTime(2, 2, 2)->setTime(1, 1, 1);
@@ -248,28 +248,28 @@ class SettersTest extends AbstractTestCase
         $this->assertSame(0, $d->second);
     }
 
-    public function testTimeSetterWithZero()
+    public function testTimeSetterWithZero(): void
     {
         $d = Carbon::now();
         $d->setTime(1, 1);
         $this->assertSame(0, $d->second);
     }
 
-    public function testDateTimeSetter()
+    public function testDateTimeSetter(): void
     {
         $d = Carbon::now();
         $d->setDateTime($d->year, $d->month, $d->day, 1, 1, 1);
         $this->assertSame(1, $d->second);
     }
 
-    public function testDateTimeSetterWithZero()
+    public function testDateTimeSetterWithZero(): void
     {
         $d = Carbon::now();
         $d->setDateTime($d->year, $d->month, $d->day, 1, 1);
         $this->assertSame(0, $d->second);
     }
 
-    public function testDateTimeSetterWithChaining()
+    public function testDateTimeSetterWithChaining(): void
     {
         $d = Carbon::now();
         $d->setDateTime(2013, 9, 24, 17, 4, 29);
@@ -282,7 +282,7 @@ class SettersTest extends AbstractTestCase
     /**
      * @link https://github.com/briannesbitt/Carbon/issues/539
      */
-    public function testSetDateAfterStringCreation()
+    public function testSetDateAfterStringCreation(): void
     {
         $d = new Carbon('first day of this month');
         $this->assertSame(1, $d->day);
@@ -290,14 +290,14 @@ class SettersTest extends AbstractTestCase
         $this->assertSame(12, $d->day);
     }
 
-    public function testSecondSetterWithWrap()
+    public function testSecondSetterWithWrap(): void
     {
         $d = Carbon::now();
         $d->second = 65;
         $this->assertSame(5, $d->second);
     }
 
-    public function testMicrosecondSetterWithWrap()
+    public function testMicrosecondSetterWithWrap(): void
     {
         $d = Carbon::now();
         $d->micro = -4;
@@ -338,14 +338,14 @@ class SettersTest extends AbstractTestCase
     #[TestWith(['millisecond', -2e24, 'Number of millisecond cannot be below -1e24'])]
     #[TestWith(['microsecond', 2e24, 'Number of microsecond cannot be above 1e24'])]
     #[TestWith(['millisecond', 2e24, 'Number of millisecond cannot be above 1e24'])]
-    public function testSubSecondSetterOutOfRange(string $unit, float $value, string $message)
+    public function testSubSecondSetterOutOfRange(string $unit, float $value, string $message): void
     {
         $this->expectExceptionObject(new InvalidArgumentException($message));
 
         Carbon::now()->set($unit, $value);
     }
 
-    public function testTimestampSetter()
+    public function testTimestampSetter(): void
     {
         $d = Carbon::now();
         $d->timestamp = 10;
@@ -378,7 +378,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame('2020-09-11 08:49:31.235612', $d->format('Y-m-d H:i:s.u'));
     }
 
-    public function testSetTimezoneWithInvalidTimezone()
+    public function testSetTimezoneWithInvalidTimezone(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Unknown or bad timezone (sdf)',
@@ -388,7 +388,7 @@ class SettersTest extends AbstractTestCase
         $d->setTimezone('sdf');
     }
 
-    public function testTimezoneWithInvalidTimezone()
+    public function testTimezoneWithInvalidTimezone(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Unknown or bad timezone (sdf)',
@@ -399,7 +399,7 @@ class SettersTest extends AbstractTestCase
         $d->timezone = 'sdf';
     }
 
-    public function testTimeZoneOfUnserialized()
+    public function testTimeZoneOfUnserialized(): void
     {
         $date = new Carbon('2020-01-01', 'America/Vancouver');
 
@@ -469,7 +469,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame('UTC', $date->getTimezone()->getName());
     }
 
-    public function testTimezoneWithInvalidTimezoneSetter()
+    public function testTimezoneWithInvalidTimezoneSetter(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Unknown or bad timezone (sdf)',
@@ -479,7 +479,7 @@ class SettersTest extends AbstractTestCase
         $d->timezone('sdf');
     }
 
-    public function testTzWithInvalidTimezone()
+    public function testTzWithInvalidTimezone(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Unknown or bad timezone (sdf)',
@@ -490,7 +490,7 @@ class SettersTest extends AbstractTestCase
         $d->tz = 'sdf';
     }
 
-    public function testTzWithInvalidTimezoneSetter()
+    public function testTzWithInvalidTimezoneSetter(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Unknown or bad timezone (sdf)',
@@ -500,14 +500,14 @@ class SettersTest extends AbstractTestCase
         $d->tz('sdf');
     }
 
-    public function testSetTimezoneUsingString()
+    public function testSetTimezoneUsingString(): void
     {
         $d = Carbon::now();
         $d->setTimezone('America/Toronto');
         $this->assertSame('America/Toronto', $d->tzName);
     }
 
-    public function testShiftTimezone()
+    public function testShiftTimezone(): void
     {
         $d = Carbon::parse('2018-08-13 10:53:12', 'Europe/Paris');
         $d2 = $d->copy()->setTimezone('America/Toronto');
@@ -524,7 +524,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame('2018-03-25 00:53:12.321654 Europe/Oslo', $d->format('Y-m-d H:i:s.u e'));
     }
 
-    public function testTimezoneUsingString()
+    public function testTimezoneUsingString(): void
     {
         /** @var mixed $d */
         $d = Carbon::now();
@@ -535,7 +535,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame('America/Vancouver', $d->tzName);
     }
 
-    public function testTzUsingString()
+    public function testTzUsingString(): void
     {
         /** @var mixed $d */
         $d = Carbon::now();
@@ -548,7 +548,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame('America/Vancouver', $d->tz());
     }
 
-    public function testTzUsingOffset()
+    public function testTzUsingOffset(): void
     {
         $d = Carbon::create(2000, 8, 1, 0, 0, 0);
         $d->offset = 7200;
@@ -579,14 +579,14 @@ class SettersTest extends AbstractTestCase
         $this->assertSame(330, $d->utcOffset());
     }
 
-    public function testSetTimezoneUsingDateTimeZone()
+    public function testSetTimezoneUsingDateTimeZone(): void
     {
         $d = Carbon::now();
         $d->setTimezone(new DateTimeZone('America/Toronto'));
         $this->assertSame('America/Toronto', $d->tzName);
     }
 
-    public function testTimezoneUsingDateTimeZone()
+    public function testTimezoneUsingDateTimeZone(): void
     {
         /** @var mixed $d */
         $d = Carbon::now();
@@ -597,7 +597,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame('America/Vancouver', $d->tzName);
     }
 
-    public function testTzUsingDateTimeZone()
+    public function testTzUsingDateTimeZone(): void
     {
         /** @var mixed $d */
         $d = Carbon::now();
@@ -608,7 +608,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame('America/Vancouver', $d->tzName);
     }
 
-    public function testInvalidSetter()
+    public function testInvalidSetter(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             "Unknown setter 'doesNotExit'",
@@ -625,14 +625,14 @@ class SettersTest extends AbstractTestCase
     #[TestWith([9, 5, 3, '9:5:3'])]
     #[TestWith([9, 5, 0, '9:5'])]
     #[TestWith([9, 0, 0, '9'])]
-    public function testSetTimeFromTimeString(int $hour, int $minute, int $second, string $time)
+    public function testSetTimeFromTimeString(int $hour, int $minute, int $second, string $time): void
     {
         Carbon::setTestNow(Carbon::create(2016, 2, 12, 1, 2, 3));
         $d = Carbon::now()->setTimeFromTimeString($time);
         $this->assertCarbon($d, 2016, 2, 12, $hour, $minute, $second);
     }
 
-    public function testWeekendDaysSetter()
+    public function testWeekendDaysSetter(): void
     {
         $weekendDays = [Carbon::FRIDAY,Carbon::SATURDAY];
         $d = Carbon::now();
@@ -641,7 +641,7 @@ class SettersTest extends AbstractTestCase
         Carbon::setWeekendDays([Carbon::SATURDAY, Carbon::SUNDAY]);
     }
 
-    public function testMidDayAtSetter()
+    public function testMidDayAtSetter(): void
     {
         $d = Carbon::now();
         $d->setMidDayAt(11);
@@ -650,7 +650,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame(12, $d->getMidDayAt());
     }
 
-    public function testSetUnitNoOverflowFebruary()
+    public function testSetUnitNoOverflowFebruary(): void
     {
         $d = Carbon::parse('2024-02-29')->setUnitNoOverFlow('day', 31, 'month');
 
@@ -658,7 +658,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame('2024-02-29 23:59:59.999999', $d->format('Y-m-d H:i:s.u'));
     }
 
-    public function testSetUnitNoOverflow()
+    public function testSetUnitNoOverflow(): void
     {
         $results = [
             'current' => 0,
@@ -772,7 +772,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame(static::SET_UNIT_NO_OVERFLOW_SAMPLE, $results['end'] + $results['start'] + $results['current']);
     }
 
-    public function testSetUnitNoOverflowInputUnitException()
+    public function testSetUnitNoOverflowInputUnitException(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Unknown unit \'anyUnit\'',
@@ -781,7 +781,7 @@ class SettersTest extends AbstractTestCase
         Carbon::now()->setUnitNoOverflow('anyUnit', 1, 'year');
     }
 
-    public function testSetUnitNoOverflowOverflowUnitException()
+    public function testSetUnitNoOverflowOverflowUnitException(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Unknown unit \'anyUnit\'',
@@ -790,7 +790,7 @@ class SettersTest extends AbstractTestCase
         Carbon::now()->setUnitNoOverflow('minute', 1, 'anyUnit');
     }
 
-    public function testAddUnitError()
+    public function testAddUnitError(): void
     {
         $this->expectExceptionObject(new UnitException(implode("\n", [
             'Unable to add unit array (',
@@ -803,7 +803,7 @@ class SettersTest extends AbstractTestCase
         @$date->addUnit('foobar', 1);
     }
 
-    public function testAddUnitInvalidOverflowMode()
+    public function testAddUnitInvalidOverflowMode(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             '$anchorDay can be set only $overflow = OverflowMode::AnchorDay',
@@ -812,7 +812,7 @@ class SettersTest extends AbstractTestCase
         Carbon::parse('2021-11-30')->addUnit('month', 1, OverflowMode::Overflow, 31);
     }
 
-    public function testSetAnchorDay()
+    public function testSetAnchorDay(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             '$anchorDay must be greater than 0',
@@ -821,7 +821,7 @@ class SettersTest extends AbstractTestCase
         Carbon::parse('2021-10-30')->setAnchorDay(0);
     }
 
-    public function testUnsupportedUnitException()
+    public function testUnsupportedUnitException(): void
     {
         $date = new class('2021-09-13') extends Carbon {
             public function rawAdd(DateInterval $interval): static
@@ -860,7 +860,7 @@ class SettersTest extends AbstractTestCase
         $this->assertNull($previous->getPrevious());
     }
 
-    public function testAddUnitNoOverflow()
+    public function testAddUnitNoOverflow(): void
     {
         $results = [
             'current' => 0,
@@ -995,7 +995,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame(static::SET_UNIT_NO_OVERFLOW_SAMPLE, $results['end'] + $results['start'] + $results['current']);
     }
 
-    public function testSubUnitNoOverflow()
+    public function testSubUnitNoOverflow(): void
     {
         $results = [
             'current' => 0,
@@ -1149,7 +1149,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame(static::SET_UNIT_NO_OVERFLOW_SAMPLE, $results['end'] + $results['start'] + $results['current']);
     }
 
-    public function testOverflowInDst()
+    public function testOverflowInDst(): void
     {
         $date = Carbon::create(2335, 11, 3, 1, 30, 50.138159)
             ->subUnitNoOverflow('year', 5668, 'second');
@@ -1174,7 +1174,7 @@ class SettersTest extends AbstractTestCase
         $this->assertSame(5305.0 + $hours, $diffInHours);
     }
 
-    public function testDayFluentSetters()
+    public function testDayFluentSetters(): void
     {
         $this->assertSame(
             '2026-05-03T04:00:00.000000Z',

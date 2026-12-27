@@ -435,7 +435,7 @@ class SoTest extends LocalizationTestCase
         '1ml 3sc',
     ];
 
-    public function testMonthNames()
+    public function testMonthNames(): void
     {
         $months = array_map(static fn (int $month) => Carbon::create(2026, $month)->locale('so')->monthName, range(1, 12));
 

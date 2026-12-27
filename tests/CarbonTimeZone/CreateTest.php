@@ -21,7 +21,7 @@ use Tests\CarbonTimeZone\Fixtures\UnknownZone;
 
 class CreateTest extends AbstractTestCase
 {
-    public function testCreate()
+    public function testCreate(): void
     {
         $tz = new CarbonTimeZone(6);
 
@@ -50,21 +50,21 @@ class CreateTest extends AbstractTestCase
         $this->assertSame('-01:00', $tz->getName());
     }
 
-    public function testInstance()
+    public function testInstance(): void
     {
         $tz = new CarbonTimeZone('UTC');
 
         $this->assertSame($tz, CarbonTimeZone::instance($tz));
     }
 
-    public function testUnknown()
+    public function testUnknown(): void
     {
         $tz = new UnknownZone('UTC');
 
         $this->assertSame('unknown', $tz->getAbbreviatedName());
     }
 
-    public function testSafeCreateDateTimeZoneWithoutStrictMode()
+    public function testSafeCreateDateTimeZoneWithoutStrictMode(): void
     {
         $this->expectExceptionObject(new InvalidTimeZoneException(
             'Absolute timezone offset cannot be greater than 99.',

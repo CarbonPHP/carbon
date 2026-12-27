@@ -37,7 +37,7 @@ use Time\Duration;
 class CreateTest extends AbstractTestCase
 {
     #[DataProvider('dataForIso8601String')]
-    public function testCreateFromIso8601String($arguments, $expected)
+    public function testCreateFromIso8601String($arguments, $expected): void
     {
         $periodClass = static::$periodClass;
         [$iso, $options] = array_pad($arguments, 2, null);
@@ -76,7 +76,7 @@ class CreateTest extends AbstractTestCase
         ];
     }
 
-    public function testCreateFromIso8601StringWithUnboundedRecurrences()
+    public function testCreateFromIso8601StringWithUnboundedRecurrences(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('R/2012-07-01T00:00:00/P7D');
@@ -87,7 +87,7 @@ class CreateTest extends AbstractTestCase
         $this->assertNull($period->getRecurrences());
     }
 
-    public function testCreateFromIso8601StringWithInfiniteRecurrences()
+    public function testCreateFromIso8601StringWithInfiniteRecurrences(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('RINF/2012-07-01T00:00:00/P7D');
@@ -98,7 +98,7 @@ class CreateTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForPartialIso8601String')]
-    public function testCreateFromPartialIso8601String($iso, $from, $to)
+    public function testCreateFromPartialIso8601String($iso, $from, $to): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create($iso);
@@ -123,7 +123,7 @@ class CreateTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForInvalidIso8601String')]
-    public function testCreateFromInvalidIso8601String($iso)
+    public function testCreateFromInvalidIso8601String($iso): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             "Invalid ISO 8601 specification: $iso",
@@ -144,7 +144,7 @@ class CreateTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForStartDateAndEndDate')]
-    public function testCreateFromStartDateAndEndDate($arguments, $expected)
+    public function testCreateFromStartDateAndEndDate($arguments, $expected): void
     {
         $periodClass = static::$periodClass;
         [$start, $end, $options] = array_pad($arguments, 3, null);
@@ -197,7 +197,7 @@ class CreateTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForStartDateAndIntervalAndEndDate')]
-    public function testCreateFromStartDateAndIntervalAndEndDate($arguments, $expected)
+    public function testCreateFromStartDateAndIntervalAndEndDate($arguments, $expected): void
     {
         $periodClass = static::$periodClass;
         [$start, $interval, $end, $options] = array_pad($arguments, 4, null);
@@ -256,7 +256,7 @@ class CreateTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForStartDateAndIntervalAndRecurrences')]
-    public function testCreateFromStartDateAndIntervalAndRecurrences($arguments, $expected)
+    public function testCreateFromStartDateAndIntervalAndRecurrences($arguments, $expected): void
     {
         $periodClass = static::$periodClass;
         [$start, $interval, $recurrences, $options] = array_pad($arguments, 4, null);
@@ -285,7 +285,7 @@ class CreateTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForStartDateAndRecurrences')]
-    public function testCreateFromStartDateAndRecurrences($arguments, $expected)
+    public function testCreateFromStartDateAndRecurrences($arguments, $expected): void
     {
         $periodClass = static::$periodClass;
         [$start, $recurrences, $options] = array_pad($arguments, 4, null);
@@ -320,7 +320,7 @@ class CreateTest extends AbstractTestCase
             ];
     }
 
-    public function testCreateFromBaseClasses()
+    public function testCreateFromBaseClasses(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create(
@@ -340,7 +340,7 @@ class CreateTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForInvalidParameters')]
-    public function testCreateFromInvalidParameters(...$arguments)
+    public function testCreateFromInvalidParameters(...$arguments): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Invalid constructor parameters.',
@@ -361,7 +361,7 @@ class CreateTest extends AbstractTestCase
         yield ['2017-10-15/P3D', CarbonInterval::hour()];
     }
 
-    public function testCreateOnDstForwardChange()
+    public function testCreateOnDstForwardChange(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create(
@@ -388,7 +388,7 @@ class CreateTest extends AbstractTestCase
      * @see https://bugs.php.net/bug.php?id=74274
      * @see https://wiki.php.net/rfc/datetime_and_daylight_saving_time
      */
-    public function testCreateOnDstBackwardChange()
+    public function testCreateOnDstBackwardChange(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create(
@@ -411,7 +411,7 @@ class CreateTest extends AbstractTestCase
         );
     }
 
-    public function testInternalVariablesCannotBeIndirectlyModified()
+    public function testInternalVariablesCannotBeIndirectlyModified(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create(
@@ -443,7 +443,7 @@ class CreateTest extends AbstractTestCase
         $this->assertSame('2018-07-15', $period->getEndDate()->toDateString());
     }
 
-    public function testCreateFromArray()
+    public function testCreateFromArray(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::createFromArray([
@@ -456,7 +456,7 @@ class CreateTest extends AbstractTestCase
         $this->assertPeriodOptions($periodClass::EXCLUDE_END_DATE, $period);
     }
 
-    public function testCreateFromIso()
+    public function testCreateFromIso(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::createFromIso('R3/2018-03-25/P2D/2018-04-01', $periodClass::EXCLUDE_END_DATE);
@@ -468,7 +468,7 @@ class CreateTest extends AbstractTestCase
         $this->assertPeriodOptions($periodClass::EXCLUDE_END_DATE, $period);
     }
 
-    public function testCreateEmpty()
+    public function testCreateEmpty(): void
     {
         $periodClass = static::$periodClass;
         $period = new $periodClass();
@@ -480,7 +480,7 @@ class CreateTest extends AbstractTestCase
         $this->assertPeriodOptions(0, $period);
     }
 
-    public function testCreateFromDateStringsWithTimezones()
+    public function testCreateFromDateStringsWithTimezones(): void
     {
         $periodClass = static::$periodClass;
         $periodClass = \Carbon\CarbonPeriodImmutable::class;
@@ -523,7 +523,7 @@ class CreateTest extends AbstractTestCase
         $this->assertSame('2024-01-05 00:00:00 Australia/Melbourne', $period->getEndDate()->format('Y-m-d H:i:s e'));
     }
 
-    public function testCreateWithIntervalPreservesMicrosecondPrecision()
+    public function testCreateWithIntervalPreservesMicrosecondPrecision(): void
     {
         $periodClass = static::$periodClass;
         $start = CarbonImmutable::parse('2026-01-01 00:00:00', 'UTC');
@@ -532,7 +532,7 @@ class CreateTest extends AbstractTestCase
         $this->assertSame('00:00:00.000249', $period->last()->format('H:i:s.u'));
     }
 
-    public function testCreateWithIntervalInFromStringFormat()
+    public function testCreateWithIntervalInFromStringFormat(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create(
@@ -558,7 +558,7 @@ class CreateTest extends AbstractTestCase
         );
     }
 
-    public function testCreateFromRelativeDates()
+    public function testCreateFromRelativeDates(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create(
@@ -570,7 +570,7 @@ class CreateTest extends AbstractTestCase
         $this->assertEquals(new Carbon($end), $period->getEndDate());
     }
 
-    public function testCreateFromCarbonInstances()
+    public function testCreateFromCarbonInstances(): void
     {
         $date1 = Carbon::parse('2018-06-01');
         $date2 = Carbon::parse('2018-06-10');
@@ -652,7 +652,7 @@ class CreateTest extends AbstractTestCase
         $this->assertSame('1000 years', Carbon::create('2019-01-02')->millenniaUntil('2019-02-05')->getDateInterval()->forHumans());
     }
 
-    public function testCreateFromCarbonInstanceInvalidMethod()
+    public function testCreateFromCarbonInstanceInvalidMethod(): void
     {
         $this->expectExceptionObject(new BadMethodCallException(
             'Method unknownUnitsUntil does not exist.',
@@ -663,7 +663,7 @@ class CreateTest extends AbstractTestCase
         $date->unknownUnitsUntil('2019-02-05');
     }
 
-    public function testInstance()
+    public function testInstance(): void
     {
         $periodClass = static::$periodClass;
         $source = new DatePeriod(
@@ -704,7 +704,7 @@ class CreateTest extends AbstractTestCase
         $this->assertNotSame($period, $period4);
     }
 
-    public function testCreateFromCarbonInstancesNamedParameters()
+    public function testCreateFromCarbonInstancesNamedParameters(): void
     {
         $periodClass = static::$periodClass;
         $carbonClass = $periodClass === CarbonPeriodImmutable::class
@@ -723,7 +723,7 @@ class CreateTest extends AbstractTestCase
         $this->assertSame('12 hours', (string) $period->getDateInterval());
     }
 
-    public function testCast()
+    public function testCast(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass === CarbonPeriodImmutable::class
@@ -757,7 +757,7 @@ class CreateTest extends AbstractTestCase
         $this->assertSame('24 14 19', $period->foo());
     }
 
-    public function testBadCast()
+    public function testBadCast(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'DateTime has not the instance() method needed to cast the date.',
@@ -768,7 +768,7 @@ class CreateTest extends AbstractTestCase
             ->cast(DateTime::class);
     }
 
-    public function testMake()
+    public function testMake(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::make(new DatePeriod(
@@ -798,7 +798,7 @@ class CreateTest extends AbstractTestCase
         $this->assertSame('2012-07-07', $period2->getEndDate()->format('Y-m-d'));
     }
 
-    public function testInstanceInvalidType()
+    public function testInstanceInvalidType(): void
     {
         $this->expectExceptionObject(new NotAPeriodException(
             'Argument 1 passed to '.static::$periodClass.'::instance() '.
@@ -809,7 +809,7 @@ class CreateTest extends AbstractTestCase
         $periodClass::instance('hello');
     }
 
-    public function testInstanceInvalidInstance()
+    public function testInstanceInvalidInstance(): void
     {
         $this->expectExceptionObject(new NotAPeriodException(
             'Argument 1 passed to '.static::$periodClass.'::instance() '.
@@ -820,7 +820,7 @@ class CreateTest extends AbstractTestCase
         $periodClass::instance(Carbon::now());
     }
 
-    public function testMutability()
+    public function testMutability(): void
     {
         $this->assertSame(
             [Carbon::class, Carbon::class, Carbon::class],
@@ -860,7 +860,7 @@ class CreateTest extends AbstractTestCase
         );
     }
 
-    public function testEnums()
+    public function testEnums(): void
     {
         $periodClass = static::$periodClass;
         $immutable = ($periodClass === CarbonPeriodImmutable::class);
@@ -911,7 +911,7 @@ class CreateTest extends AbstractTestCase
         $this->assertSame(2, $period->count());
     }
 
-    public function testStartAndEndFallback()
+    public function testStartAndEndFallback(): void
     {
         Carbon::setTestNow('2024-06-15');
 
@@ -945,7 +945,7 @@ class CreateTest extends AbstractTestCase
         ]);
     }
 
-    public function testSlashFormat()
+    public function testSlashFormat(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2024-09-01/3 days/2024-09-30');
@@ -961,7 +961,7 @@ class CreateTest extends AbstractTestCase
         ]);
     }
 
-    public function testInvalidTimezone()
+    public function testInvalidTimezone(): void
     {
         $this->expectExceptionObject(new InvalidPeriodParameterException(
             'Invalid constructor parameters.',
@@ -971,7 +971,7 @@ class CreateTest extends AbstractTestCase
         new $periodClass('2024-09-01', '3 days', '2024-09-30', 'America/Tokyo');
     }
 
-    public function testCreateCarbonPeriodWithDuration()
+    public function testCreateCarbonPeriodWithDuration(): void
     {
         $duration = Duration::fromSeconds(300);
         $period = new CarbonPeriod('2012-07-01', $duration, 3);

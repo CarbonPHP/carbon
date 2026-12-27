@@ -32,7 +32,7 @@ class FloatSettersEnabledTest extends AbstractTestCase
         parent::tearDown();
     }
 
-    public function testInheritedConstruct()
+    public function testInheritedConstruct(): void
     {
         $ci = new CarbonInterval('PT0S');
         $ci->hours(0.5);
@@ -55,7 +55,7 @@ class FloatSettersEnabledTest extends AbstractTestCase
         $this->assertSame('PT0S', $ci->spec());
     }
 
-    public function testOverridePrevention()
+    public function testOverridePrevention(): void
     {
         $this->expectExceptionObject(new RuntimeException(
             'You cannot set hour to a float value as minute would be overridden, '.

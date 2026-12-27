@@ -26,7 +26,7 @@ class ModifyNearDSTChangeTest extends AbstractTestCase
      */
     #[Group('dst')]
     #[DataProvider('dataForTransitionTests')]
-    public function testTransitionInNonDefaultTimezone(string $dateString, int $addHours, string $expected)
+    public function testTransitionInNonDefaultTimezone(string $dateString, int $addHours, string $expected): void
     {
         date_default_timezone_set('Europe/london');
         $date = Carbon::parse($dateString, 'America/New_York');
@@ -39,7 +39,7 @@ class ModifyNearDSTChangeTest extends AbstractTestCase
      */
     #[Group('dst')]
     #[DataProvider('dataForTransitionTests')]
-    public function testTransitionInDefaultTimezone(string $dateString, int $addHours, string $expected)
+    public function testTransitionInDefaultTimezone(string $dateString, int $addHours, string $expected): void
     {
         date_default_timezone_set('America/New_York');
         $date = Carbon::parse($dateString, 'America/New_York');

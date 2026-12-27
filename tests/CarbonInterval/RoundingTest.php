@@ -21,7 +21,7 @@ use Tests\AbstractTestCase;
 
 class RoundingTest extends AbstractTestCase
 {
-    public function testThrowsExceptionForCompositeInterval()
+    public function testThrowsExceptionForCompositeInterval(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Rounding is only possible with single unit intervals.',
@@ -30,7 +30,7 @@ class RoundingTest extends AbstractTestCase
         CarbonInterval::days(2)->round('2 hours 50 minutes');
     }
 
-    public function testFloor()
+    public function testFloor(): void
     {
         $this->assertSame(21.0, CarbonInterval::days(21)->floorWeeks()->totalDays);
         $this->assertSame(21.0, CarbonInterval::days(24)->floorWeeks()->totalDays);
@@ -45,7 +45,7 @@ class RoundingTest extends AbstractTestCase
         $this->assertSame(18.0, CarbonInterval::days(22)->floorUnit('day', 6)->totalDays);
     }
 
-    public function testRound()
+    public function testRound(): void
     {
         $this->assertSame(21.0, CarbonInterval::days(21)->roundWeeks()->totalDays);
         $this->assertSame(21.0, CarbonInterval::days(24)->roundWeeks()->totalDays);
@@ -68,13 +68,13 @@ class RoundingTest extends AbstractTestCase
         $this->assertSame(24.0, CarbonInterval::days(22)->roundUnit('day', 6)->totalDays);
     }
 
-    public function testTotalAfterRound()
+    public function testTotalAfterRound(): void
     {
         $this->assertSame(19, CarbonInterval::make('43h3m6s')->roundMinutes()->hours);
         $this->assertSame(43.05, CarbonInterval::make('43h3m6s')->roundMinutes()->totalHours);
     }
 
-    public function testWithCascadeFactors()
+    public function testWithCascadeFactors(): void
     {
         $cascades = CarbonInterval::getCascadeFactors();
         CarbonInterval::setCascadeFactors([
@@ -119,7 +119,7 @@ class RoundingTest extends AbstractTestCase
         CarbonInterval::setCascadeFactors($cascades);
     }
 
-    public function testCeil()
+    public function testCeil(): void
     {
         $this->assertSame(21.0, CarbonInterval::days(21)->ceilWeeks()->totalDays);
         $this->assertSame(28.0, CarbonInterval::days(24)->ceilWeeks()->totalDays);
@@ -138,7 +138,7 @@ class RoundingTest extends AbstractTestCase
         $this->assertSame(24.0, CarbonInterval::days(22)->ceilUnit('day', 6)->totalDays);
     }
 
-    public function testRoundCarbonInstanceToIntervalInNonDefaultLocale()
+    public function testRoundCarbonInstanceToIntervalInNonDefaultLocale(): void
     {
         $interval15m = CarbonInterval::fromString('PT15M')->locale('es');
 

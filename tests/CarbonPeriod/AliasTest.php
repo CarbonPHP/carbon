@@ -23,7 +23,7 @@ use Tests\AbstractTestCase;
 
 class AliasTest extends AbstractTestCase
 {
-    public function testSetStartDate()
+    public function testSetStartDate(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::start($date = '2017-09-13 12:30:45', false);
@@ -45,7 +45,7 @@ class AliasTest extends AbstractTestCase
         $this->assertPeriodOptions($periodClass::EXCLUDE_START_DATE, $period);
     }
 
-    public function testSetStartDateWithNamedParameters()
+    public function testSetStartDateWithNamedParameters(): void
     {
         $periodClass = static::$periodClass;
         $date = '2017-09-13 12:30:45';
@@ -85,7 +85,7 @@ class AliasTest extends AbstractTestCase
         $this->assertPeriodOptions(0, $period);
     }
 
-    public function testSetEndDate()
+    public function testSetEndDate(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::end($date = '2017-09-13 12:30:45', false);
@@ -110,7 +110,7 @@ class AliasTest extends AbstractTestCase
         $this->assertNull($period->getEndDate());
     }
 
-    public function testSetEndDateWithNamedParameters()
+    public function testSetEndDateWithNamedParameters(): void
     {
         $periodClass = static::$periodClass;
         $date = '2017-09-13 12:30:45';
@@ -135,7 +135,7 @@ class AliasTest extends AbstractTestCase
         $this->assertPeriodOptions($periodClass::EXCLUDE_END_DATE, $period);
     }
 
-    public function testManageFilters()
+    public function testManageFilters(): void
     {
         $filter = function () {
             return true;
@@ -159,7 +159,7 @@ class AliasTest extends AbstractTestCase
         $this->assertSame($filters, $period->getFilters());
     }
 
-    public function testSetRecurrences()
+    public function testSetRecurrences(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::recurrences(5);
@@ -177,7 +177,7 @@ class AliasTest extends AbstractTestCase
         $this->assertNull($period->getRecurrences());
     }
 
-    public function testManageOptions()
+    public function testManageOptions(): void
     {
         $periodClass = static::$periodClass;
         $start = $periodClass::EXCLUDE_START_DATE;
@@ -197,7 +197,7 @@ class AliasTest extends AbstractTestCase
         $this->assertSame(0, $period->getOptions());
     }
 
-    public function testSetDates()
+    public function testSetDates(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::dates($start = '2014-10-12 15:42:34', $end = '2017-09-13 12:30:45');
@@ -209,7 +209,7 @@ class AliasTest extends AbstractTestCase
         $this->assertNull($period->getEndDate());
     }
 
-    public function testManageInterval()
+    public function testManageInterval(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::interval('PT6H');
@@ -221,7 +221,7 @@ class AliasTest extends AbstractTestCase
         }
     }
 
-    public function testInvertInterval()
+    public function testInvertInterval(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::invert();
@@ -231,7 +231,7 @@ class AliasTest extends AbstractTestCase
         );
     }
 
-    public function testModifyIntervalPlural()
+    public function testModifyIntervalPlural(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::weeks(2);
@@ -256,7 +256,7 @@ class AliasTest extends AbstractTestCase
         $this->assertSame('PT12H', $period->getDateInterval()->spec());
     }
 
-    public function testModifyIntervalSingular()
+    public function testModifyIntervalSingular(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::week();
@@ -271,7 +271,7 @@ class AliasTest extends AbstractTestCase
 
     #[TestWith([true])]
     #[TestWith([false])]
-    public function testChainAliases(bool $inverted)
+    public function testChainAliases(bool $inverted): void
     {
         $periodClass = static::$periodClass;
         Carbon::setTestNow('2018-05-15');
@@ -290,7 +290,7 @@ class AliasTest extends AbstractTestCase
         );
     }
 
-    public function testCallInvalidAlias()
+    public function testCallInvalidAlias(): void
     {
         $this->expectExceptionObject(new BadMethodCallException(
             'Method foobar does not exist.',
@@ -300,7 +300,7 @@ class AliasTest extends AbstractTestCase
         $periodClass::foobar();
     }
 
-    public function testOverrideDefaultInterval()
+    public function testOverrideDefaultInterval(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::hours(5);
@@ -313,7 +313,7 @@ class AliasTest extends AbstractTestCase
         $this->assertSame('P1DT5H', $period->getDateInterval()->spec());
     }
 
-    public function testModifyIntoEmptyDateInterval()
+    public function testModifyIntoEmptyDateInterval(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Empty interval is not accepted.',
@@ -323,7 +323,7 @@ class AliasTest extends AbstractTestCase
         $periodClass::days(0);
     }
 
-    public function testNamedParameters()
+    public function testNamedParameters(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::between(start: '2022-09-13', end: '2022-10-12');

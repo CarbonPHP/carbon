@@ -46,7 +46,7 @@ class MacroExtensionTest extends PHPStanTestCase
         );
     }
 
-    public function testHasMacro()
+    public function testHasMacro(): void
     {
         $carbon = $this->reflectionProvider->getClass(Carbon::class);
         $this->assertFalse($this->extension->hasMethod($carbon, 'foo'));
@@ -61,7 +61,7 @@ class MacroExtensionTest extends PHPStanTestCase
         $this->assertFalse($this->extension->hasMethod($carbonInterval, 'foo'));
     }
 
-    public function testGetMacro()
+    public function testGetMacro(): void
     {
         Carbon::macro('foo', function (): CarbonInterval {
         });
@@ -76,7 +76,7 @@ class MacroExtensionTest extends PHPStanTestCase
         );
     }
 
-    public function testIsStatic()
+    public function testIsStatic(): void
     {
         Carbon::macro('calendarBerlin', static function (): string {
             return self::this()->tz('Europe/Berlin')->calendar();
@@ -95,7 +95,7 @@ class MacroExtensionTest extends PHPStanTestCase
         $this->assertFalse($method->isStatic());
     }
 
-    public function testGetDeclaringClass()
+    public function testGetDeclaringClass(): void
     {
         Carbon::macro('lower', 'strtolower');
         $carbon = $this->reflectionProvider->getClass(Carbon::class);
@@ -111,7 +111,7 @@ class MacroExtensionTest extends PHPStanTestCase
         $this->assertSame(CarbonImmutable::class, $method->getDeclaringClass()->getName());
     }
 
-    public function testIsPrivate()
+    public function testIsPrivate(): void
     {
         Carbon::macro('lowerVisibility', 'strtolower');
 
@@ -120,7 +120,7 @@ class MacroExtensionTest extends PHPStanTestCase
         $this->assertFalse($method->isPrivate());
     }
 
-    public function testIsPublic()
+    public function testIsPublic(): void
     {
         Carbon::macro('lowerVisibility', 'strtolower');
 
@@ -129,7 +129,7 @@ class MacroExtensionTest extends PHPStanTestCase
         $this->assertTrue($method->isPublic());
     }
 
-    public function testIsFinal()
+    public function testIsFinal(): void
     {
         $mixinClass = new class() {
             // Declaring final won't apply for macro, sub-class will always be able to override macros.
@@ -157,7 +157,7 @@ class MacroExtensionTest extends PHPStanTestCase
         $this->assertTrue($method->isFinal()->no());
     }
 
-    public function testIsInternal()
+    public function testIsInternal(): void
     {
         Carbon::macro('lowerVisibility', 'strtolower');
 
@@ -166,7 +166,7 @@ class MacroExtensionTest extends PHPStanTestCase
         $this->assertFalse($method->isInternal()->yes());
     }
 
-    public function testGetDocComment()
+    public function testGetDocComment(): void
     {
         Carbon::macro(
             'closureWithDocComment',
@@ -187,7 +187,7 @@ class MacroExtensionTest extends PHPStanTestCase
         );
     }
 
-    public function testGetName()
+    public function testGetName(): void
     {
         Carbon::macro('lowerVisibility', 'strtolower');
         $carbon = $this->reflectionProvider->getClass(Carbon::class);
@@ -196,7 +196,7 @@ class MacroExtensionTest extends PHPStanTestCase
         $this->assertSame('lowerVisibility', $method->getName());
     }
 
-    public function testGetParameters()
+    public function testGetParameters(): void
     {
         Carbon::macro('noParameters', function () {
         });
@@ -223,7 +223,7 @@ class MacroExtensionTest extends PHPStanTestCase
         $this->assertSame('mixed', $parameters[1]->getType()->describe(VerbosityLevel::typeOnly()));
     }
 
-    public function testGetReturnType()
+    public function testGetReturnType(): void
     {
         Carbon::macro('noReturnType', function () {
         });
@@ -244,7 +244,7 @@ class MacroExtensionTest extends PHPStanTestCase
         $this->assertSame(Carbon::class, $variant->getReturnType()->describe(VerbosityLevel::typeOnly()));
     }
 
-    public function testIsDeprecated()
+    public function testIsDeprecated(): void
     {
         Carbon::macro(
             'deprecated',
@@ -276,7 +276,7 @@ class MacroExtensionTest extends PHPStanTestCase
         $this->assertNull($method->getDeprecatedDescription());
     }
 
-    public function testIsVariadic()
+    public function testIsVariadic(): void
     {
         Carbon::macro('variadic', function (...$params) {
         });
@@ -295,7 +295,7 @@ class MacroExtensionTest extends PHPStanTestCase
         $this->assertFalse($variant->isVariadic());
     }
 
-    public function testGetPrototype()
+    public function testGetPrototype(): void
     {
         Carbon::macro('prototype', function () {
         });
@@ -306,7 +306,7 @@ class MacroExtensionTest extends PHPStanTestCase
         $this->assertSame($method, $method->getPrototype());
     }
 
-    public function testGetThrowType()
+    public function testGetThrowType(): void
     {
         Carbon::macro('throwType', function () {
         });
@@ -317,7 +317,7 @@ class MacroExtensionTest extends PHPStanTestCase
         $this->assertNull($method->getThrowType());
     }
 
-    public function testHasSideEffects()
+    public function testHasSideEffects(): void
     {
         Carbon::macro('hasSideEffects', function () {
         });

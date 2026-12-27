@@ -27,7 +27,7 @@ class LocaleFormatsTest extends AbstractTestCase
         $this->assertSame("140'ıncı", $date->dayOfYear(140)->ordinal('dayOfYear'));
     }
 
-    public function testFormatsHaveNoCldrOnlyLetters()
+    public function testFormatsHaveNoCldrOnlyLetters(): void
     {
         $invalid = [];
 
@@ -60,7 +60,7 @@ class LocaleFormatsTest extends AbstractTestCase
         $this->assertSame([], $invalid);
     }
 
-    public function testTranslationsDoNotMixAlphabetsInAWord()
+    public function testTranslationsDoNotMixAlphabetsInAWord(): void
     {
         $invalid = [];
 
@@ -95,7 +95,7 @@ class LocaleFormatsTest extends AbstractTestCase
         $this->assertSame([], array_values(array_unique($invalid)));
     }
 
-    public function testDayAndMonthNamesAreDistinct()
+    public function testDayAndMonthNamesAreDistinct(): void
     {
         $duplicates = [];
 
@@ -167,7 +167,7 @@ class LocaleFormatsTest extends AbstractTestCase
     }
 
     #[DataProvider('dataForCldrFormats')]
-    public function testCldrFormatsUseIsoTokens(string $locale, string $format, string $expected)
+    public function testCldrFormatsUseIsoTokens(string $locale, string $format, string $expected): void
     {
         $this->assertSame($expected, Carbon::parse('2026-09-30 14:05')->locale($locale)->isoFormat($format));
     }

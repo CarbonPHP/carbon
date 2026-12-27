@@ -25,7 +25,7 @@ use Tests\AbstractTestCase;
 class ToPeriodTest extends AbstractTestCase
 {
     #[DataProvider('dataForToPeriodParameters')]
-    public function testConvertToDatePeriod($interval, $arguments, $expected)
+    public function testConvertToDatePeriod($interval, $arguments, $expected): void
     {
         $period = ([$interval, 'toPeriod'])(...$arguments);
 
@@ -141,7 +141,7 @@ class ToPeriodTest extends AbstractTestCase
         Carbon::setTestNow(null);
     }
 
-    public function testStepByError()
+    public function testStepByError(): void
     {
         $this->expectExceptionObject(new InvalidFormatException(
             'Could not create interval from: '.var_export('1/2 days', true),

@@ -24,7 +24,7 @@ use Tests\AbstractTestCase;
 
 class ComparisonTest extends AbstractTestCase
 {
-    public function testEqualToTrue()
+    public function testEqualToTrue(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2010-01-01', '2010-02-01');
@@ -51,7 +51,7 @@ class ComparisonTest extends AbstractTestCase
         $this->assertTrue($period->eq($periodClass::create('2010-01-01', '2010-02-01')->setOptions($periodClass::EXCLUDE_START_DATE)));
     }
 
-    public function testEqualToFalse()
+    public function testEqualToFalse(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2010-01-01', '2010-02-01');
@@ -63,7 +63,7 @@ class ComparisonTest extends AbstractTestCase
         $this->assertFalse($period->eq($periodClass::create('2010-01-01', '2010-02-02', $periodClass::EXCLUDE_START_DATE)));
     }
 
-    public function testNotEqualToTrue()
+    public function testNotEqualToTrue(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2010-01-01', '2010-02-01');
@@ -75,7 +75,7 @@ class ComparisonTest extends AbstractTestCase
         $this->assertTrue($period->ne($periodClass::create('2010-01-01', '2010-02-02', $periodClass::EXCLUDE_START_DATE)));
     }
 
-    public function testNotEqualToFalse()
+    public function testNotEqualToFalse(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2010-01-01', '2010-02-01');
@@ -102,7 +102,7 @@ class ComparisonTest extends AbstractTestCase
         $this->assertFalse($period->ne($periodClass::create('2010-01-01', '2010-02-01')->setOptions($periodClass::EXCLUDE_START_DATE)));
     }
 
-    public function testStartComparisons()
+    public function testStartComparisons(): void
     {
         $periodClass = static::$periodClass;
         Carbon::setTestNow('2020-01-01');
@@ -128,7 +128,7 @@ class ComparisonTest extends AbstractTestCase
         $this->assertTrue($periodClass::create('2020-01-05', '2020-02-01')->startsAt('2020-01-05'));
     }
 
-    public function testEndComparisons()
+    public function testEndComparisons(): void
     {
         $periodClass = static::$periodClass;
         Carbon::setTestNow('2020-02-05');
@@ -160,7 +160,7 @@ class ComparisonTest extends AbstractTestCase
         $this->assertFalse($periodClass::create('2020-01-05', '2020-02-01')->endsAt('2020-01-05'));
     }
 
-    public function testContains()
+    public function testContains(): void
     {
         $periodClass = static::$periodClass;
         $period = $periodClass::create('2019-08-01', '2019-08-10');
@@ -180,7 +180,7 @@ class ComparisonTest extends AbstractTestCase
         $this->assertFalse($period->contains('2019-08-10'));
     }
 
-    public function testConsecutivePeriods()
+    public function testConsecutivePeriods(): void
     {
         $periodClass = static::$periodClass;
         $july = $periodClass::create('2019-07-29', '2019-07-31');
@@ -249,7 +249,7 @@ class ComparisonTest extends AbstractTestCase
         $this->assertFalse($august->isConsecutiveWith($july));
     }
 
-    public function testConsecutivePeriodsWithExclusion()
+    public function testConsecutivePeriodsWithExclusion(): void
     {
         $periodClass = static::$periodClass;
         $july = $periodClass::create('2019-07-29', '2019-08-01', $periodClass::EXCLUDE_END_DATE);
@@ -265,7 +265,7 @@ class ComparisonTest extends AbstractTestCase
         $this->assertTrue($august->isConsecutiveWith($july));
     }
 
-    public function testConsecutivePeriodsWithDynamicEnd()
+    public function testConsecutivePeriodsWithDynamicEnd(): void
     {
         $periodClass = static::$periodClass;
         $july = $periodClass::create('2019-07-29', '1 day', 4);

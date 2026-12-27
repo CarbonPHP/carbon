@@ -28,13 +28,13 @@ use Tests\Carbon\Fixtures\MyCarbon;
 
 class AddTest extends AbstractTestCase
 {
-    public function testAdd()
+    public function testAdd(): void
     {
         $ci = CarbonInterval::create(4, 3, 6, 7, 8, 10, 11)->add(new DateInterval('P2Y1M5DT22H33M44S'));
         $this->assertCarbonInterval($ci, 6, 4, 54, 30, 43, 55);
     }
 
-    public function testAddMonthIntervalWithAnchorDay()
+    public function testAddMonthIntervalWithAnchorDay(): void
     {
         $this->assertSame(
             '2020-03-31 12:34:56.987654',
@@ -50,7 +50,7 @@ class AddTest extends AbstractTestCase
         );
     }
 
-    public function testAddMonthWithAnchorDay()
+    public function testAddMonthWithAnchorDay(): void
     {
         $this->assertSame(
             '2020-03-31 12:34:56.987654',
@@ -109,7 +109,7 @@ class AddTest extends AbstractTestCase
         );
     }
 
-    public function testNamedParameters()
+    public function testNamedParameters(): void
     {
         $ci = CarbonInterval::years(years: 3)->addYears(years: 4);
         $this->assertCarbonInterval($ci, 7);
@@ -139,21 +139,21 @@ class AddTest extends AbstractTestCase
         $this->assertCarbonInterval($ci, 0, 0, 0, 0, 0, 0, 7);
     }
 
-    public function testAddWithDiffDateInterval()
+    public function testAddWithDiffDateInterval(): void
     {
         $diff = Carbon::now()->diff(Carbon::now()->addWeeks(3));
         $ci = CarbonInterval::create(4, 3, 6, 7, 8, 10, 11)->add($diff);
         $this->assertCarbonInterval($ci, 4, 3, 70, 8, 10, 11);
     }
 
-    public function testAddWithNegativeDiffDateInterval()
+    public function testAddWithNegativeDiffDateInterval(): void
     {
         $diff = Carbon::now()->diff(Carbon::now()->subWeeks(3));
         $ci = CarbonInterval::create(4, 3, 6, 7, 8, 10, 11)->add($diff);
         $this->assertCarbonInterval($ci, 4, 3, 28, 8, 10, 11);
     }
 
-    public function testAddMicroseconds()
+    public function testAddMicroseconds(): void
     {
         $diff = Carbon::now()->diff(Carbon::now()->addDays(3)->addMicroseconds(111222));
         $ci = CarbonInterval::create(1, 0, 0, 2, 0, 0, 0, 222333)->add($diff);
@@ -174,14 +174,14 @@ class AddTest extends AbstractTestCase
         $this->assertCarbonInterval($ci, 1, 0, 5, 0, 0, 0, 111222);
     }
 
-    public function testAddIntervalPreservesMicrosecondPrecision()
+    public function testAddIntervalPreservesMicrosecondPrecision(): void
     {
         $interval = CarbonInterval::microseconds(249)->add(CarbonInterval::microseconds(249));
 
         $this->assertSame(498, $interval->microseconds);
     }
 
-    public function testAddWithRawDiffDateInterval()
+    public function testAddWithRawDiffDateInterval(): void
     {
         date_default_timezone_set('UTC');
 
@@ -191,7 +191,7 @@ class AddTest extends AbstractTestCase
         $this->assertCarbonInterval($ci, 4, 3, 70, 8, 10, 11);
     }
 
-    public function testAddWithRawNegativeDiffDateInterval()
+    public function testAddWithRawNegativeDiffDateInterval(): void
     {
         date_default_timezone_set('UTC');
 
@@ -209,7 +209,7 @@ class AddTest extends AbstractTestCase
     #[TestWith([-2, -5, -7])]
     #[TestWith([-2, 5, 3])]
     #[TestWith([2, -5, -3])]
-    public function testAddSign(int $base, int $increment, int $expectedResult)
+    public function testAddSign(int $base, int $increment, int $expectedResult): void
     {
         $interval = new CarbonInterval();
         $interval->hours(abs($base));
@@ -230,7 +230,7 @@ class AddTest extends AbstractTestCase
         $this->assertSame($expectedResult, $actualResult);
     }
 
-    public function testAddAndSubMultipleFormats()
+    public function testAddAndSubMultipleFormats(): void
     {
         $this->assertCarbonInterval(CarbonInterval::day()->add('hours', 3), 0, 0, 1, 3, 0, 0);
         $this->assertCarbonInterval(CarbonInterval::day()->add(5, 'hours'), 0, 0, 1, 5, 0, 0);
@@ -248,7 +248,7 @@ class AddTest extends AbstractTestCase
         $this->assertCarbonInterval(CarbonInterval::hours(4)->sub(CarbonInterval::minutes(30)), 0, 0, 0, 4, -30, 0);
     }
 
-    public function testAddWrongFormat()
+    public function testAddWrongFormat(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'This type of data cannot be added/subtracted.',
@@ -257,7 +257,7 @@ class AddTest extends AbstractTestCase
         CarbonInterval::day()->add(Carbon::now());
     }
 
-    public function testConvertDate()
+    public function testConvertDate(): void
     {
         $this->assertCarbon(CarbonInterval::days(3)->convertDate(new DateTime('2020-06-14')), 2020, 6, 17, 0, 0, 0);
         $this->assertCarbon(CarbonInterval::days(3)->convertDate(new DateTimeImmutable('2020-06-14')), 2020, 6, 17, 0, 0, 0);
@@ -271,7 +271,7 @@ class AddTest extends AbstractTestCase
         $this->assertSame('2024-01-18 10:00:00', $result->format('Y-m-d H:i:s'));
     }
 
-    public function testMagicAddAndSubMethods()
+    public function testMagicAddAndSubMethods(): void
     {
         $this->assertCarbonInterval(CarbonInterval::days(3)->addWeeks(2), 0, 0, 17, 0, 0, 0);
         $this->assertCarbonInterval(CarbonInterval::weeks(3)->addDays(2), 0, 0, 23, 0, 0, 0);
@@ -280,7 +280,7 @@ class AddTest extends AbstractTestCase
         $this->assertCarbonInterval(CarbonInterval::hours(2)->subMinutes(15)->cascade(), 0, 0, 0, 1, 45, 0);
     }
 
-    public function testPlus()
+    public function testPlus(): void
     {
         $this->assertCarbonInterval(CarbonInterval::days(3)->plus(0, 0, 2, 0, 26), 0, 0, 17, 26, 0, 0);
         $this->assertCarbonInterval(CarbonInterval::days(3)->plus(0, 0, 0.25), 0, 0, 4, 18, 0, 0);
@@ -288,7 +288,7 @@ class AddTest extends AbstractTestCase
         $this->assertCarbonInterval($interval, 0, 0, 6, 12, 0, 0);
     }
 
-    public function testPlusWithPHP8Syntax()
+    public function testPlusWithPHP8Syntax(): void
     {
         $interval = CarbonInterval::days(3)->plus(weeks: 2, hours: 26);
 
@@ -303,12 +303,12 @@ class AddTest extends AbstractTestCase
         $this->assertCarbonInterval($interval, 0, 0, 3, 1, -1, -30);
     }
 
-    public function testMinus()
+    public function testMinus(): void
     {
         $this->assertCarbonInterval(CarbonInterval::days(3)->minus(0, 0, 2, 0, 26), 0, 0, 11, 26, 0, 0, 0, true);
     }
 
-    public function testMinusWithPHP8Syntax()
+    public function testMinusWithPHP8Syntax(): void
     {
         $interval = CarbonInterval::days(3)->minus(weeks: 2, hours: 26);
 

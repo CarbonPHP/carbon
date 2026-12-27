@@ -22,7 +22,7 @@ use Tests\AbstractTestCase;
 
 class GettersTest extends AbstractTestCase
 {
-    public function testGettersThrowExceptionOnUnknownGetter()
+    public function testGettersThrowExceptionOnUnknownGetter(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Unknown getter \'doesNotExit\'',
@@ -33,62 +33,62 @@ class GettersTest extends AbstractTestCase
         $interval->doesNotExit;
     }
 
-    public function testGet()
+    public function testGet(): void
     {
         $ci = CarbonInterval::create(4, 5, 6, 5, 8, 9, 10);
         $this->assertSame(4, $ci->get('years'));
     }
 
-    public function testYearsGetter()
+    public function testYearsGetter(): void
     {
         $ci = CarbonInterval::create(4, 5, 6, 5, 8, 9, 10);
         $this->assertSame(4, $ci->years);
     }
 
-    public function testMonthsGetter()
+    public function testMonthsGetter(): void
     {
         $ci = CarbonInterval::create(4, 5, 6, 5, 8, 9, 10);
         $this->assertSame(5, $ci->months);
     }
 
-    public function testWeeksGetter()
+    public function testWeeksGetter(): void
     {
         $ci = CarbonInterval::create(4, 5, 6, 5, 8, 9, 10);
         $this->assertSame(6, $ci->weeks);
     }
 
-    public function testDayzExcludingWeeksGetter()
+    public function testDayzExcludingWeeksGetter(): void
     {
         $ci = CarbonInterval::create(4, 5, 6, 5, 8, 9, 10);
         $this->assertSame(5, $ci->daysExcludeWeeks);
         $this->assertSame(5, $ci->dayzExcludeWeeks);
     }
 
-    public function testDayzGetter()
+    public function testDayzGetter(): void
     {
         $ci = CarbonInterval::create(4, 5, 6, 5, 8, 9, 10);
         $this->assertSame(6 * 7 + 5, $ci->dayz);
     }
 
-    public function testHoursGetter()
+    public function testHoursGetter(): void
     {
         $ci = CarbonInterval::create(4, 5, 6, 5, 8, 9, 10);
         $this->assertSame(8, $ci->hours);
     }
 
-    public function testMinutesGetter()
+    public function testMinutesGetter(): void
     {
         $ci = CarbonInterval::create(4, 5, 6, 5, 8, 9, 10);
         $this->assertSame(9, $ci->minutes);
     }
 
-    public function testSecondsGetter()
+    public function testSecondsGetter(): void
     {
         $ci = CarbonInterval::create(4, 5, 6, 5, 8, 9, 10);
         $this->assertSame(10, $ci->seconds);
     }
 
-    public function testStartAndEnd()
+    public function testStartAndEnd(): void
     {
         $interval = Carbon::parse('2020-08-10')->diff('2020-09-30');
 
@@ -101,7 +101,7 @@ class GettersTest extends AbstractTestCase
         $this->assertNull($interval->end());
     }
 
-    public function testDebugInfo()
+    public function testDebugInfo(): void
     {
         $ci = CarbonInterval::create(4, 0, 6, 5, 0, 9, 10);
 
@@ -123,7 +123,7 @@ class GettersTest extends AbstractTestCase
         ], $ci->__debugInfo());
     }
 
-    public function testGetTimezone()
+    public function testGetTimezone(): void
     {
         $this->assertNull(CarbonInterval::day()->tzName);
         $this->assertSame(

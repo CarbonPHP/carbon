@@ -23,7 +23,7 @@ use Time\Duration;
 
 class AddTest extends AbstractTestCase
 {
-    public function testAddMethod()
+    public function testAddMethod(): void
     {
         $this->assertSame(1977, Carbon::createFromDate(1975)->add(2, 'year')->year);
         $this->assertSame(1977, Carbon::createFromDate(1975)->add('year', 2)->year);
@@ -53,22 +53,22 @@ class AddTest extends AbstractTestCase
         $this->assertSame('2020-07-16', $date->format('Y-m-d'));
     }
 
-    public function testAddYearsPositive()
+    public function testAddYearsPositive(): void
     {
         $this->assertSame(1976, Carbon::createFromDate(1975)->addYears(1)->year);
     }
 
-    public function testAddYearsZero()
+    public function testAddYearsZero(): void
     {
         $this->assertSame(1975, Carbon::createFromDate(1975)->addYears(0)->year);
     }
 
-    public function testAddYearsNegative()
+    public function testAddYearsNegative(): void
     {
         $this->assertSame(1974, Carbon::createFromDate(1975)->addYears(-1)->year);
     }
 
-    public function testAddYear()
+    public function testAddYear(): void
     {
         $this->assertSame(1976, Carbon::createFromDate(1975)->addYear()->year);
         $this->assertSame(1977, Carbon::createFromDate(1975)->add(2, 'year')->year);
@@ -79,12 +79,12 @@ class AddTest extends AbstractTestCase
         $this->assertSame(1973, Carbon::createFromDate(1975)->add(CarbonInterval::years(2), -1)->year);
     }
 
-    public function testAddDaysPositive()
+    public function testAddDaysPositive(): void
     {
         $this->assertSame(1, Carbon::createFromDate(1975, 5, 31)->addDays(1)->day);
     }
 
-    public function testAddFloatNumber()
+    public function testAddFloatNumber(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'Interval objects cannot be multiplied by a non-integer value.',
@@ -93,22 +93,22 @@ class AddTest extends AbstractTestCase
         $date = Carbon::createFromDate(1975)->add(CarbonInterval::years(2), 2.5);
     }
 
-    public function testAddDaysZero()
+    public function testAddDaysZero(): void
     {
         $this->assertSame(31, Carbon::createFromDate(1975, 5, 31)->addDays(0)->day);
     }
 
-    public function testAddDaysNegative()
+    public function testAddDaysNegative(): void
     {
         $this->assertSame(30, Carbon::createFromDate(1975, 5, 31)->addDays(-1)->day);
     }
 
-    public function testAddDay()
+    public function testAddDay(): void
     {
         $this->assertSame(1, Carbon::createFromDate(1975, 5, 31)->addDay()->day);
     }
 
-    public function testAddOverflow()
+    public function testAddOverflow(): void
     {
         $this->assertSame(
             '2021-03-03',
@@ -124,7 +124,7 @@ class AddTest extends AbstractTestCase
         );
     }
 
-    public function testAddWeekdaysPositive()
+    public function testAddWeekdaysPositive(): void
     {
         $dt = Carbon::create(2012, 1, 4, 13, 2, 1)->addWeekdays(9);
 
@@ -136,7 +136,7 @@ class AddTest extends AbstractTestCase
         $this->assertSame(1, $dt->second);
     }
 
-    public function testAddWeekdaysFloat()
+    public function testAddWeekdaysFloat(): void
     {
         $dt = Carbon::create('2026-09-23 10:00:00')->addDays(3.5);
         $this->assertSame('2026-09-26 22:00:00', $dt->format('Y-m-d H:i:s'));
@@ -152,7 +152,7 @@ class AddTest extends AbstractTestCase
         $this->assertSame('2026-09-28 04:00:00', $dt->format('Y-m-d H:i:s'));
     }
 
-    public function testSubWeekdaysFloat()
+    public function testSubWeekdaysFloat(): void
     {
         $dt = Carbon::create('2026-09-28 04:00:00')->subDays(0.75);
         $this->assertSame('2026-09-27 10:00:00', $dt->format('Y-m-d H:i:s'));
@@ -170,102 +170,102 @@ class AddTest extends AbstractTestCase
         $this->assertSame('2026-09-25 16:00:00', $dt->format('Y-m-d H:i:s'));
     }
 
-    public function testAddWeekdaysZero()
+    public function testAddWeekdaysZero(): void
     {
         $this->assertSame(4, Carbon::createFromDate(2012, 1, 4)->addWeekdays(0)->day);
     }
 
-    public function testAddWeekdaysNegative()
+    public function testAddWeekdaysNegative(): void
     {
         $this->assertSame(18, Carbon::createFromDate(2012, 1, 31)->addWeekdays(-9)->day);
     }
 
-    public function testAddWeekday()
+    public function testAddWeekday(): void
     {
         $this->assertSame(9, Carbon::createFromDate(2012, 1, 6)->addWeekday()->day);
     }
 
-    public function testAddWeekdayDuringWeekend()
+    public function testAddWeekdayDuringWeekend(): void
     {
         $this->assertSame(9, Carbon::createFromDate(2012, 1, 7)->addWeekday()->day);
     }
 
-    public function testAddWeeksPositive()
+    public function testAddWeeksPositive(): void
     {
         $this->assertSame(28, Carbon::createFromDate(1975, 5, 21)->addWeeks(1)->day);
     }
 
-    public function testAddWeeksZero()
+    public function testAddWeeksZero(): void
     {
         $this->assertSame(21, Carbon::createFromDate(1975, 5, 21)->addWeeks(0)->day);
     }
 
-    public function testAddWeeksNegative()
+    public function testAddWeeksNegative(): void
     {
         $this->assertSame(14, Carbon::createFromDate(1975, 5, 21)->addWeeks(-1)->day);
     }
 
-    public function testAddWeek()
+    public function testAddWeek(): void
     {
         $this->assertSame(28, Carbon::createFromDate(1975, 5, 21)->addWeek()->day);
     }
 
-    public function testAddHoursPositive()
+    public function testAddHoursPositive(): void
     {
         $this->assertSame(1, Carbon::createFromTime(0)->addHours(1)->hour);
     }
 
-    public function testAddHoursZero()
+    public function testAddHoursZero(): void
     {
         $this->assertSame(0, Carbon::createFromTime(0)->addHours(0)->hour);
     }
 
-    public function testAddHoursNegative()
+    public function testAddHoursNegative(): void
     {
         $this->assertSame(23, Carbon::createFromTime(0)->addHours(-1)->hour);
     }
 
-    public function testAddHour()
+    public function testAddHour(): void
     {
         $this->assertSame(1, Carbon::createFromTime(0)->addHour()->hour);
     }
 
-    public function testAddMinutesPositive()
+    public function testAddMinutesPositive(): void
     {
         $this->assertSame(1, Carbon::createFromTime(0, 0)->addMinutes(1)->minute);
     }
 
-    public function testAddMinutesZero()
+    public function testAddMinutesZero(): void
     {
         $this->assertSame(0, Carbon::createFromTime(0, 0)->addMinutes(0)->minute);
     }
 
-    public function testAddMinutesNegative()
+    public function testAddMinutesNegative(): void
     {
         $this->assertSame(59, Carbon::createFromTime(0, 0)->addMinutes(-1)->minute);
     }
 
-    public function testAddMinute()
+    public function testAddMinute(): void
     {
         $this->assertSame(1, Carbon::createFromTime(0, 0)->addMinute()->minute);
     }
 
-    public function testAddSecondsPositive()
+    public function testAddSecondsPositive(): void
     {
         $this->assertSame(1, Carbon::createFromTime(0, 0, 0)->addSeconds(1)->second);
     }
 
-    public function testAddSecondsZero()
+    public function testAddSecondsZero(): void
     {
         $this->assertSame(0, Carbon::createFromTime(0, 0, 0)->addSeconds(0)->second);
     }
 
-    public function testAddSecondsNegative()
+    public function testAddSecondsNegative(): void
     {
         $this->assertSame(59, Carbon::createFromTime(0, 0, 0)->addSeconds(-1)->second);
     }
 
-    public function testAddDecimalSeconds()
+    public function testAddDecimalSeconds(): void
     {
         $this->assertSame(
             '1999-12-31 23:59:58.500000',
@@ -285,7 +285,7 @@ class AddTest extends AbstractTestCase
         );
     }
 
-    public function testAddUTCUnitPreservesMicroseconds()
+    public function testAddUTCUnitPreservesMicroseconds(): void
     {
         $date = Carbon::parse('2000-01-01 12:00:10.250000', 'UTC');
 
@@ -293,45 +293,45 @@ class AddTest extends AbstractTestCase
         $this->assertSame('12:00:11.125000', $date->addUTCUnit('second', 0.875)->format('H:i:s.u'));
     }
 
-    public function testAddUTCUnitPreservesMicrosecondsBeforeEpoch()
+    public function testAddUTCUnitPreservesMicrosecondsBeforeEpoch(): void
     {
         $date = Carbon::parse('1970-01-01 00:00:00.250000', 'UTC');
 
         $this->assertSame('1969-12-31 23:59:59.750000', $date->addUTCUnit('second', -0.5)->format('Y-m-d H:i:s.u'));
     }
 
-    public function testAddSecond()
+    public function testAddSecond(): void
     {
         $this->assertSame(1, Carbon::createFromTime(0, 0, 0)->addSecond()->second);
     }
 
-    public function testAddMillisecondsPositive()
+    public function testAddMillisecondsPositive(): void
     {
         $this->assertSame(1, Carbon::createFromTime(0, 0, 0)->addMilliseconds(1)->millisecond);
     }
 
-    public function testAddMillisecondsZero()
+    public function testAddMillisecondsZero(): void
     {
         $this->assertSame(100, Carbon::createFromTime(0, 0, 0.1)->addMilliseconds(0)->millisecond);
     }
 
-    public function testAddMillisecondsNegative()
+    public function testAddMillisecondsNegative(): void
     {
         $this->assertSame(999, Carbon::createFromTime(0, 0, 0)->addMilliseconds(-1)->millisecond);
         $this->assertSame(99, Carbon::createFromTime(0, 0, 0.1)->addMilliseconds(-1)->millisecond);
     }
 
-    public function testAddMillisecond()
+    public function testAddMillisecond(): void
     {
         $this->assertSame(101, Carbon::createFromTime(0, 0, 0.1)->addMillisecond()->millisecond);
     }
 
-    public function testAddMicrosecondsPositive()
+    public function testAddMicrosecondsPositive(): void
     {
         $this->assertSame(1, Carbon::createFromTime(0, 0, 0)->addMicroseconds(1)->microsecond);
     }
 
-    public function testAddMicrosecondsPreservesPrecision()
+    public function testAddMicrosecondsPreservesPrecision(): void
     {
         $date = Carbon::parse('2026-01-01 00:00:00', 'UTC');
 
@@ -339,18 +339,18 @@ class AddTest extends AbstractTestCase
         $this->assertSame('23:59:59.999751', $date->addMicroseconds(-249)->format('H:i:s.u'));
     }
 
-    public function testAddMicrosecondsZero()
+    public function testAddMicrosecondsZero(): void
     {
         $this->assertSame(100000, Carbon::createFromTime(0, 0, 0.1)->addMicroseconds(0)->microsecond);
     }
 
-    public function testAddMicrosecondsNegative()
+    public function testAddMicrosecondsNegative(): void
     {
         $this->assertSame(999999, Carbon::createFromTime(0, 0, 0)->addMicroseconds(-1)->microsecond);
         $this->assertSame(99999, Carbon::createFromTime(0, 0, 0.1)->addMicroseconds(-1)->microsecond);
     }
 
-    public function testAddMicrosecond()
+    public function testAddMicrosecond(): void
     {
         $this->assertSame(100001, Carbon::createFromTime(0, 0, 0.1)->addMicrosecond()->microsecond);
     }
@@ -358,64 +358,64 @@ class AddTest extends AbstractTestCase
     /**
      * Test non plural methods with non default args.
      */
-    public function testAddYearPassingArg()
+    public function testAddYearPassingArg(): void
     {
         /** @var mixed $date */
         $date = Carbon::createFromDate(1975);
         $this->assertSame(1977, $date->addYear(2)->year);
     }
 
-    public function testAddDayPassingArg()
+    public function testAddDayPassingArg(): void
     {
         /** @var mixed $date */
         $date = Carbon::createFromDate(1975, 5, 10);
         $this->assertSame(12, $date->addDay(2)->day);
     }
 
-    public function testAddHourPassingArg()
+    public function testAddHourPassingArg(): void
     {
         /** @var mixed $date */
         $date = Carbon::createFromTime(10);
         $this->assertSame(12, $date->addHour(2)->hour);
     }
 
-    public function testAddMinutePassingArg()
+    public function testAddMinutePassingArg(): void
     {
         /** @var mixed $date */
         $date = Carbon::createFromTime(0);
         $this->assertSame(2, $date->addMinute(2)->minute);
     }
 
-    public function testAddSecondPassingArg()
+    public function testAddSecondPassingArg(): void
     {
         /** @var mixed $date */
         $date = Carbon::createFromTime(0);
         $this->assertSame(2, $date->addSecond(2)->second);
     }
 
-    public function testAddQuarter()
+    public function testAddQuarter(): void
     {
         $this->assertSame(8, Carbon::createFromDate(1975, 5, 6)->addQuarter()->month);
     }
 
-    public function testAddQuarterNegative()
+    public function testAddQuarterNegative(): void
     {
         /** @var mixed $date */
         $date = Carbon::createFromDate(1975, 5, 6);
         $this->assertSame(2, $date->addQuarter(-1)->month);
     }
 
-    public function testSubQuarter()
+    public function testSubQuarter(): void
     {
         $this->assertSame(2, Carbon::createFromDate(1975, 5, 6)->subQuarter()->month);
     }
 
-    public function testSubQuarterNegative()
+    public function testSubQuarterNegative(): void
     {
         $this->assertCarbon(Carbon::createFromDate(1975, 5, 6)->subQuarters(2), 1974, 11, 6);
     }
 
-    public function testAddCentury()
+    public function testAddCentury(): void
     {
         $this->assertSame(2075, Carbon::createFromDate(1975)->addCentury()->year);
         /** @var mixed $date */
@@ -426,7 +426,7 @@ class AddTest extends AbstractTestCase
         $this->assertSame(2175, $date->addCentury(2)->year);
     }
 
-    public function testAddCenturyNegative()
+    public function testAddCenturyNegative(): void
     {
         /** @var mixed $date */
         $date = Carbon::createFromDate(1975);
@@ -436,19 +436,19 @@ class AddTest extends AbstractTestCase
         $this->assertSame(1775, $date->addCentury(-2)->year);
     }
 
-    public function testAddCenturies()
+    public function testAddCenturies(): void
     {
         $this->assertSame(2075, Carbon::createFromDate(1975)->addCenturies(1)->year);
         $this->assertSame(2175, Carbon::createFromDate(1975)->addCenturies(2)->year);
     }
 
-    public function testAddCenturiesNegative()
+    public function testAddCenturiesNegative(): void
     {
         $this->assertSame(1875, Carbon::createFromDate(1975)->addCenturies(-1)->year);
         $this->assertSame(1775, Carbon::createFromDate(1975)->addCenturies(-2)->year);
     }
 
-    public function testSubCentury()
+    public function testSubCentury(): void
     {
         $this->assertSame(1875, Carbon::createFromDate(1975)->subCentury()->year);
         /** @var mixed $date */
@@ -459,7 +459,7 @@ class AddTest extends AbstractTestCase
         $this->assertSame(1775, $date->subCentury(2)->year);
     }
 
-    public function testSubCenturyNegative()
+    public function testSubCenturyNegative(): void
     {
         /** @var mixed $date */
         $date = Carbon::createFromDate(1975);
@@ -469,59 +469,59 @@ class AddTest extends AbstractTestCase
         $this->assertSame(2175, $date->subCentury(-2)->year);
     }
 
-    public function testSubCenturies()
+    public function testSubCenturies(): void
     {
         $this->assertSame(1875, Carbon::createFromDate(1975)->subCenturies(1)->year);
         $this->assertSame(1775, Carbon::createFromDate(1975)->subCenturies(2)->year);
     }
 
-    public function testSubCenturiesNegative()
+    public function testSubCenturiesNegative(): void
     {
         $this->assertSame(2075, Carbon::createFromDate(1975)->subCenturies(-1)->year);
         $this->assertSame(2175, Carbon::createFromDate(1975)->subCenturies(-2)->year);
     }
 
-    public function testAddYearNoOverflow()
+    public function testAddYearNoOverflow(): void
     {
         $this->assertCarbon(Carbon::createFromDate(2016, 2, 29)->addYearNoOverflow(), 2017, 2, 28);
     }
 
-    public function testAddYearWithOverflow()
+    public function testAddYearWithOverflow(): void
     {
         $this->assertCarbon(Carbon::createFromDate(2016, 2, 29)->addYearWithOverflow(), 2017, 3, 1);
     }
 
-    public function testAddYearNoOverflowPassingArg()
+    public function testAddYearNoOverflowPassingArg(): void
     {
         $this->assertCarbon(Carbon::createFromDate(2016, 2, 29)->addYearsNoOverflow(2), 2018, 2, 28);
     }
 
-    public function testAddYearWithOverflowPassingArg()
+    public function testAddYearWithOverflowPassingArg(): void
     {
         $this->assertCarbon(Carbon::createFromDate(2016, 2, 29)->addYearsWithOverflow(2), 2018, 3, 1);
     }
 
-    public function testSubYearNoOverflowPassingArg()
+    public function testSubYearNoOverflowPassingArg(): void
     {
         $this->assertCarbon(Carbon::createFromDate(2016, 2, 29)->subYearsNoOverflow(2), 2014, 2, 28);
     }
 
-    public function testSubYearWithOverflowPassingArg()
+    public function testSubYearWithOverflowPassingArg(): void
     {
         $this->assertCarbon(Carbon::createFromDate(2016, 2, 29)->subYearsWithOverflow(2), 2014, 3, 1);
     }
 
-    public function testSubYearNoOverflow()
+    public function testSubYearNoOverflow(): void
     {
         $this->assertCarbon(Carbon::createFromDate(2016, 2, 29)->subYearNoOverflow(), 2015, 2, 28);
     }
 
-    public function testSubYearWithOverflow()
+    public function testSubYearWithOverflow(): void
     {
         $this->assertCarbon(Carbon::createFromDate(2016, 2, 29)->subYearWithOverflow(), 2015, 3, 1);
     }
 
-    public function testUseYearsOverflow()
+    public function testUseYearsOverflow(): void
     {
         $this->assertTrue(Carbon::shouldOverflowYears());
         $this->assertCarbon(Carbon::createFromDate(2016, 2, 29)->addYears(2), 2018, 3, 1);
@@ -533,7 +533,7 @@ class AddTest extends AbstractTestCase
         $this->assertCarbon(Carbon::createFromDate(2016, 2, 29)->addYears(2), 2018, 3, 1);
     }
 
-    public function testPlusMethod()
+    public function testPlusMethod(): void
     {
         $this->assertSame(
             '2028-08-14',
@@ -549,7 +549,7 @@ class AddTest extends AbstractTestCase
         );
     }
 
-    public function testMinusMethod()
+    public function testMinusMethod(): void
     {
         $this->assertSame(
             '2026-08-11 18:00',
@@ -565,7 +565,7 @@ class AddTest extends AbstractTestCase
         );
     }
 
-    public function testAddDuration()
+    public function testAddDuration(): void
     {
         $duration = Duration::fromSeconds(
             2_678_396,

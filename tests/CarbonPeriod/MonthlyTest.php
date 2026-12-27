@@ -26,7 +26,7 @@ use Tests\AbstractTestCase;
 
 class MonthlyTest extends AbstractTestCase
 {
-    public function testMonthlyWithoutParameters()
+    public function testMonthlyWithoutParameters(): void
     {
         Carbon::setTestNow(Carbon::parse('2020-01-31 09:52:46.321654'));
         $period = CarbonPeriod::monthly();
@@ -61,7 +61,7 @@ class MonthlyTest extends AbstractTestCase
         ], $this->getDates($period, expectedDateClass: CarbonImmutable::class));
     }
 
-    public function testMonthlyWithStartDate()
+    public function testMonthlyWithStartDate(): void
     {
         Carbon::setTestNow(Carbon::parse('2020-01-31 09:52:46.321654'));
 
@@ -99,7 +99,7 @@ class MonthlyTest extends AbstractTestCase
         ], $this->getDates($period, expectedDateClass: CarbonImmutable::class));
     }
 
-    public function testMonthlyWithStartDateAndRecurrences()
+    public function testMonthlyWithStartDateAndRecurrences(): void
     {
         Carbon::setTestNow(Carbon::parse('2020-01-31 09:52:46.321654'));
 
@@ -170,7 +170,7 @@ class MonthlyTest extends AbstractTestCase
         ], $this->getDates($period, expectedDateClass: Carbon::class));
     }
 
-    public function testMonthlyWithTimestamps()
+    public function testMonthlyWithTimestamps(): void
     {
         $period = CarbonPeriod::monthly(
             start: strtotime('2019-10-31 09:52:46.321654 UTC'),
@@ -206,7 +206,7 @@ class MonthlyTest extends AbstractTestCase
     public function testMonthlyWithOtherDateRepresentations(
         DateTimeInterface|string|float $start,
         DateTimeInterface|string|float $end,
-    ) {
+    ): void {
         $period = CarbonPeriod::monthly(
             start: $start,
             end: $end,
@@ -226,7 +226,7 @@ class MonthlyTest extends AbstractTestCase
         ], $this->getDates($period, expectedDateClass: CarbonImmutable::class));
     }
 
-    public function testMonthlyWithEndDateAndRecurrences()
+    public function testMonthlyWithEndDateAndRecurrences(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             'You must specify $end or $recurrences but not both',
@@ -238,7 +238,7 @@ class MonthlyTest extends AbstractTestCase
         );
     }
 
-    public function testModeIncompatibility()
+    public function testModeIncompatibility(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException(
             '$anchorDay parameter must not be set for $mode OverflowMode::NoOverflow',

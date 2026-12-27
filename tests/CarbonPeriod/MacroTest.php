@@ -33,7 +33,7 @@ class MacroTest extends AbstractTestCase
         parent::tearDown();
     }
 
-    public function testCallMacro()
+    public function testCallMacro(): void
     {
         $periodClass = static::$periodClass;
         $periodClass::macro('onlyWeekdays', function () {
@@ -61,7 +61,7 @@ class MacroTest extends AbstractTestCase
         );
     }
 
-    public function testParameterOtherThanSelfIsNotGivenPeriodInstance()
+    public function testParameterOtherThanSelfIsNotGivenPeriodInstance(): void
     {
         $periodClass = static::$periodClass;
         $periodClass::macro('foobar', function ($param = 123) {
@@ -74,7 +74,7 @@ class MacroTest extends AbstractTestCase
         $this->assertSame(123, $period->foobar());
     }
 
-    public function testPassPeriodInstanceAfterOptionalParameters()
+    public function testPassPeriodInstanceAfterOptionalParameters(): void
     {
         $periodClass = static::$periodClass;
         $periodClass::macro('formatStartDate', function ($format = 'l, j F Y') {
@@ -93,7 +93,7 @@ class MacroTest extends AbstractTestCase
         );
     }
 
-    public function testMacroIsBindedToDatePeriodInstance()
+    public function testMacroIsBindedToDatePeriodInstance(): void
     {
         $periodClass = static::$periodClass;
         $periodClass::macro('myself', function () {
@@ -107,7 +107,7 @@ class MacroTest extends AbstractTestCase
         $this->assertSame($period, $period->myself());
     }
 
-    public function testCallMacroStatically()
+    public function testCallMacroStatically(): void
     {
         $periodClass = static::$periodClass;
         $periodClass::macro('countWeekdaysBetween', function ($from, $to) use ($periodClass) {
@@ -124,7 +124,7 @@ class MacroTest extends AbstractTestCase
         );
     }
 
-    public function testMacroIsBoundToDatePeriodClass()
+    public function testMacroIsBoundToDatePeriodClass(): void
     {
         $periodClass = static::$periodClass;
         $periodClass::macro('newMyself', function () {
@@ -134,7 +134,7 @@ class MacroTest extends AbstractTestCase
         $this->assertInstanceOf($periodClass, $periodClass::newMyself());
     }
 
-    public function testRegisterNonClosureMacro()
+    public function testRegisterNonClosureMacro(): void
     {
         $periodClass = static::$periodClass;
         $periodClass::macro('lower', 'strtolower');
@@ -146,7 +146,7 @@ class MacroTest extends AbstractTestCase
         $this->assertSame('abc', $periodClass::lower('ABC'));
     }
 
-    public function testRegisterMixin()
+    public function testRegisterMixin(): void
     {
         $periodClass = static::$periodClass;
         $periodClass::mixin(new Mixin());
@@ -157,7 +157,7 @@ class MacroTest extends AbstractTestCase
         $this->assertSame('bar', $periodClass::getFoo());
     }
 
-    public function testCallNonExistingMacro()
+    public function testCallNonExistingMacro(): void
     {
         $this->expectExceptionObject(new BadMethodCallException(
             'Method nonExistingMacro does not exist.',
@@ -170,7 +170,7 @@ class MacroTest extends AbstractTestCase
         $period->nonExistingMacro();
     }
 
-    public function testCallNonExistingMacroStatically()
+    public function testCallNonExistingMacroStatically(): void
     {
         $this->expectExceptionObject(new BadMethodCallException(
             'Method nonExistingMacro does not exist.',
@@ -180,7 +180,7 @@ class MacroTest extends AbstractTestCase
         $periodClass::nonExistingMacro();
     }
 
-    public function testOverrideAlias()
+    public function testOverrideAlias(): void
     {
         $periodClass = static::$periodClass;
         $periodClass::macro('recurrences', function () {
@@ -190,7 +190,7 @@ class MacroTest extends AbstractTestCase
         $this->assertSame('foo', $periodClass::recurrences());
     }
 
-    public function testInstantiateViaStaticMacroCall()
+    public function testInstantiateViaStaticMacroCall(): void
     {
         $periodClass = static::$periodClass;
         $periodClass::macro('fromTomorrow', function () {
@@ -205,7 +205,7 @@ class MacroTest extends AbstractTestCase
         $this->assertEquals(Carbon::tomorrow(), $period->getStartDate());
     }
 
-    public function testMixinInstance()
+    public function testMixinInstance(): void
     {
         require_once __DIR__.'/Fixtures/MixinTrait.php';
         require_once __DIR__.'/Fixtures/MacroableClass.php';

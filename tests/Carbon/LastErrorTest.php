@@ -44,7 +44,7 @@ class LastErrorTest extends AbstractTestCase
     }
 
     #[RequiresPhp('>=8.2.0')]
-    public function testCreateHandlesLastErrors()
+    public function testCreateHandlesLastErrors(): void
     {
         $carbon = new Carbon('2017-02-30');
         $datetime = new DateTime('2017-02-30');
@@ -57,7 +57,7 @@ class LastErrorTest extends AbstractTestCase
         $this->assertFalse($carbon->getLastErrors());
     }
 
-    public function testLastErrorsInitialization()
+    public function testLastErrorsInitialization(): void
     {
         $obj = new class() {
             use Creator;

@@ -24,7 +24,7 @@ use Tests\AbstractTestCase;
 
 class QuarterlyTest extends AbstractTestCase
 {
-    public function testQuarterly()
+    public function testQuarterly(): void
     {
         Carbon::setTestNow(Carbon::parse('2019-05-31 09:52:46.321654'));
         $period = CarbonPeriod::quarterly();
@@ -80,7 +80,7 @@ class QuarterlyTest extends AbstractTestCase
         DateTimeInterface|string|int|float $start,
         DateTimeInterface|string|int|float $end,
         bool $truncateMicroseconds = false,
-    ) {
+    ): void {
         $period = CarbonPeriod::quarterly(
             start: $start,
             end: $end,

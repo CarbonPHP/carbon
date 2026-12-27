@@ -230,7 +230,7 @@ class RuTest extends LocalizationTestCase
         '1 д. 3 ч.',
     ];
 
-    public function testSubSecondPluralForms()
+    public function testSubSecondPluralForms(): void
     {
         $options = ['minimumUnit' => 'µs'];
 

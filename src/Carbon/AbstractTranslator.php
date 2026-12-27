@@ -29,15 +29,11 @@ abstract class AbstractTranslator extends SymfonyTranslator
 
     /**
      * Translator singletons for each language.
-     *
-     * @var array
      */
     protected static array $singletons = [];
 
     /**
      * List of custom localized messages.
-     *
-     * @var array
      */
     protected array $messages = [];
 
@@ -74,8 +70,6 @@ abstract class AbstractTranslator extends SymfonyTranslator
      * Return a singleton instance of Translator.
      *
      * @param string|null $locale optional initial locale ("en" - english by default)
-     *
-     * @return static
      */
     public static function get(?string $locale = null): static
     {
@@ -201,8 +195,6 @@ abstract class AbstractTranslator extends SymfonyTranslator
      * Returns the list of files matching a given locale prefix (or all if empty).
      *
      * @param string $prefix prefix required to filter result
-     *
-     * @return array
      */
     public function getLocalesFiles(string $prefix = ''): array
     {
@@ -222,8 +214,6 @@ abstract class AbstractTranslator extends SymfonyTranslator
      * (It will ignore custom translator dynamic loading.)
      *
      * @param string $prefix prefix required to filter result
-     *
-     * @return array
      */
     public function getAvailableLocales(string $prefix = ''): array
     {
@@ -264,10 +254,6 @@ abstract class AbstractTranslator extends SymfonyTranslator
 
     /**
      * Init messages language from matching file in Lang directory.
-     *
-     * @param string $locale
-     *
-     * @return bool
      */
     protected function loadMessagesFromFile(string $locale): bool
     {
@@ -276,9 +262,6 @@ abstract class AbstractTranslator extends SymfonyTranslator
 
     /**
      * Set messages of a locale and take file first if present.
-     *
-     * @param string $locale
-     * @param array  $messages
      *
      * @return $this
      */
@@ -296,8 +279,6 @@ abstract class AbstractTranslator extends SymfonyTranslator
 
     /**
      * Set messages of the current locale and take file first if present.
-     *
-     * @param array $messages
      *
      * @return $this
      */

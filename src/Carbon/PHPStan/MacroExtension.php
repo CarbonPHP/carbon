@@ -46,9 +46,6 @@ final class MacroExtension implements MethodsClassReflectionExtension
 
     /**
      * Extension constructor.
-     *
-     * @param ReflectionProvider $reflectionProvider
-     * @param ClosureTypeFactory $closureTypeFactory
      */
     public function __construct(
         ReflectionProvider $reflectionProvider,

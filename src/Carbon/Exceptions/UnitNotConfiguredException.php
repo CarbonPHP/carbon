@@ -27,9 +27,8 @@ class UnitNotConfiguredException extends UnitException
     /**
      * Constructor.
      *
-     * @param string         $unit
-     * @param int            $code
-     * @param Throwable|null $previous
+     * @param string $unit
+     * @param int    $code
      */
     public function __construct($unit, $code = 0, ?Throwable $previous = null)
     {
@@ -40,8 +39,6 @@ class UnitNotConfiguredException extends UnitException
 
     /**
      * Get the unit.
-     *
-     * @return string
      */
     public function getUnit(): string
     {

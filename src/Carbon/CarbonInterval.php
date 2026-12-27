@@ -380,8 +380,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Set default cascading factors for ->cascade() method.
-     *
-     * @param array $cascadeFactors
      */
     public static function setCascadeFactors(array $cascadeFactors)
     {
@@ -737,8 +735,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * @param string|null $interval Input string to convert into an interval
      *
      * @throws \Carbon\Exceptions\ParseErrorException when the $interval cannot be parsed as an interval.
-     *
-     * @return static
      */
     public static function createFromFormat(string $format, ?string $interval): static
     {
@@ -865,8 +861,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Return the start date if interval was created from a difference between 2 dates.
-     *
-     * @return CarbonInterface|null
      */
     public function start(): ?CarbonInterface
     {
@@ -877,8 +871,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Return the end date if interval was created from a difference between 2 dates.
-     *
-     * @return CarbonInterface|null
      */
     public function end(): ?CarbonInterface
     {
@@ -905,8 +897,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Get a copy of the instance.
-     *
-     * @return static
      */
     public function copy(): static
     {
@@ -919,8 +909,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Get a copy of the instance.
-     *
-     * @return static
      */
     public function clone(): static
     {
@@ -982,8 +970,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Return the current context from inside a macro callee or a new one if static.
-     *
-     * @return static
      */
     protected static function this(): static
     {
@@ -1012,11 +998,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      *  - Fractions are allowed for weeks, days, hours and minutes and will be converted
      *    and rounded to the next smaller value (caution: 0.5w = 4d)
      *
-     * @param string $intervalDefinition
-     *
      * @throws InvalidIntervalException
-     *
-     * @return static
      */
     public static function fromString(string $intervalDefinition): static
     {
@@ -1195,8 +1177,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      *
      * @param string      $interval interval string in the given language (may also contain English).
      * @param string|null $locale   if locale is null or not specified, current global locale will be used instead.
-     *
-     * @return static
      */
     public static function parseFromLocale(string $interval, ?string $locale = null): static
     {
@@ -1213,8 +1193,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      *
      * @param \Carbon\Carbon|\DateTimeInterface|mixed $start
      * @param \Carbon\Carbon|\DateTimeInterface|mixed $end
-     *
-     * @return static
      */
     public static function diff($start, $end = null, bool $absolute = false, array $skip = []): static
     {
@@ -1281,12 +1259,9 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * DateInterval objects created from DateTime::diff() as you can't externally
      * set the $days field.
      *
-     * @param DateInterval|Duration $interval
-     * @param bool                  $skipCopy set to true to return the passed object
-     *                                        (without copying it) if it's already of the
-     *                                        current class
-     *
-     * @return static
+     * @param bool $skipCopy set to true to return the passed object
+     *                       (without copying it) if it's already of the
+     *                       current class
      */
     public static function instance(DateInterval|Duration $interval, array $skip = [], bool $skipCopy = false): static
     {
@@ -1376,10 +1351,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Sets up a DateInterval from the relative parts of the string.
-     *
-     * @param string $datetime
-     *
-     * @return static
      *
      * @link https://php.net/manual/en/dateinterval.createfromdatestring.php
      */
@@ -1572,8 +1543,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
     /**
      * Set a part of the CarbonInterval object.
      *
-     * @param string $name
-     * @param int    $value
+     * @param int $value
      *
      * @throws UnknownSetterException
      */
@@ -1587,8 +1557,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      *
      * @param int $weeks Number of weeks to set
      * @param int $days  Number of days to set
-     *
-     * @return static
      */
     public function weeksAndDays(int $weeks, int $days): static
     {
@@ -1599,8 +1567,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Returns true if the interval is empty for each unit.
-     *
-     * @return bool
      */
     public function isEmpty(): bool
     {
@@ -1664,8 +1630,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * @param object|string $mixin
      *
      * @throws ReflectionException
-     *
-     * @return void
      */
     public static function mixin($mixin): void
     {
@@ -1674,10 +1638,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Check if macro is registered.
-     *
-     * @param string $name
-     *
-     * @return bool
      */
     public static function hasMacro(string $name): bool
     {
@@ -1686,9 +1646,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Call given macro.
-     *
-     * @param string $name
-     * @param array  $parameters
      *
      * @return mixed
      */
@@ -1779,8 +1736,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * @param mixed $short
      * @param mixed $parts
      * @param mixed $options
-     *
-     * @return array
      */
     protected function getForHumansParameters($syntax = null, $short = false, $parts = self::NO_LIMIT, $options = null): array
     {
@@ -1991,8 +1946,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * @param int       $options human diff options
      *
      * @throws Exception
-     *
-     * @return string
      */
     public function forHumans($syntax = null, $short = false, $parts = self::NO_LIMIT, $options = null): string
     {
@@ -2212,8 +2165,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * Format the instance as a string using the forHumans() function.
      *
      * @throws Exception
-     *
-     * @return string
      */
     public function __toString(): string
     {
@@ -2239,8 +2190,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * ```
      * var_dump(CarbonInterval::hours(2)->toDateInterval());
      * ```
-     *
-     * @return DateInterval
      */
     public function toDateInterval(): DateInterval
     {
@@ -2262,8 +2211,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * ```
      *
      * @throws InvalidIntervalException when the interval contains date units
-     *
-     * @return Duration
      */
     public function toDuration(): Duration
     {
@@ -2280,10 +2227,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * ```
      * var_dump(CarbonInterval::fromDuration(Time\Duration::fromMinutes(5)));
      * ```
-     *
-     * @param Duration $duration
-     *
-     * @return static
      */
     public static function fromDuration(Duration $duration): static
     {
@@ -2299,8 +2242,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * Convert the interval to a CarbonPeriod.
      *
      * @param DateTimeInterface|string|int ...$params Start date, [end date or recurrences] and optional settings.
-     *
-     * @return CarbonPeriod
      */
     public function toPeriod(...$params): CarbonPeriod
     {
@@ -2332,8 +2273,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      *
      * @param DateInterval|Duration|Closure|Unit|mixed|int|string|null $interval interval or number of the given $unit
      * @param Unit|string|null                                         $unit     if specified, $interval must be an integer
-     *
-     * @return CarbonPeriod
      */
     public function stepBy($interval, Unit|string|null $unit = null): CarbonPeriod
     {
@@ -2643,10 +2582,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Get the interval_spec string of a date interval.
-     *
-     * @param DateInterval $interval
-     *
-     * @return string
      */
     public static function getDateIntervalSpec(
         DateInterval $interval,
@@ -2709,8 +2644,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Get the interval_spec string.
-     *
-     * @return string
      */
     public function spec(bool $microseconds = false, bool $withNegatives = false): string
     {
@@ -2719,9 +2652,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Comparing 2 date intervals.
-     *
-     * @param DateInterval $first
-     * @param DateInterval $second
      *
      * @return int 0, 1 or -1
      */
@@ -2736,8 +2666,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Comparing with passed interval.
-     *
-     * @param DateInterval $interval
      *
      * @return int 0, 1 or -1
      */
@@ -2781,11 +2709,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
     /**
      * Get amount of given unit equivalent to the interval.
      *
-     * @param string $unit
-     *
      * @throws UnknownUnitException|UnitNotConfiguredException
-     *
-     * @return float
      */
     public function total(string $unit): float
     {
@@ -2889,8 +2813,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * @param CarbonInterval|DateInterval|mixed $interval
      *
      * @see equalTo()
-     *
-     * @return bool
      */
     public function eq($interval): bool
     {
@@ -2901,8 +2823,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * Determines if the instance is equal to another
      *
      * @param CarbonInterval|DateInterval|mixed $interval
-     *
-     * @return bool
      */
     public function equalTo($interval): bool
     {
@@ -2935,8 +2855,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * @param CarbonInterval|DateInterval|mixed $interval
      *
      * @see notEqualTo()
-     *
-     * @return bool
      */
     public function ne($interval): bool
     {
@@ -2947,8 +2865,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * Determines if the instance is not equal to another
      *
      * @param CarbonInterval|DateInterval|mixed $interval
-     *
-     * @return bool
      */
     public function notEqualTo($interval): bool
     {
@@ -2961,8 +2877,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * @param CarbonInterval|DateInterval|mixed $interval
      *
      * @see greaterThan()
-     *
-     * @return bool
      */
     public function gt($interval): bool
     {
@@ -2973,8 +2887,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * Determines if the instance is greater (longer) than another
      *
      * @param CarbonInterval|DateInterval|mixed $interval
-     *
-     * @return bool
      */
     public function greaterThan($interval): bool
     {
@@ -2989,8 +2901,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * @param CarbonInterval|DateInterval|mixed $interval
      *
      * @see greaterThanOrEqualTo()
-     *
-     * @return bool
      */
     public function gte($interval): bool
     {
@@ -3001,8 +2911,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * Determines if the instance is greater (longer) than or equal to another
      *
      * @param CarbonInterval|DateInterval|mixed $interval
-     *
-     * @return bool
      */
     public function greaterThanOrEqualTo($interval): bool
     {
@@ -3015,8 +2923,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * @param CarbonInterval|DateInterval|mixed $interval
      *
      * @see lessThan()
-     *
-     * @return bool
      */
     public function lt($interval): bool
     {
@@ -3027,8 +2933,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * Determines if the instance is less (shorter) than another
      *
      * @param CarbonInterval|DateInterval|mixed $interval
-     *
-     * @return bool
      */
     public function lessThan($interval): bool
     {
@@ -3043,8 +2947,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * @param CarbonInterval|DateInterval|mixed $interval
      *
      * @see lessThanOrEqualTo()
-     *
-     * @return bool
      */
     public function lte($interval): bool
     {
@@ -3055,8 +2957,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * Determines if the instance is less (shorter) than or equal to another
      *
      * @param CarbonInterval|DateInterval|mixed $interval
-     *
-     * @return bool
      */
     public function lessThanOrEqualTo($interval): bool
     {
@@ -3081,8 +2981,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * @param CarbonInterval|DateInterval|mixed $interval1
      * @param CarbonInterval|DateInterval|mixed $interval2
      * @param bool                              $equal     Indicates if an equal to comparison should be done
-     *
-     * @return bool
      */
     public function between($interval1, $interval2, bool $equal = true): bool
     {
@@ -3103,8 +3001,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      *
      * @param CarbonInterval|DateInterval|mixed $interval1
      * @param CarbonInterval|DateInterval|mixed $interval2
-     *
-     * @return bool
      */
     public function betweenIncluded($interval1, $interval2): bool
     {
@@ -3123,8 +3019,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      *
      * @param CarbonInterval|DateInterval|mixed $interval1
      * @param CarbonInterval|DateInterval|mixed $interval2
-     *
-     * @return bool
      */
     public function betweenExcluded($interval1, $interval2): bool
     {
@@ -3145,8 +3039,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * @param CarbonInterval|DateInterval|mixed $interval1
      * @param CarbonInterval|DateInterval|mixed $interval2
      * @param bool                              $equal     Indicates if an equal to comparison should be done
-     *
-     * @return bool
      */
     public function isBetween($interval1, $interval2, bool $equal = true): bool
     {
@@ -3196,7 +3088,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
     /**
      * Truncate the current instance at the given unit with given precision if specified.
      *
-     * @param string                                      $unit
      * @param float|int|string|DateInterval|Duration|null $precision
      *
      * @throws Exception
@@ -3211,7 +3102,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
     /**
      * Ceil the current instance at the given unit with given precision if specified.
      *
-     * @param string                                      $unit
      * @param float|int|string|DateInterval|Duration|null $precision
      *
      * @throws Exception
@@ -3227,7 +3117,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * Round the current instance second with given precision if specified.
      *
      * @param float|int|string|DateInterval|Duration|null $precision
-     * @param string                                      $function
      *
      * @throws Exception
      *
@@ -3334,8 +3223,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
     /**
      * @template T
      *
-     * @param T     $interval
-     * @param mixed $original
+     * @param T $interval
      *
      * @return T
      */
@@ -3370,8 +3258,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * @template T of DateInterval|Duration
-     *
-     * @param DateInterval|Duration $interval
      *
      * @psalm-param class-string<T> $className
      *
@@ -3421,8 +3307,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * @template T of DateInterval
-     *
-     * @param DateInterval $interval
      *
      * @psalm-param class-string<T> $className
      *

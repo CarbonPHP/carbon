@@ -114,8 +114,6 @@ trait Localization
      * @param string              $key        key to find
      * @param array               $parameters replacement parameters
      * @param int|float|null      $number     number if plural
-     *
-     * @return string
      */
     public static function translateWith(TranslatorInterface $translator, string $key, array $parameters = [], $number = null): string
     {
@@ -142,8 +140,6 @@ trait Localization
      * @param string|int|float|null    $number     number if plural
      * @param TranslatorInterface|null $translator an optional translator to use
      * @param bool                     $altNumbers pass true to use alternative numbers
-     *
-     * @return string
      */
     public function translate(
         string $key,
@@ -163,10 +159,6 @@ trait Localization
 
     /**
      * Returns the alternative number for a given integer if available in the current locale.
-     *
-     * @param int $number
-     *
-     * @return string
      */
     public function translateNumber(int $number): string
     {
@@ -224,8 +216,6 @@ trait Localization
      *                                - CarbonInterface::TRANSLATE_UNITS
      *                                - CarbonInterface::TRANSLATE_MERIDIEM
      *                                You can use pipe to group: CarbonInterface::TRANSLATE_MONTHS | CarbonInterface::TRANSLATE_DAYS
-     *
-     * @return string
      */
     public static function translateTimeString(
         string $timeString,
@@ -466,8 +456,6 @@ trait Localization
      *
      * @param string      $timeString time string to translate
      * @param string|null $to         output locale of the result returned ("en" by default)
-     *
-     * @return string
      */
     public function translateTimeStringTo(string $timeString, ?string $to = null): string
     {
@@ -476,9 +464,6 @@ trait Localization
 
     /**
      * Get/set the locale for the current instance.
-     *
-     * @param string|null $locale
-     * @param string      ...$fallbackLocales
      *
      * @return ($locale is null ? string : static)
      */
@@ -511,8 +496,6 @@ trait Localization
 
     /**
      * Get the current translator locale.
-     *
-     * @return string
      */
     public static function getLocale(): string
     {
@@ -534,8 +517,6 @@ trait Localization
      * Set the fallback locale.
      *
      * @see https://symfony.com/doc/current/components/translation.html#fallback-locales
-     *
-     * @param string $locale
      */
     public static function setFallbackLocale(string $locale): void
     {
@@ -598,10 +579,7 @@ trait Localization
      * Set the current locale to the given, execute the passed function, reset the locale to previous one,
      * then return the result of the closure (or null if the closure was void).
      *
-     * @param string   $locale locale ex. en
-     * @param callable $func
-     *
-     * @return mixed
+     * @param string $locale locale ex. en
      */
     public static function executeWithLocale(string $locale, callable $func): mixed
     {
@@ -624,8 +602,6 @@ trait Localization
      * Support is considered enabled if either year, day or hour has a short variant translated.
      *
      * @param string $locale locale ex. en
-     *
-     * @return bool
      */
     public static function localeHasShortUnits(string $locale): bool
     {
@@ -645,8 +621,6 @@ trait Localization
      * Support is considered enabled if the 4 sentences are translated in the given locale.
      *
      * @param string $locale locale ex. en
-     *
-     * @return bool
      */
     public static function localeHasDiffSyntax(string $locale): bool
     {
@@ -676,8 +650,6 @@ trait Localization
      * Support is considered enabled if the 3 words are translated in the given locale.
      *
      * @param string $locale locale ex. en
-     *
-     * @return bool
      */
     public static function localeHasDiffOneDayWords(string $locale): bool
     {
@@ -694,8 +666,6 @@ trait Localization
      * Support is considered enabled if the 2 words are translated in the given locale.
      *
      * @param string $locale locale ex. en
-     *
-     * @return bool
      */
     public static function localeHasDiffTwoDayWords(string $locale): bool
     {
@@ -728,8 +698,6 @@ trait Localization
     /**
      * Returns the list of internally available locales and already loaded custom locales.
      * (It will ignore custom translator dynamic loading.)
-     *
-     * @return array
      */
     public static function getAvailableLocales(): array
     {

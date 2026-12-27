@@ -324,8 +324,6 @@ trait Creator
      * @param DateTimeZone|string|int|null      $timezone
      *
      * @throws InvalidFormatException
-     *
-     * @return static|null
      */
     public static function create($year = 0, $month = 1, $day = 1, $hour = 0, $minute = 0, $second = 0, $timezone = null): ?static
     {
@@ -410,8 +408,6 @@ trait Creator
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidDateException
-     *
-     * @return static|null
      */
     public static function createSafe($year = null, $month = null, $day = null, $hour = null, $minute = null, $second = null, $timezone = null): ?static
     {
@@ -448,17 +444,9 @@ trait Creator
      *
      * @see create()
      *
-     * @param int|null                     $year
-     * @param int|null                     $month
-     * @param int|null                     $day
-     * @param int|null                     $hour
-     * @param int|null                     $minute
-     * @param int|null                     $second
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
-     *
-     * @return static
      */
     public static function createStrict(?int $year = 0, ?int $month = 1, ?int $day = 1, ?int $hour = 0, ?int $minute = 0, ?int $second = 0, $timezone = null): static
     {
@@ -517,8 +505,6 @@ trait Creator
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
-     *
-     * @return static
      */
     public static function createFromTime($hour = 0, $minute = 0, $second = 0, $timezone = null): static
     {
@@ -564,12 +550,9 @@ trait Creator
      * Create a Carbon instance from a specific format.
      *
      * @param string                       $format   Datetime format
-     * @param string                       $time
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
-     *
-     * @return static|null
      */
     public static function rawCreateFromFormat(string $format, string $time, $timezone = null): ?static
     {
@@ -652,8 +635,6 @@ trait Creator
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
-     *
-     * @return static|null
      */
     #[ReturnTypeWillChange]
     public static function createFromFormat($format, $time, $timezone = null): ?static
@@ -692,14 +673,11 @@ trait Creator
      * 2024-02-29. Without any N token, the era of today's date in this locale is used.
      *
      * @param string                       $format     Datetime format
-     * @param string                       $time
      * @param DateTimeZone|string|int|null $timezone   optional timezone
      * @param string|null                  $locale     locale to be used for LTS, LT, LL, LLL, etc. macro-formats (en by fault, unneeded if no such macro-format in use)
      * @param TranslatorInterface|null     $translator optional custom translator to use for macro-formats
      *
      * @throws InvalidFormatException
-     *
-     * @return static|null
      */
     public static function createFromIsoFormat(
         string $format,
@@ -888,13 +866,9 @@ trait Creator
      * Create a Carbon instance from a specific format and a string in a given language.
      *
      * @param string                       $format   Datetime format
-     * @param string                       $locale
-     * @param string                       $time
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
-     *
-     * @return static|null
      */
     public static function createFromLocaleFormat(string $format, string $locale, string $time, $timezone = null): ?static
     {
@@ -923,13 +897,9 @@ trait Creator
      * Create a Carbon instance from a specific ISO format and a string in a given language.
      *
      * @param string                       $format   Datetime ISO format
-     * @param string                       $locale
-     * @param string                       $time
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
-     *
-     * @return static|null
      */
     public static function createFromLocaleIsoFormat(string $format, string $locale, string $time, $timezone = null): ?static
     {
@@ -975,8 +945,6 @@ trait Creator
      * @param mixed $var
      *
      * @throws InvalidFormatException
-     *
-     * @return static|null
      */
     public static function make($var, DateTimeZone|string|null $timezone = null): ?static
     {
@@ -1004,8 +972,6 @@ trait Creator
      * Set last errors.
      *
      * @param array|bool $lastErrors
-     *
-     * @return void
      */
     private static function setLastErrors($lastErrors): void
     {

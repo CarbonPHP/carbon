@@ -98,8 +98,6 @@ trait Options
      *  - macros: array|null
      *  - genericMacros: array|null
      *
-     * @param array $settings
-     *
      * @return $this|static
      */
     public function settings(array $settings): static

@@ -52,12 +52,11 @@ class OutOfRangeException extends BaseInvalidArgumentException implements Invali
     /**
      * Constructor.
      *
-     * @param string         $unit
-     * @param mixed          $min
-     * @param mixed          $max
-     * @param mixed          $value
-     * @param int            $code
-     * @param Throwable|null $previous
+     * @param string $unit
+     * @param mixed  $min
+     * @param mixed  $max
+     * @param mixed  $value
+     * @param int    $code
      */
     public function __construct($unit, $min, $max, $value, $code = 0, ?Throwable $previous = null)
     {

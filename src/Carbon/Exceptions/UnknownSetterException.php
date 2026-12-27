@@ -40,8 +40,6 @@ class UnknownSetterException extends BaseInvalidArgumentException implements Bad
 
     /**
      * Get the setter.
-     *
-     * @return string
      */
     public function getSetter(): string
     {

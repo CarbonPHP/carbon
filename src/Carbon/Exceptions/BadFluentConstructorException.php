@@ -40,8 +40,6 @@ class BadFluentConstructorException extends BaseBadMethodCallException implement
 
     /**
      * Get the method.
-     *
-     * @return string
      */
     public function getMethod(): string
     {

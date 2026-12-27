@@ -39,8 +39,6 @@ class UnitNotConfiguredException extends UnitException
 
     /**
      * Get the unit.
-     *
-     * @return string
      */
     public function getUnit(): string
     {

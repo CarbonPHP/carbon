@@ -40,8 +40,6 @@ class BadFluentSetterException extends BaseBadMethodCallException implements Bad
 
     /**
      * Get the setter.
-     *
-     * @return string
      */
     public function getSetter(): string
     {

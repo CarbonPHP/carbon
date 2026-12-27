@@ -64,8 +64,6 @@ trait StaticOptions
     /**
      * Returns true if the strict mode is globally in use, false else.
      * (It can be overridden in specific instances.)
-     *
-     * @return bool
      */
     public static function isStrictModeEnabled(): bool
     {
@@ -80,8 +78,6 @@ trait StaticOptions
      * @see settings
      *
      * Indicates if months should be calculated with overflow.
-     *
-     * @return void
      */
     public static function useMonthsOverflow(bool $monthsOverflow = true): void
     {
@@ -96,8 +92,6 @@ trait StaticOptions
      * @see settings
      *
      * Reset the month overflow behavior.
-     *
-     * @return void
      */
     public static function resetMonthsOverflow(): void
     {
@@ -106,8 +100,6 @@ trait StaticOptions
 
     /**
      * Get the month overflow global behavior (can be overridden in specific instances).
-     *
-     * @return bool
      */
     public static function shouldOverflowMonths(): bool
     {
@@ -122,8 +114,6 @@ trait StaticOptions
      * @see settings
      *
      * Indicates if years should be calculated with overflow.
-     *
-     * @return void
      */
     public static function useYearsOverflow(bool $yearsOverflow = true): void
     {
@@ -138,8 +128,6 @@ trait StaticOptions
      * @see settings
      *
      * Reset the month overflow behavior.
-     *
-     * @return void
      */
     public static function resetYearsOverflow(): void
     {
@@ -148,8 +136,6 @@ trait StaticOptions
 
     /**
      * Get the month overflow global behavior (can be overridden in specific instances).
-     *
-     * @return bool
      */
     public static function shouldOverflowYears(): bool
     {

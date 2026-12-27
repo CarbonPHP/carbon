@@ -953,8 +953,6 @@ trait Date
      * @param DateTimeZone|string|int|false|null $objectDump dump of the object for error messages.
      *
      * @throws InvalidTimeZoneException
-     *
-     * @return CarbonTimeZone|null
      */
     protected static function safeCreateDateTimeZone(
         DateTimeZone|string|int|false|null $object,
@@ -1021,8 +1019,6 @@ trait Date
      *
      * This method is convenient to ensure you don't mutate the initial object
      * but avoid to make a useless copy of it if it's already immutable.
-     *
-     * @return static
      */
     public function avoidMutation(): static
     {
@@ -1035,8 +1031,6 @@ trait Date
 
     /**
      * Returns a present instance in the same timezone.
-     *
-     * @return static
      */
     public function nowWithSameTz(): static
     {
@@ -1402,8 +1396,6 @@ trait Date
      * Set one or multiple components of the Carbon object.
      *
      * @throws ImmutableException|UnknownSetterException
-     *
-     * @return static
      */
     public function set(Unit|array|string $name, DateTimeZone|Month|string|int|float|null $value = null): static
     {
@@ -1966,8 +1958,6 @@ trait Date
 
     /**
      * Get the first day of week.
-     *
-     * @return int
      */
     public static function getWeekStartsAt(?string $locale = null): int
     {
@@ -1981,8 +1971,6 @@ trait Date
      * Get the last day of week.
      *
      * @param string $locale local to consider the last day of week.
-     *
-     * @return int
      */
     public static function getWeekEndsAt(?string $locale = null): int
     {

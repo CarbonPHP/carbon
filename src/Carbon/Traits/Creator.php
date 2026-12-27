@@ -324,8 +324,6 @@ trait Creator
      * @param DateTimeZone|string|int|null      $timezone
      *
      * @throws InvalidFormatException
-     *
-     * @return static|null
      */
     public static function create($year = 0, $month = 1, $day = 1, $hour = 0, $minute = 0, $second = 0, $timezone = null): ?static
     {
@@ -410,8 +408,6 @@ trait Creator
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidDateException
-     *
-     * @return static|null
      */
     public static function createSafe($year = null, $month = null, $day = null, $hour = null, $minute = null, $second = null, $timezone = null): ?static
     {
@@ -451,8 +447,6 @@ trait Creator
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
-     *
-     * @return static
      */
     public static function createStrict(?int $year = 0, ?int $month = 1, ?int $day = 1, ?int $hour = 0, ?int $minute = 0, ?int $second = 0, $timezone = null): static
     {
@@ -511,8 +505,6 @@ trait Creator
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
-     *
-     * @return static
      */
     public static function createFromTime($hour = 0, $minute = 0, $second = 0, $timezone = null): static
     {
@@ -561,8 +553,6 @@ trait Creator
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
-     *
-     * @return static|null
      */
     public static function rawCreateFromFormat(string $format, string $time, $timezone = null): ?static
     {
@@ -645,8 +635,6 @@ trait Creator
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
-     *
-     * @return static|null
      */
     #[ReturnTypeWillChange]
     public static function createFromFormat($format, $time, $timezone = null): ?static
@@ -690,8 +678,6 @@ trait Creator
      * @param TranslatorInterface|null     $translator optional custom translator to use for macro-formats
      *
      * @throws InvalidFormatException
-     *
-     * @return static|null
      */
     public static function createFromIsoFormat(
         string $format,
@@ -883,8 +869,6 @@ trait Creator
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
-     *
-     * @return static|null
      */
     public static function createFromLocaleFormat(string $format, string $locale, string $time, $timezone = null): ?static
     {
@@ -916,8 +900,6 @@ trait Creator
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
-     *
-     * @return static|null
      */
     public static function createFromLocaleIsoFormat(string $format, string $locale, string $time, $timezone = null): ?static
     {
@@ -963,8 +945,6 @@ trait Creator
      * @param mixed $var
      *
      * @throws InvalidFormatException
-     *
-     * @return static|null
      */
     public static function make($var, DateTimeZone|string|null $timezone = null): ?static
     {
@@ -992,8 +972,6 @@ trait Creator
      * Set last errors.
      *
      * @param array|bool $lastErrors
-     *
-     * @return void
      */
     private static function setLastErrors($lastErrors): void
     {

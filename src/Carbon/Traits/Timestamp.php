@@ -58,8 +58,6 @@ trait Timestamp
      * Timestamp input can be given as int, float or a string containing one or more numbers.
      *
      * @param float|int|string $timestamp
-     *
-     * @return static
      */
     public static function createFromTimestampMsUTC($timestamp): static
     {
@@ -115,8 +113,6 @@ trait Timestamp
      * @example getPreciseTimestamp(-2) 15320875         (100 second precision)
      *
      * @param int $precision
-     *
-     * @return float
      */
     public function getPreciseTimestamp($precision = 6): float
     {
@@ -127,8 +123,6 @@ trait Timestamp
 
     /**
      * Returns the milliseconds timestamps used amongst other by Date javascript objects.
-     *
-     * @return float
      */
     public function valueOf(): float
     {
@@ -137,8 +131,6 @@ trait Timestamp
 
     /**
      * Returns the timestamp with millisecond precision.
-     *
-     * @return int
      */
     public function getTimestampMs(): int
     {
@@ -149,8 +141,6 @@ trait Timestamp
      * @alias getTimestamp
      *
      * Returns the UNIX timestamp for the current date.
-     *
-     * @return int
      */
     public function unix(): int
     {

@@ -915,8 +915,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
 
     /**
      * Check if an attribute exists on the object
-     *
-     * @return bool
      */
     public function __isset(string $name): bool
     {
@@ -958,8 +956,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
 
     /**
      * Returns iteration item date class.
-     *
-     * @return string
      */
     public function getDateClass(): string
     {
@@ -973,8 +969,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
      * @param Unit|string                           $unit     the unit of $interval if it's a number
      *
      * @throws InvalidIntervalException
-     *
-     * @return static
      */
     public function setDateInterval(mixed $interval, Unit|string|null $unit = null): static
     {
@@ -1033,8 +1027,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
      *
      * @param DateTime|DateTimeInterface|string      $start
      * @param DateTime|DateTimeInterface|string|null $end
-     *
-     * @return static
      */
     public function setDates(mixed $start, mixed $end): static
     {
@@ -1043,8 +1035,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
 
     /**
      * Change the period options.
-     *
-     * @return static
      */
     public function setOptions(?int $options): static
     {
@@ -1068,8 +1058,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
      * Toggle given options on or off.
      *
      * @throws InvalidArgumentException
-     *
-     * @return static
      */
     public function toggleOptions(int $options, ?bool $state = null): static
     {
@@ -1354,8 +1342,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
      * @param DateTime|DateTimeInterface|string $date
      *
      * @throws InvalidPeriodDateException
-     *
-     * @return static
      */
     public function setStartDate(mixed $date, ?bool $inclusive = null): static
     {
@@ -1381,8 +1367,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
      * @param DateTime|DateTimeInterface|string|null $date
      *
      * @throws \InvalidArgumentException
-     *
-     * @return static
      */
     public function setEndDate(mixed $date, ?bool $inclusive = null): static
     {
@@ -1511,8 +1495,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
      * Skip iterations and returns iteration state (false if ended, true if still valid).
      *
      * @param int $count steps number to skip (1 by default)
-     *
-     * @return bool
      */
     public function skip(int $count = 1): bool
     {
@@ -1944,8 +1926,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
      * Returns the end is set, else calculated from start and recurrences.
      *
      * @param string|null $rounding Optional rounding 'floor', 'ceil', 'round' using the period interval.
-     *
-     * @return CarbonInterface
      */
     public function calculateEnd(?string $rounding = null): CarbonInterface
     {
@@ -2016,8 +1996,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
      *
      * @param CarbonPeriod|\DateTimeInterface|Carbon|CarbonImmutable|string $rangeOrRangeStart
      * @param \DateTimeInterface|Carbon|CarbonImmutable|string|null         $rangeEnd
-     *
-     * @return bool
      */
     public function overlaps(mixed $rangeOrRangeStart, mixed $rangeEnd = null): bool
     {

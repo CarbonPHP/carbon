@@ -59,8 +59,6 @@ class ParseErrorException extends BaseInvalidArgumentException implements Invali
 
     /**
      * Get the expected.
-     *
-     * @return string
      */
     public function getExpected(): string
     {
@@ -69,8 +67,6 @@ class ParseErrorException extends BaseInvalidArgumentException implements Invali
 
     /**
      * Get the actual.
-     *
-     * @return string
      */
     public function getActual(): string
     {
@@ -79,8 +75,6 @@ class ParseErrorException extends BaseInvalidArgumentException implements Invali
 
     /**
      * Get the help message.
-     *
-     * @return string
      */
     public function getHelp(): string
     {

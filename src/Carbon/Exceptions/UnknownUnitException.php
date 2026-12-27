@@ -39,8 +39,6 @@ class UnknownUnitException extends UnitException
 
     /**
      * Get the unit.
-     *
-     * @return string
      */
     public function getUnit(): string
     {

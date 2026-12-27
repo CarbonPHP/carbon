@@ -40,8 +40,6 @@ class UnknownMethodException extends BaseBadMethodCallException implements BadMe
 
     /**
      * Get the method.
-     *
-     * @return string
      */
     public function getMethod(): string
     {

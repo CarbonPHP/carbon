@@ -360,8 +360,6 @@ class Factory
      * Register a custom macro.
      *
      * @param int $priority marco with higher priority is tried first
-     *
-     * @return void
      */
     public function genericMacro(callable $macro, int $priority = 0): void
     {
@@ -413,8 +411,6 @@ class Factory
 
     /**
      * Reset the format used to the default when type juggling a Carbon instance to a string
-     *
-     * @return void
      */
     public function resetToStringFormat(): void
     {
@@ -514,8 +510,6 @@ class Factory
 
     /**
      * Get weekend days
-     *
-     * @return array
      */
     public function getWeekendDays(): array
     {
@@ -836,8 +830,6 @@ class Factory
      * Carbon::hasFormat('11:12:45', 'h:i:s'); // true
      * Carbon::hasFormat('13:12:45', 'h:i:s'); // false
      * ```
-     *
-     * @return bool
      */
     private function matchFormatPattern(string $date, string $format, array $replacements): bool
     {

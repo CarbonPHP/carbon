@@ -60,8 +60,6 @@ trait Macro
      * Register a custom macro.
      *
      * @param int $priority marco with higher priority is tried first
-     *
-     * @return void
      */
     public static function genericMacro(callable $macro, int $priority = 0): void
     {
@@ -70,8 +68,6 @@ trait Macro
 
     /**
      * Checks if macro is registered globally.
-     *
-     * @return bool
      */
     public static function hasMacro(string $name): bool
     {

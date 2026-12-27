@@ -33,8 +33,6 @@ trait IntervalStep
 
     /**
      * Get the dynamic step in use.
-     *
-     * @return Closure|null
      */
     public function getStep(): ?Closure
     {
@@ -55,8 +53,6 @@ trait IntervalStep
      * Take a date and apply either the step if set, or the current interval else.
      *
      * The interval/step is applied negatively (typically subtraction instead of addition) if $negated is true.
-     *
-     * @return CarbonInterface
      */
     public function convertDate(DateTimeInterface $dateTime, bool $negated = false): CarbonInterface
     {

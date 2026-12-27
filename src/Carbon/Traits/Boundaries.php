@@ -272,8 +272,6 @@ trait Boundaries
      * ```
      *
      * @param WeekDay|int|null $weekStartsAt optional start allow you to specify the day of week to use to start the week
-     *
-     * @return static
      */
     public function startOfWeek(WeekDay|int|null $weekStartsAt = null): static
     {
@@ -296,8 +294,6 @@ trait Boundaries
      * ```
      *
      * @param WeekDay|int|null $weekEndsAt optional end allow you to specify the day of week to use to end the week
-     *
-     * @return static
      */
     public function endOfWeek(WeekDay|int|null $weekEndsAt = null): static
     {

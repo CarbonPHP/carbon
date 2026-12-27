@@ -40,8 +40,6 @@ class UnknownGetterException extends BaseInvalidArgumentException implements Inv
 
     /**
      * Get the getter.
-     *
-     * @return string
      */
     public function getGetter(): string
     {

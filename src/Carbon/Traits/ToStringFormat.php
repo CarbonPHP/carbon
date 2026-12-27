@@ -41,8 +41,6 @@ trait ToStringFormat
      *
      * Set the default format used when type juggling a Carbon instance to a string.
      *
-     * @param string|Closure|null $format
-     *
      * @return void
      */
     public static function setToStringFormat(string|Closure|null $format): void

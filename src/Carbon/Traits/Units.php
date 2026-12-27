@@ -42,7 +42,6 @@ trait Units
      * Add seconds to the instance using timestamp. Positive $value travels
      * forward while negative $value travels into the past.
      *
-     * @param string         $unit
      * @param int|float|null $value
      *
      * @return static
@@ -56,7 +55,6 @@ trait Units
      * Add seconds to the instance using timestamp. Positive $value travels
      * forward while negative $value travels into the past.
      *
-     * @param string         $unit
      * @param int|float|null $value
      *
      * @return static
@@ -230,8 +228,6 @@ trait Units
     /**
      * Call native PHP DateTime/DateTimeImmutable add() method.
      *
-     * @param DateInterval $interval
-     *
      * @return static
      */
     public function rawAdd(DateInterval $interval): static
@@ -248,8 +244,6 @@ trait Units
      *
      * @param Unit|int|string|DateInterval|Closure|CarbonConverterInterface|Duration $unit
      * @param Unit|int|float|string                                                  $value
-     * @param OverflowMode|bool|null                                                 $overflow
-     * @param int|null                                                               $anchorDay
      *
      * @return static
      */
@@ -451,8 +445,6 @@ trait Units
      *
      * @param Unit|int|string|DateInterval|Duration|Closure|CarbonConverterInterface $unit
      * @param Unit|int|float|string                                                  $value
-     * @param OverflowMode|bool|null                                                 $overflow
-     * @param int|null                                                               $anchorDay
      *
      * @return static
      */
@@ -511,8 +503,6 @@ trait Units
      *
      * @param Unit|int|string|DateInterval|Duration $unit
      * @param Unit|int|float|string                 $value
-     * @param OverflowMode|bool|null                $overflow
-     * @param int|null                              $anchorDay
      *
      * @return static
      */

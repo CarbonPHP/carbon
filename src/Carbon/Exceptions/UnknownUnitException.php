@@ -27,9 +27,8 @@ class UnknownUnitException extends UnitException
     /**
      * Constructor.
      *
-     * @param string         $unit
-     * @param int            $code
-     * @param Throwable|null $previous
+     * @param string $unit
+     * @param int    $code
      */
     public function __construct($unit, $code = 0, ?Throwable $previous = null)
     {

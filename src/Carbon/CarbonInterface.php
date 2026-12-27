@@ -961,8 +961,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      *
      * @param Unit|int|string|DateInterval|Closure|CarbonConverterInterface|Duration $unit
      * @param Unit|int|float|string                                                  $value
-     * @param OverflowMode|bool|null                                                 $overflow
-     * @param int|null                                                               $anchorDay
      *
      * @return static
      */
@@ -975,7 +973,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      * Add seconds to the instance using timestamp. Positive $value travels
      * forward while negative $value travels into the past.
      *
-     * @param string         $unit
      * @param int|float|null $value
      *
      * @return static
@@ -986,7 +983,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      * Add seconds to the instance using timestamp. Positive $value travels
      * forward while negative $value travels into the past.
      *
-     * @param string         $unit
      * @param int|float|null $value
      *
      * @return static
@@ -1108,7 +1104,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      * Language, date and time formats will change according to the current locale.
      *
      * @param Carbon|\DateTimeInterface|string|null $referenceTime
-     * @param array                                 $formats
      *
      * @return string
      */
@@ -1277,7 +1272,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      * 2024-02-29. Without any N token, the era of today's date in this locale is used.
      *
      * @param string                       $format     Datetime format
-     * @param string                       $time
      * @param DateTimeZone|string|int|null $timezone   optional timezone
      * @param string|null                  $locale     locale to be used for LTS, LT, LL, LLL, etc. macro-formats (en by fault, unneeded if no such macro-format in use)
      * @param TranslatorInterface|null     $translator optional custom translator to use for macro-formats
@@ -1292,8 +1286,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      * Create a Carbon instance from a specific format and a string in a given language.
      *
      * @param string                       $format   Datetime format
-     * @param string                       $locale
-     * @param string                       $time
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
@@ -1306,8 +1298,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      * Create a Carbon instance from a specific ISO format and a string in a given language.
      *
      * @param string                       $format   Datetime ISO format
-     * @param string                       $locale
-     * @param string                       $time
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
@@ -1418,12 +1408,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      *
      * @see create()
      *
-     * @param int|null                     $year
-     * @param int|null                     $month
-     * @param int|null                     $day
-     * @param int|null                     $hour
-     * @param int|null                     $minute
-     * @param int|null                     $second
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
@@ -1481,7 +1465,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      * Get the difference by the given interval using a filter closure.
      *
      * @param CarbonInterval                                         $ci       An interval to traverse by
-     * @param Closure                                                $callback
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
      *
@@ -1555,7 +1538,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
     /**
      * Get the difference in days using a filter closure.
      *
-     * @param Closure                                                $callback
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
      *
@@ -1576,7 +1558,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
     /**
      * Get the difference in hours using a filter closure.
      *
-     * @param Closure                                                $callback
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
      *
@@ -1924,8 +1905,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      * Set the current locale to the given, execute the passed function, reset the locale to previous one,
      * then return the result of the closure (or null if the closure was void).
      *
-     * @param string   $locale locale ex. en
-     * @param callable $func
+     * @param string $locale locale ex. en
      *
      * @return mixed
      */
@@ -2094,8 +2074,7 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
     /**
      * Register a custom macro.
      *
-     * @param callable $macro
-     * @param int      $priority marco with higher priority is tried first
+     * @param int $priority marco with higher priority is tried first
      *
      * @return void
      */
@@ -2449,7 +2428,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      * ```
      *
      * @param string $date
-     * @param string $format
      *
      * @return bool
      */
@@ -2467,8 +2445,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
 
     /**
      * Checks if macro is registered globally.
-     *
-     * @param string $name
      *
      * @return bool
      */
@@ -3212,9 +3188,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
     /**
      * Get/set the locale for the current instance.
      *
-     * @param string|null $locale
-     * @param string      ...$fallbackLocales
-     *
      * @return ($locale is null ? string : static)
      */
     public function locale(?string $locale = null, string ...$fallbackLocales): static|string;
@@ -3599,8 +3572,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
     /**
      * Call native PHP DateTime/DateTimeImmutable add() method.
      *
-     * @param DateInterval $interval
-     *
      * @return static
      */
     public function rawAdd(DateInterval $interval): static;
@@ -3609,7 +3580,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      * Create a Carbon instance from a specific format.
      *
      * @param string                       $format   Datetime format
-     * @param string                       $time
      * @param DateTimeZone|string|int|null $timezone
      *
      * @throws InvalidFormatException
@@ -3773,8 +3743,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      * Set the fallback locale.
      *
      * @see https://symfony.com/doc/current/components/translation.html#fallback-locales
-     *
-     * @param string $locale
      */
     public static function setFallbackLocale(string $locale): void;
 
@@ -3900,16 +3868,12 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      *
      * Set the default format used when type juggling a Carbon instance to a string.
      *
-     * @param string|Closure|null $format
-     *
      * @return void
      */
     public static function setToStringFormat(Closure|string|null $format): void;
 
     /**
      * Set the default translator instance to use.
-     *
-     * @param TranslatorInterface $translator
      *
      * @return void
      */
@@ -3975,8 +3939,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      *  - timezone: \DateTimeZone|string|int|null
      *  - macros: array|null
      *  - genericMacros: array|null
-     *
-     * @param array $settings
      *
      * @return $this|static
      */
@@ -4181,8 +4143,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      *
      * @param Unit|int|string|DateInterval|Closure|CarbonConverterInterface $unit
      * @param Unit|int|float|string                                         $value
-     * @param OverflowMode|bool|null                                        $overflow
-     * @param int|null                                                      $anchorDay
      *
      * @return static
      */
@@ -4235,8 +4195,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      *
      * @param Unit|int|string|DateInterval $unit
      * @param Unit|int|float|string        $value
-     * @param OverflowMode|bool|null       $overflow
-     * @param int|null                     $anchorDay
      *
      * @return static
      */
@@ -4676,8 +4634,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
     /**
      * Returns the alternative number for a given integer if available in the current locale.
      *
-     * @param int $number
-     *
      * @return string
      */
     public function translateNumber(int $number): string;
@@ -4789,8 +4745,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      *
      * Indicates if months should be calculated with overflow.
      *
-     * @param bool $monthsOverflow
-     *
      * @return void
      */
     public static function useMonthsOverflow(bool $monthsOverflow = true): void;
@@ -4801,8 +4755,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      * @see settings
      *
      * Enable the strict mode (or disable with passing false).
-     *
-     * @param bool $strictModeEnabled
      */
     public static function useStrictMode(bool $strictModeEnabled = true): void;
 
@@ -4814,8 +4766,6 @@ interface CarbonInterface extends DateTimeInterface, JsonSerializable, DiffOptio
      * @see settings
      *
      * Indicates if years should be calculated with overflow.
-     *
-     * @param bool $yearsOverflow
      *
      * @return void
      */

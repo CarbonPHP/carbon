@@ -890,8 +890,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
     /**
      * Get a property allowing both `DatePeriod` snakeCase and camelCase names.
      *
-     * @param string $name
-     *
      * @return bool|CarbonInterface|CarbonInterval|int|null
      */
     public function get(string $name)
@@ -908,8 +906,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
     /**
      * Get a property allowing both `DatePeriod` snakeCase and camelCase names.
      *
-     * @param string $name
-     *
      * @return bool|CarbonInterface|CarbonInterval|int|null
      */
     public function __get(string $name)
@@ -919,8 +915,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
 
     /**
      * Check if an attribute exists on the object
-     *
-     * @param string $name
      *
      * @return bool
      */
@@ -943,8 +937,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
 
     /**
      * Set the iteration item class.
-     *
-     * @param string $dateClass
      *
      * @return static
      */
@@ -1052,8 +1044,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
     /**
      * Change the period options.
      *
-     * @param int|null $options
-     *
      * @return static
      */
     public function setOptions(?int $options): static
@@ -1076,9 +1066,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
 
     /**
      * Toggle given options on or off.
-     *
-     * @param int       $options
-     * @param bool|null $state
      *
      * @throws InvalidArgumentException
      *
@@ -1365,7 +1352,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
      * Change the period start date.
      *
      * @param DateTime|DateTimeInterface|string $date
-     * @param bool|null                         $inclusive
      *
      * @throws InvalidPeriodDateException
      *
@@ -1393,7 +1379,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
      * Change the period end date.
      *
      * @param DateTime|DateTimeInterface|string|null $date
-     * @param bool|null                              $inclusive
      *
      * @throws \InvalidArgumentException
      *
@@ -2679,8 +2664,6 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
 
     /**
      * Prepare given date to be returned to the external logic.
-     *
-     * @param CarbonInterface $date
      *
      * @return CarbonInterface
      */

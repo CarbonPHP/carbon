@@ -359,8 +359,7 @@ class Factory
     /**
      * Register a custom macro.
      *
-     * @param callable $macro
-     * @param int      $priority marco with higher priority is tried first
+     * @param int $priority marco with higher priority is tried first
      *
      * @return void
      */
@@ -837,10 +836,6 @@ class Factory
      * Carbon::hasFormat('11:12:45', 'h:i:s'); // true
      * Carbon::hasFormat('13:12:45', 'h:i:s'); // false
      * ```
-     *
-     * @param string $date
-     * @param string $format
-     * @param array  $replacements
      *
      * @return bool
      */

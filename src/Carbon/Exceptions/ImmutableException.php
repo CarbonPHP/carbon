@@ -26,9 +26,7 @@ class ImmutableException extends BaseRuntimeException implements RuntimeExceptio
     /**
      * Constructor.
      *
-     * @param string         $value    the immutable message
-     * @param int            $code
-     * @param Throwable|null $previous
+     * @param string $value the immutable message
      *
      * @deprecated Use ImmutableException::fromClass() or ImmutableException::fromMethod() to construct an
      *             ImmutableException instance.

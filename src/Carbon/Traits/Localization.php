@@ -164,8 +164,6 @@ trait Localization
     /**
      * Returns the alternative number for a given integer if available in the current locale.
      *
-     * @param int $number
-     *
      * @return string
      */
     public function translateNumber(int $number): string
@@ -477,9 +475,6 @@ trait Localization
     /**
      * Get/set the locale for the current instance.
      *
-     * @param string|null $locale
-     * @param string      ...$fallbackLocales
-     *
      * @return ($locale is null ? string : static)
      */
     public function locale(?string $locale = null, string ...$fallbackLocales): static|string
@@ -534,8 +529,6 @@ trait Localization
      * Set the fallback locale.
      *
      * @see https://symfony.com/doc/current/components/translation.html#fallback-locales
-     *
-     * @param string $locale
      */
     public static function setFallbackLocale(string $locale): void
     {
@@ -598,8 +591,7 @@ trait Localization
      * Set the current locale to the given, execute the passed function, reset the locale to previous one,
      * then return the result of the closure (or null if the closure was void).
      *
-     * @param string   $locale locale ex. en
-     * @param callable $func
+     * @param string $locale locale ex. en
      *
      * @return mixed
      */

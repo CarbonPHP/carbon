@@ -55,8 +55,6 @@ trait StaticOptions
      * @see settings
      *
      * Enable the strict mode (or disable with passing false).
-     *
-     * @param bool $strictModeEnabled
      */
     public static function useStrictMode(bool $strictModeEnabled = true): void
     {
@@ -82,8 +80,6 @@ trait StaticOptions
      * @see settings
      *
      * Indicates if months should be calculated with overflow.
-     *
-     * @param bool $monthsOverflow
      *
      * @return void
      */
@@ -126,8 +122,6 @@ trait StaticOptions
      * @see settings
      *
      * Indicates if years should be calculated with overflow.
-     *
-     * @param bool $yearsOverflow
      *
      * @return void
      */

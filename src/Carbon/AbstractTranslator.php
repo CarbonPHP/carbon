@@ -265,8 +265,6 @@ abstract class AbstractTranslator extends SymfonyTranslator
     /**
      * Init messages language from matching file in Lang directory.
      *
-     * @param string $locale
-     *
      * @return bool
      */
     protected function loadMessagesFromFile(string $locale): bool
@@ -276,9 +274,6 @@ abstract class AbstractTranslator extends SymfonyTranslator
 
     /**
      * Set messages of a locale and take file first if present.
-     *
-     * @param string $locale
-     * @param array  $messages
      *
      * @return $this
      */
@@ -296,8 +291,6 @@ abstract class AbstractTranslator extends SymfonyTranslator
 
     /**
      * Set messages of the current locale and take file first if present.
-     *
-     * @param array $messages
      *
      * @return $this
      */

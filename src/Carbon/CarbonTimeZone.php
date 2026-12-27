@@ -122,8 +122,6 @@ class CarbonTimeZone extends DateTimeZone
     /**
      * Returns abbreviated name of the current timezone according to DST setting.
      *
-     * @param bool $dst
-     *
      * @return string
      */
     public function getAbbreviatedName(bool $dst = false): string
@@ -158,8 +156,6 @@ class CarbonTimeZone extends DateTimeZone
      * @alias getAbbreviatedName
      *
      * Returns abbreviated name of the current timezone according to DST setting.
-     *
-     * @param bool $dst
      *
      * @return string
      */

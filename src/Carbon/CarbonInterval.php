@@ -380,8 +380,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Set default cascading factors for ->cascade() method.
-     *
-     * @param array $cascadeFactors
      */
     public static function setCascadeFactors(array $cascadeFactors)
     {
@@ -1012,8 +1010,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      *  - Fractions are allowed for weeks, days, hours and minutes and will be converted
      *    and rounded to the next smaller value (caution: 0.5w = 4d)
      *
-     * @param string $intervalDefinition
-     *
      * @throws InvalidIntervalException
      *
      * @return static
@@ -1281,10 +1277,9 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * DateInterval objects created from DateTime::diff() as you can't externally
      * set the $days field.
      *
-     * @param DateInterval|Duration $interval
-     * @param bool                  $skipCopy set to true to return the passed object
-     *                                        (without copying it) if it's already of the
-     *                                        current class
+     * @param bool $skipCopy set to true to return the passed object
+     *                       (without copying it) if it's already of the
+     *                       current class
      *
      * @return static
      */
@@ -1376,8 +1371,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Sets up a DateInterval from the relative parts of the string.
-     *
-     * @param string $datetime
      *
      * @return static
      *
@@ -1572,8 +1565,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
     /**
      * Set a part of the CarbonInterval object.
      *
-     * @param string $name
-     * @param int    $value
+     * @param int $value
      *
      * @throws UnknownSetterException
      */
@@ -1675,8 +1667,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
     /**
      * Check if macro is registered.
      *
-     * @param string $name
-     *
      * @return bool
      */
     public static function hasMacro(string $name): bool
@@ -1686,9 +1676,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Call given macro.
-     *
-     * @param string $name
-     * @param array  $parameters
      *
      * @return mixed
      */
@@ -2281,8 +2268,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * var_dump(CarbonInterval::fromDuration(Time\Duration::fromMinutes(5)));
      * ```
      *
-     * @param Duration $duration
-     *
      * @return static
      */
     public static function fromDuration(Duration $duration): static
@@ -2644,8 +2629,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
     /**
      * Get the interval_spec string of a date interval.
      *
-     * @param DateInterval $interval
-     *
      * @return string
      */
     public static function getDateIntervalSpec(
@@ -2720,9 +2703,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
     /**
      * Comparing 2 date intervals.
      *
-     * @param DateInterval $first
-     * @param DateInterval $second
-     *
      * @return int 0, 1 or -1
      */
     public static function compareDateIntervals(DateInterval $first, DateInterval $second): int
@@ -2736,8 +2716,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Comparing with passed interval.
-     *
-     * @param DateInterval $interval
      *
      * @return int 0, 1 or -1
      */
@@ -2780,8 +2758,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * Get amount of given unit equivalent to the interval.
-     *
-     * @param string $unit
      *
      * @throws UnknownUnitException|UnitNotConfiguredException
      *
@@ -3196,7 +3172,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
     /**
      * Truncate the current instance at the given unit with given precision if specified.
      *
-     * @param string                                      $unit
      * @param float|int|string|DateInterval|Duration|null $precision
      *
      * @throws Exception
@@ -3211,7 +3186,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
     /**
      * Ceil the current instance at the given unit with given precision if specified.
      *
-     * @param string                                      $unit
      * @param float|int|string|DateInterval|Duration|null $precision
      *
      * @throws Exception
@@ -3227,7 +3201,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
      * Round the current instance second with given precision if specified.
      *
      * @param float|int|string|DateInterval|Duration|null $precision
-     * @param string                                      $function
      *
      * @throws Exception
      *
@@ -3334,8 +3307,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
     /**
      * @template T
      *
-     * @param T     $interval
-     * @param mixed $original
+     * @param T $interval
      *
      * @return T
      */
@@ -3370,8 +3342,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * @template T of DateInterval|Duration
-     *
-     * @param DateInterval|Duration $interval
      *
      * @psalm-param class-string<T> $className
      *
@@ -3421,8 +3391,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
     /**
      * @template T of DateInterval
-     *
-     * @param DateInterval $interval
      *
      * @psalm-param class-string<T> $className
      *

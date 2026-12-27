@@ -1199,7 +1199,6 @@ trait Comparison
      * ```
      *
      * @param string $date
-     * @param string $format
      *
      * @return bool
      */

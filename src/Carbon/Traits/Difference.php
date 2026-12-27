@@ -312,7 +312,6 @@ trait Difference
     /**
      * Get the difference in days using a filter closure.
      *
-     * @param Closure                                                $callback
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
      *
@@ -326,7 +325,6 @@ trait Difference
     /**
      * Get the difference in hours using a filter closure.
      *
-     * @param Closure                                                $callback
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
      *
@@ -341,7 +339,6 @@ trait Difference
      * Get the difference by the given interval using a filter closure.
      *
      * @param CarbonInterval                                         $ci       An interval to traverse by
-     * @param Closure                                                $callback
      * @param \Carbon\CarbonInterface|\DateTimeInterface|string|null $date
      * @param bool                                                   $absolute Get the absolute of the difference
      *
@@ -850,7 +847,6 @@ trait Difference
      * Language, date and time formats will change according to the current locale.
      *
      * @param Carbon|\DateTimeInterface|string|null $referenceTime
-     * @param array                                 $formats
      *
      * @return string
      */

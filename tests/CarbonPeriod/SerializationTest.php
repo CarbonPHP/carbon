@@ -446,7 +446,7 @@ class SerializationTest extends AbstractTestCase
         );
 
         $p = CarbonPeriod::create('2026-09-01', '2026-09-20');
-        NotACarbonClassException::allow(static function () use ($p) {
+        NotACarbonClassException::allow(static function () use ($p): void {
             $p->setDateClass(DateTime::class);
         });
         $string = serialize($p);
@@ -464,7 +464,7 @@ class SerializationTest extends AbstractTestCase
         );
 
         $p = CarbonPeriod::create('2026-09-01', '2026-09-20');
-        NotACarbonClassException::allow(static function () use ($p) {
+        NotACarbonClassException::allow(static function () use ($p): void {
             $p->setDateClass(DateTime::class);
         });
 
@@ -474,7 +474,7 @@ class SerializationTest extends AbstractTestCase
     public function testNotACarbonClassExceptionOff(): void
     {
         $p = CarbonPeriod::create('2026-09-01', '2026-09-20');
-        NotACarbonClassException::allow(static function () use ($p) {
+        NotACarbonClassException::allow(static function () use ($p): void {
             $p->setDateClass(DateTime::class);
         });
         $string = serialize($p);
@@ -494,7 +494,7 @@ class SerializationTest extends AbstractTestCase
         );
 
         $p = CarbonPeriod::create('2026-09-01', '2026-09-20');
-        NotACarbonClassException::allow(static function () use ($p) {
+        NotACarbonClassException::allow(static function () use ($p): void {
             $p->setDateClass(DateTime::class);
         });
         $string = str_replace('s:8:"DateTime"', 'i:0', serialize($p));

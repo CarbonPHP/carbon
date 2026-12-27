@@ -21,7 +21,7 @@ class IterationMethodsTest extends AbstractTestCase
     public function testForEach(): void
     {
         $result = '';
-        Carbon::create('2020-12-22')->daysUntil('2020-12-24')->forEach(function (Carbon $date) use (&$result) {
+        Carbon::create('2020-12-22')->daysUntil('2020-12-24')->forEach(function (Carbon $date) use (&$result): void {
             $result .= $date->diffInDays('2020-12-25')." days before Christmas!\n";
         });
 

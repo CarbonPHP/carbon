@@ -68,7 +68,7 @@ class LocaleFormatsTest extends AbstractTestCase
             $locale = basename($file, '.php');
             $translations = include $file;
 
-            array_walk_recursive($translations, static function ($value) use ($locale, &$invalid) {
+            array_walk_recursive($translations, static function ($value) use ($locale, &$invalid): void {
                 if (!\is_string($value)) {
                     return;
                 }

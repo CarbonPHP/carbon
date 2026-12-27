@@ -119,7 +119,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
     {
         // Let say a school year start 5 months before, so school year 2018 is august 2017 to july 2018,
         // Then you can create get/set method this way:
-        Carbon::macro('setSchoolYear', function ($schoolYear) {
+        Carbon::macro('setSchoolYear', function ($schoolYear): void {
             /** @var CarbonInterface $date */
             $date = $this;
 
@@ -170,7 +170,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
         /** @var mixed $date */
         $date = Carbon::parse('2016-06-01')->settings([
             'macros' => [
-                'setSchoolYear' => function ($schoolYear) {
+                'setSchoolYear' => function ($schoolYear): void {
                     /** @var CarbonInterface $date */
                     $date = $this;
 
@@ -218,7 +218,7 @@ class MacroTest extends AbstractTestCaseWithOldNow
 
     public function testMacroOverridingMethod(): void
     {
-        Carbon::macro('setDate', function ($dateString) {
+        Carbon::macro('setDate', function ($dateString): void {
             /** @var CarbonInterface $date */
             $date = $this;
 

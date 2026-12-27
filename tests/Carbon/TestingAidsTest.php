@@ -71,7 +71,7 @@ class TestingAidsTest extends AbstractTestCase
     {
         $testNow = Carbon::yesterday();
 
-        $this->wrapWithTestNow(function () use ($testNow) {
+        $this->wrapWithTestNow(function () use ($testNow): void {
             $this->assertEquals($testNow, Carbon::parse(null));
             $this->assertEquals($testNow, Carbon::parse(''));
             $this->assertEquals($testNow, Carbon::parse('now'));
@@ -131,7 +131,7 @@ class TestingAidsTest extends AbstractTestCase
     {
         $testNow = Carbon::parse('2013-09-01 05:15:05');
 
-        $this->wrapWithTestNow(function () {
+        $this->wrapWithTestNow(function (): void {
             $this->assertSame('2013-09-01 05:10:05', Carbon::parse('5 minutes ago')->toDateTimeString());
             $this->assertSame('2013-08-25 05:15:05', Carbon::parse('1 week ago')->toDateTimeString());
 
@@ -186,7 +186,7 @@ class TestingAidsTest extends AbstractTestCase
     {
         $testNow = Carbon::parse('2013-09-01 05:15:05');
 
-        $this->wrapWithTestNow(function () {
+        $this->wrapWithTestNow(function (): void {
             $this->assertSame('2000-01-03 00:00:00', Carbon::parse('2000-1-3')->toDateTimeString());
             $this->assertSame('2000-10-10 00:00:00', Carbon::parse('2000-10-10')->toDateTimeString());
         }, $testNow);
@@ -199,7 +199,7 @@ class TestingAidsTest extends AbstractTestCase
     {
         $testNow = Carbon::parse('2013-07-01 12:00:00', 'America/New_York');
 
-        $this->wrapWithTestNow(function () {
+        $this->wrapWithTestNow(function (): void {
             $this->assertSame('2013-07-01T12:00:00-04:00', Carbon::parse('now')->toIso8601String());
             $this->assertSame('2013-07-01T11:00:00-05:00', Carbon::parse('now', 'America/Mexico_City')->toIso8601String());
             $this->assertSame('2013-07-01T09:00:00-07:00', Carbon::parse('now', 'America/Vancouver')->toIso8601String());
@@ -225,7 +225,7 @@ class TestingAidsTest extends AbstractTestCase
             'For the record, hours/minutes offset are relevant only for a particular moment, but not as a default timezone.'
         ));
 
-        $this->withErrorAsException(function () {
+        $this->withErrorAsException(function (): void {
             Carbon::setTestNowAndTimezone(Carbon::parse('2018-05-06T12:00:00-05:00'));
         });
     }
@@ -372,7 +372,7 @@ class TestingAidsTest extends AbstractTestCase
     {
         Carbon::setTestNow('2024-01-01 12:00:00');
 
-        Carbon::withTestNow('2024-06-15 10:00:00', function () {
+        Carbon::withTestNow('2024-06-15 10:00:00', function (): void {
             $this->assertEquals('2024-06-15', Carbon::now()->format('Y-m-d'));
         });
 
@@ -386,7 +386,7 @@ class TestingAidsTest extends AbstractTestCase
         $testNow = '2020-09-16 10:20:00';
 
         try {
-            Carbon::withTestNow($testNow, static function () {
+            Carbon::withTestNow($testNow, static function (): void {
                 throw new Exception();
             });
         } catch (Exception $e) {

@@ -23,7 +23,7 @@ class InvokerTest extends AbstractTestCase
     {
         $invoker = new Invoker();
         $lastCommand = null;
-        $exec = function ($command) use (&$lastCommand) {
+        $exec = function ($command) use (&$lastCommand): void {
             $lastCommand = $command;
         };
 

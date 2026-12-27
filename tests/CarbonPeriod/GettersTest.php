@@ -263,7 +263,7 @@ class GettersTest extends AbstractTestCase
         $this->assertFalse($range2->overlaps($range1));
 
         $range1 = $periodClass::create('2019-01-26 10:30:12', CarbonInterval::day(), INF);
-        (function () {
+        (function (): void {
             $this->dateInterval->subDays(1);
         })->call($range1);
         $range2 = $periodClass::create('2999-01-26 10:30:05', '2999-01-26 13:32:12');
@@ -272,7 +272,7 @@ class GettersTest extends AbstractTestCase
         $this->assertFalse($range2->overlaps($range1));
 
         $range1 = $periodClass::create('2019-01-26 10:30:12', CarbonInterval::day(), INF);
-        (function () {
+        (function (): void {
             $this->dateInterval->subDays(1);
         })->call($range1);
         $range2 = $periodClass::create('2018-01-26 10:30:05', '2019-01-26 13:32:12');

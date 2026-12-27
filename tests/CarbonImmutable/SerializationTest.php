@@ -130,7 +130,7 @@ class SerializationTest extends AbstractTestCase
             $properties[$property->getName()] = $property;
         }
 
-        $setValue = function ($key, $value) use (&$properties, &$target) {
+        $setValue = function ($key, $value) use (&$properties, &$target): void {
             if (isset($properties[$key])) {
                 $properties[$key]->setValue($target, $value);
 

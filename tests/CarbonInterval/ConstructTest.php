@@ -491,7 +491,7 @@ class ConstructTest extends AbstractTestCase
             'Could not create interval from: '.var_export('foo bar', true),
         ));
 
-        $this->withErrorAsException(function () {
+        $this->withErrorAsException(function (): void {
             CarbonInterval::createFromDateString('foo bar');
         });
     }
@@ -511,7 +511,7 @@ class ConstructTest extends AbstractTestCase
             'Could not create interval from: '.var_export('foo bar', true),
         ));
 
-        $this->withErrorAsException(function () {
+        $this->withErrorAsException(function (): void {
             CarbonInterval::make('foo bar');
         });
     }

@@ -76,7 +76,7 @@ class ToArrayTest extends AbstractTestCase
     public function testCountEmptyPeriod(): void
     {
         $periodClass = static::$periodClass;
-        $assertThrow = function (CarbonPeriod $period) {
+        $assertThrow = function (CarbonPeriod $period): void {
             $message = null;
 
             try {

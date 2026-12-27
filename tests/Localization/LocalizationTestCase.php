@@ -352,7 +352,7 @@ abstract class LocalizationTestCase extends AbstractTestCase
     #[Group('language')]
     public function testLanguage(): void
     {
-        $this->wrapWithNonDstDate(function () {
+        $this->wrapWithNonDstDate(function (): void {
             $date = Carbon::parse('2018-05-15 20:49:13.881726');
             Carbon::setTestNow($this->now = $date);
             $date = CarbonImmutable::parse('2018-05-15 20:49:13.881726');

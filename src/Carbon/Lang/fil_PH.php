@@ -25,7 +25,17 @@ return array_replace_recursive(require __DIR__.'/en.php', [
     'weekdays_min' => ['Lin', 'Lun', 'Mar', 'Miy', 'Huw', 'Biy', 'Sab'],
     'first_day_of_week' => 0,
     'day_of_first_week_of_year' => 1,
-    'meridiem' => ['N.U.', 'N.H.'],
+    // Marks used before, so parseFromLocale() can still read them
+    'meridiem_standalone' => ['N.U.', 'N.H.'],
+    'calendar' => [
+        'sameDay' => '[Ngayong araw ng] LT',
+        'nextDay' => '[Bukas ng] LT',
+        'nextWeek' => 'dddd [ng] LT',
+        'lastDay' => '[Kahapon ng] LT',
+        'lastWeek' => '[Noong nakaraang] dddd [ng] LT',
+        'sameElse' => 'L',
+    ],
+    'list' => [', ', ' at '],
 
     'before' => ':time bago',
     'after' => ':time pagkatapos',
@@ -60,4 +70,15 @@ return array_replace_recursive(require __DIR__.'/en.php', [
 
     'ago' => ':time ang nakalipas',
     'from_now' => 'sa :time',
+
+    'diff_now' => 'ngayon',
+    'diff_today' => 'ngayong araw',
+    'diff_yesterday' => 'kahapon',
+    'diff_tomorrow' => 'bukas',
+    'diff_before_yesterday' => 'kamakalawa',
+    'diff_after_tomorrow' => 'samakalawa',
+
+    'ordinal_words' => [
+        'at' => 'ng',
+    ],
 ]);

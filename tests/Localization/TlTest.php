@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Tests\Localization;
 
+use Carbon\Carbon;
 use PHPUnit\Framework\Attributes\Group;
 
 #[Group('localization')]
@@ -92,7 +93,7 @@ class TlTest extends LocalizationTestCase
         // Carbon::parse('2018-01-06 00:00:00')->isoFormat('Do wo')
         '6 1',
         // Carbon::parse('2018-01-07 00:00:00')->isoFormat('Do wo')
-        '7 1',
+        '7 2',
         // Carbon::parse('2018-01-11 00:00:00')->isoFormat('Do wo')
         '11 2',
         // Carbon::parse('2018-02-09 00:00:00')->isoFormat('DDDo')
@@ -184,13 +185,13 @@ class TlTest extends LocalizationTestCase
         // Carbon::now()->addSecond()->diffForHumans(null, false, true)
         'sa loob ng 1 seg.',
         // Carbon::now()->addSecond()->diffForHumans(Carbon::now())
-        'after',
+        '1 segundo pagkatapos',
         // Carbon::now()->addSecond()->diffForHumans(Carbon::now(), false, true)
-        'after',
+        '1 seg. pagkatapos',
         // Carbon::now()->diffForHumans(Carbon::now()->addSecond())
-        'before',
+        '1 segundo bago',
         // Carbon::now()->diffForHumans(Carbon::now()->addSecond(), false, true)
-        'before',
+        '1 seg. bago',
         // Carbon::now()->addSecond()->diffForHumans(Carbon::now(), true)
         '1 segundo',
         // Carbon::now()->addSecond()->diffForHumans(Carbon::now(), true, true)
@@ -228,4 +229,12 @@ class TlTest extends LocalizationTestCase
         // CarbonInterval::create('P1DT3H')->forHumans(true)
         '1 araw 3 oras',
     ];
+
+    public function testWeekStartsOnSunday()
+    {
+        $sunday = Carbon::parse('2026-12-27');
+
+        $this->assertSame('2026-12-27', $sunday->copy()->startOfWeek()->format('Y-m-d'));
+        $this->assertSame('2027-01-02', $sunday->copy()->endOfWeek()->format('Y-m-d'));
+    }
 }

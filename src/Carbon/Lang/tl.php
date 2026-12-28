@@ -28,6 +28,8 @@ return [
     's' => ':count seg.',
     'ago' => ':time ang nakalipas',
     'from_now' => 'sa loob ng :time',
+    'before' => ':time bago',
+    'after' => ':time pagkatapos',
     'diff_now' => 'ngayon',
     'diff_today' => 'ngayong',
     'diff_today_regexp' => 'ngayong(?:\\s+araw)?',
@@ -55,7 +57,7 @@ return [
     'weekdays' => ['Linggo', 'Lunes', 'Martes', 'Miyerkules', 'Huwebes', 'Biyernes', 'Sabado'],
     'weekdays_short' => ['Lin', 'Lun', 'Mar', 'Miy', 'Huw', 'Biy', 'Sab'],
     'weekdays_min' => ['Li', 'Lu', 'Ma', 'Mi', 'Hu', 'Bi', 'Sab'],
-    'first_day_of_week' => 1,
-    'day_of_first_week_of_year' => 4,
+    'first_day_of_week' => 0,
+    'day_of_first_week_of_year' => 1,
     'list' => [', ', ' at '],
 ];

@@ -280,7 +280,7 @@ trait Localization
                     $list,
                 );
 
-                foreach (['months', 'weekdays'] as $variable) {
+                foreach (['months', 'weekdays', 'meridiem'] as $variable) {
                     $list = $messages[$variable.'_standalone'] ?? null;
 
                     if ($list) {

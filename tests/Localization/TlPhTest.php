@@ -92,7 +92,7 @@ class TlPhTest extends LocalizationTestCase
         // Carbon::parse('2018-01-06 00:00:00')->isoFormat('Do wo')
         '6 1',
         // Carbon::parse('2018-01-07 00:00:00')->isoFormat('Do wo')
-        '7 1',
+        '7 2',
         // Carbon::parse('2018-01-11 00:00:00')->isoFormat('Do wo')
         '11 2',
         // Carbon::parse('2018-02-09 00:00:00')->isoFormat('DDDo')
@@ -184,13 +184,13 @@ class TlPhTest extends LocalizationTestCase
         // Carbon::now()->addSecond()->diffForHumans(null, false, true)
         'sa loob ng 1 seg.',
         // Carbon::now()->addSecond()->diffForHumans(Carbon::now())
-        'after',
+        '1 segundo pagkatapos',
         // Carbon::now()->addSecond()->diffForHumans(Carbon::now(), false, true)
-        'after',
+        '1 seg. pagkatapos',
         // Carbon::now()->diffForHumans(Carbon::now()->addSecond())
-        'before',
+        '1 segundo bago',
         // Carbon::now()->diffForHumans(Carbon::now()->addSecond(), false, true)
-        'before',
+        '1 seg. bago',
         // Carbon::now()->addSecond()->diffForHumans(Carbon::now(), true)
         '1 segundo',
         // Carbon::now()->addSecond()->diffForHumans(Carbon::now(), true, true)

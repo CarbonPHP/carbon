@@ -2334,7 +2334,19 @@ trait Date
      */
     public function getAltNumber(string $key): string
     {
-        return $this->translateNumber((int) (\strlen($key) > 1 ? $this->$key : $this->rawFormat($key)));
+        $number = (int) (\strlen($key) > 1 ? $this->$key : $this->rawFormat($key));
+        $result = $this->translateNumber($number);
+
+        // Minutes and seconds have 2 digits ("3:05") unless the locale has no positional digits (as in Japanese).
+        if ($number < 10 && \in_array($key, ['minute', 'second'], true) && mb_strlen($result) === 1) {
+            $zero = $this->translateNumber(0);
+
+            if ($this->translateNumber(10) === $this->translateNumber(1).$zero) {
+                return $zero.$result;
+            }
+        }
+
+        return $result;
     }
 
     /**

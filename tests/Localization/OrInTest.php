@@ -23,55 +23,55 @@ class OrInTest extends LocalizationTestCase
     public const CASES = [
         // Carbon::parse('2018-01-04 00:00:00')->addDays(1)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Tomorrow at 12:00 AM',
-        'Tomorrow at ୧୨:୦ AM',
+        'Tomorrow at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-04 00:00:00')->addDays(2)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Saturday at 12:00 AM',
-        'ଶନିବାର at ୧୨:୦ AM',
+        'ଶନିବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-04 00:00:00')->addDays(3)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Sunday at 12:00 AM',
-        'ରବିବାର at ୧୨:୦ AM',
+        'ରବିବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-04 00:00:00')->addDays(4)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Monday at 12:00 AM',
-        'ସୋମବାର at ୧୨:୦ AM',
+        'ସୋମବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-04 00:00:00')->addDays(5)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Tuesday at 12:00 AM',
-        'ମଙ୍ଗଳବାର at ୧୨:୦ AM',
+        'ମଙ୍ଗଳବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-04 00:00:00')->addDays(6)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Wednesday at 12:00 AM',
-        'ବୁଧବାର at ୧୨:୦ AM',
+        'ବୁଧବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-05 00:00:00')->addDays(6)->calendar(Carbon::parse('2018-01-05 00:00:00'))
         // 'Thursday at 12:00 AM',
-        'ଗୁରୁବାର at ୧୨:୦ AM',
+        'ଗୁରୁବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-06 00:00:00')->addDays(6)->calendar(Carbon::parse('2018-01-06 00:00:00'))
         // 'Friday at 12:00 AM',
-        'ଶୁକ୍ରବାର at ୧୨:୦ AM',
+        'ଶୁକ୍ରବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-07 00:00:00')->addDays(2)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Tuesday at 12:00 AM',
-        'ମଙ୍ଗଳବାର at ୧୨:୦ AM',
+        'ମଙ୍ଗଳବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-07 00:00:00')->addDays(3)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Wednesday at 12:00 AM',
-        'ବୁଧବାର at ୧୨:୦ AM',
+        'ବୁଧବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-07 00:00:00')->addDays(4)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Thursday at 12:00 AM',
-        'ଗୁରୁବାର at ୧୨:୦ AM',
+        'ଗୁରୁବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-07 00:00:00')->addDays(5)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Friday at 12:00 AM',
-        'ଶୁକ୍ରବାର at ୧୨:୦ AM',
+        'ଶୁକ୍ରବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-07 00:00:00')->addDays(6)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Saturday at 12:00 AM',
-        'ଶନିବାର at ୧୨:୦ AM',
+        'ଶନିବାର at ୧୨:୦୦ AM',
 
         // Carbon::now()->subDays(2)->calendar()
         // 'Last Sunday at 8:49 PM',
@@ -79,63 +79,63 @@ class OrInTest extends LocalizationTestCase
 
         // Carbon::parse('2018-01-04 00:00:00')->subHours(2)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Yesterday at 10:00 PM',
-        'Yesterday at ୧୦:୦ PM',
+        'Yesterday at ୧୦:୦୦ PM',
 
         // Carbon::parse('2018-01-04 12:00:00')->subHours(2)->calendar(Carbon::parse('2018-01-04 12:00:00'))
         // 'Today at 10:00 AM',
-        'Today at ୧୦:୦ AM',
+        'Today at ୧୦:୦୦ AM',
 
         // Carbon::parse('2018-01-04 00:00:00')->addHours(2)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Today at 2:00 AM',
-        'Today at ୨:୦ AM',
+        'Today at ୨:୦୦ AM',
 
         // Carbon::parse('2018-01-04 23:00:00')->addHours(2)->calendar(Carbon::parse('2018-01-04 23:00:00'))
         // 'Tomorrow at 1:00 AM',
-        'Tomorrow at ୧:୦ AM',
+        'Tomorrow at ୧:୦୦ AM',
 
         // Carbon::parse('2018-01-07 00:00:00')->addDays(2)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Tuesday at 12:00 AM',
-        'ମଙ୍ଗଳବାର at ୧୨:୦ AM',
+        'ମଙ୍ଗଳବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-08 00:00:00')->subDay()->calendar(Carbon::parse('2018-01-08 00:00:00'))
         // 'Yesterday at 12:00 AM',
-        'Yesterday at ୧୨:୦ AM',
+        'Yesterday at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(1)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Yesterday at 12:00 AM',
-        'Yesterday at ୧୨:୦ AM',
+        'Yesterday at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(2)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Last Tuesday at 12:00 AM',
-        'Last ମଙ୍ଗଳବାର at ୧୨:୦ AM',
+        'Last ମଙ୍ଗଳବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(3)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Last Monday at 12:00 AM',
-        'Last ସୋମବାର at ୧୨:୦ AM',
+        'Last ସୋମବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(4)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Last Sunday at 12:00 AM',
-        'Last ରବିବାର at ୧୨:୦ AM',
+        'Last ରବିବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(5)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Last Saturday at 12:00 AM',
-        'Last ଶନିବାର at ୧୨:୦ AM',
+        'Last ଶନିବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-04 00:00:00')->subDays(6)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         // 'Last Friday at 12:00 AM',
-        'Last ଶୁକ୍ରବାର at ୧୨:୦ AM',
+        'Last ଶୁକ୍ରବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-03 00:00:00')->subDays(6)->calendar(Carbon::parse('2018-01-03 00:00:00'))
         // 'Last Thursday at 12:00 AM',
-        'Last ଗୁରୁବାର at ୧୨:୦ AM',
+        'Last ଗୁରୁବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-02 00:00:00')->subDays(6)->calendar(Carbon::parse('2018-01-02 00:00:00'))
         // 'Last Wednesday at 12:00 AM',
-        'Last ବୁଧବାର at ୧୨:୦ AM',
+        'Last ବୁଧବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-07 00:00:00')->subDays(2)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         // 'Last Friday at 12:00 AM',
-        'Last ଶୁକ୍ରବାର at ୧୨:୦ AM',
+        'Last ଶୁକ୍ରବାର at ୧୨:୦୦ AM',
 
         // Carbon::parse('2018-01-01 00:00:00')->isoFormat('Qo Mo Do Wo wo')
         // '1st 1st 1st 1st 1st',

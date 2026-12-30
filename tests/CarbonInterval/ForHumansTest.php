@@ -233,6 +233,32 @@ class ForHumansTest extends AbstractTestCase
         ]));
     }
 
+    public function testListInLocaleOption()
+    {
+        CarbonInterval::setLocale('en');
+        $interval = CarbonInterval::create(1, 1, 0, 1, 1);
+        $this->assertSame('1 an, 1 mois, 1 jour et 1 heure', $interval->forHumans([
+            'locale' => 'fr',
+            'join' => true,
+        ]));
+        $this->assertSame('1 Jahr, 1 Monat, 1 Tag und 1 Stunde', $interval->forHumans([
+            'translator' => CarbonTranslator::get('de'),
+            'join' => true,
+        ]));
+        $this->assertSame('1年1个月1天1小时', $interval->forHumans([
+            'locale' => 'zh_Hans',
+            'parts' => 4,
+        ]));
+        $this->assertSame('1 жил 1 сар 1 өдөр 1 цагийн өмнө', $interval->forHumans([
+            'locale' => 'mn',
+            'syntax' => CarbonInterface::DIFF_RELATIVE_TO_OTHER,
+        ]));
+        $this->assertSame('1 year, 1 month, 1 day and 1 hour', $interval->locale('fr')->forHumans([
+            'locale' => 'en',
+            'join' => true,
+        ]));
+    }
+
     public function testOptionsAsArray()
     {
         $interval = CarbonInterval::create(1, 1, 0, 1, 1)->locale('fr');

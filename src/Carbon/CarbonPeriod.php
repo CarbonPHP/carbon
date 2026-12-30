@@ -1723,6 +1723,12 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
      */
     public function first(): ?CarbonInterface
     {
+        if ($this->isUnfilteredAndEndLess()) {
+            $this->rewind();
+
+            return $this->current();
+        }
+
         $state = [$this->key, $this->carbonCurrent, $this->validationResult, $this->timezone];
 
         try {

@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Tests\Localization;
 
+use Carbon\CarbonInterval;
 use PHPUnit\Framework\Attributes\Group;
 
 #[Group('localization')]
@@ -228,4 +229,13 @@ class RoTest extends LocalizationTestCase
         // CarbonInterval::create('P1DT3H')->forHumans(true)
         '1 z. 3 o.',
     ];
+
+    public function testPrepositionForCountedUnits(): void
+    {
+        $this->assertSame('19 minute', CarbonInterval::minutes(19)->forHumans());
+        $this->assertSame('20 de minute', CarbonInterval::minutes(20)->forHumans());
+        $this->assertSame('100 de ani', CarbonInterval::years(100)->forHumans());
+        $this->assertSame('119 ani', CarbonInterval::years(119)->forHumans());
+        $this->assertSame('120 de ani', CarbonInterval::years(120)->forHumans(['aUnit' => true]));
+    }
 }

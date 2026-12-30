@@ -160,6 +160,45 @@ class ToArrayTest extends AbstractTestCase
         $this->assertEquals(new Carbon('2012-07-04'), $period->first());
     }
 
+    public function testFirstRewindsAnUnfilteredEndlessPeriod()
+    {
+        $periodClass = static::$periodClass;
+        $period = $periodClass::create('2025-01-01', '1 day');
+        $period->rewind();
+        $period->next();
+        $this->assertSame(1, $period->key());
+
+        $this->assertSame('2025-01-01', $period->first()->toDateString());
+        $this->assertSame(0, $period->key());
+        $this->assertEquals($period->getStartDate(), $period->current());
+    }
+
+    public function testFirstPreservesThePositionInAFinitePeriod()
+    {
+        $periodClass = static::$periodClass;
+        $period = $periodClass::create('2025-01-01', '2025-01-03');
+        $period->rewind();
+        $period->next();
+
+        $this->assertSame('2025-01-01', $period->first()->toDateString());
+        $this->assertSame(1, $period->key());
+        $this->assertSame('2025-01-02', $period->current()->toDateString());
+    }
+
+    public function testFirstStopsAtFirstMatchingDate()
+    {
+        $periodClass = static::$periodClass;
+        $visited = [];
+        $period = $periodClass::create('2025-01-01', '2025-01-05')->filter(static function ($date) use (&$visited) {
+            $visited[] = $date->day;
+
+            return $date->day >= 2;
+        });
+
+        $this->assertSame('2025-01-02', $period->first()->toDateString());
+        $this->assertSame([1, 2], $visited);
+    }
+
     public function testLast()
     {
         $period = CarbonPeriodFactory::withEvenDaysFilter(static::$periodClass);

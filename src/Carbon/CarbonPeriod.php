@@ -1725,16 +1725,20 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
     public function first(): ?CarbonInterface
     {
         if ($this->isUnfilteredAndEndLess()) {
-            foreach ($this as $date) {
-                $this->rewind();
+            $this->rewind();
 
-                return $date;
-            }
-
-            return null;
+            return $this->current();
         }
 
-        return ($this->toArray() ?: [])[0] ?? null;
+        $state = [$this->key, $this->carbonCurrent, $this->validationResult, $this->timezone];
+
+        try {
+            $this->rewind();
+
+            return $this->current();
+        } finally {
+            [$this->key, $this->carbonCurrent, $this->validationResult, $this->timezone] = $state;
+        }
     }
 
     /**

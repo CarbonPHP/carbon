@@ -1785,15 +1785,19 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
     protected function getForHumansParameters($syntax = null, $short = false, $parts = self::NO_LIMIT, $options = null): array
     {
         $optionalSpace = ' ';
-        $default = $this->getTranslationMessage('list.0') ?? $this->getTranslationMessage('list') ?? ' ';
-        /** @var bool|string $join */
-        $join = $default === '' ? '' : ' ';
+        /** @var bool|string|null $join */
+        $join = null;
         /** @var bool|array|string $altNumbers */
         $altNumbers = false;
         $aUnit = false;
         $minimumUnit = 's';
         $skip = [];
         extract($this->getForHumansInitialVariables($syntax, $short));
+        $translator ??= isset($locale) ? Translator::get($locale) : null;
+        $default = $this->getTranslationMessage('list.0', null, null, $translator)
+            ?? $this->getTranslationMessage('list', null, null, $translator)
+            ?? ' ';
+        $join ??= $default === '' ? '' : ' ';
         $skip = array_map(
             static fn ($unit) => $unit instanceof Unit ? $unit->value : $unit,
             (array) $skip,
@@ -1816,7 +1820,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
         } elseif ($join === true) {
             $join = [
                 $default,
-                $this->getTranslationMessage('list.1') ?? $default,
+                $this->getTranslationMessage('list.1', null, null, $translator) ?? $default,
             ];
         }
 
@@ -1855,8 +1859,6 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
         $interpolations = [
             ':optional-space' => $optionalSpace,
         ];
-
-        $translator ??= isset($locale) ? Translator::get($locale) : null;
 
         return [$syntax, $short, $parts, $options, $join, $aUnit, $altNumbers, $interpolations, $minimumUnit, $skip, $translator];
     }
@@ -2015,7 +2017,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
         $handleDeclensions = function ($unit, $count, $index = 0, $parts = 1) use ($interpolations, $transId, $translator, $altNumbers, $absolute, &$declensionMode) {
             if (!$absolute) {
-                $declensionMode = $declensionMode ?? $this->translate($transId.'_mode');
+                $declensionMode = $declensionMode ?? $this->translate($transId.'_mode', [], null, $translator);
 
                 if ($this->needsDeclension($declensionMode, $index, $parts)) {
                     // Some languages have special pluralization for past and future tense.

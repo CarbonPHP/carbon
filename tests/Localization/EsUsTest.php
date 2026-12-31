@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Tests\Localization;
 
+use Carbon\Carbon;
 use PHPUnit\Framework\Attributes\Group;
 
 #[Group('localization')]
@@ -56,7 +57,7 @@ class EsUsTest extends LocalizationTestCase
         // Carbon::parse('2018-01-04 00:00:00')->addHours(2)->calendar(Carbon::parse('2018-01-04 00:00:00'))
         'hoy a las 2:00 a. m.',
         // Carbon::parse('2018-01-04 23:00:00')->addHours(2)->calendar(Carbon::parse('2018-01-04 23:00:00'))
-        'mañana a las 1:00 a. m.',
+        'mañana a la 1:00 a. m.',
         // Carbon::parse('2018-01-07 00:00:00')->addDays(2)->calendar(Carbon::parse('2018-01-07 00:00:00'))
         'martes a las 12:00 a. m.',
         // Carbon::parse('2018-01-08 00:00:00')->subDay()->calendar(Carbon::parse('2018-01-08 00:00:00'))
@@ -228,4 +229,12 @@ class EsUsTest extends LocalizationTestCase
         // CarbonInterval::create('P1DT3H')->forHumans(true)
         '1d 3h',
     ];
+
+    public function testCalendarArticleAtOneOClock()
+    {
+        $now = Carbon::parse('2026-07-04 14:00');
+
+        $this->assertSame('hoy a la 1:05 a. m.', Carbon::parse('2026-07-04 01:05')->locale(self::LOCALE)->calendar($now));
+        $this->assertSame('hoy a la 1:05 p. m.', Carbon::parse('2026-07-04 13:05')->locale(self::LOCALE)->calendar($now));
+    }
 }

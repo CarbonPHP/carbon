@@ -874,7 +874,7 @@ trait Difference
         );
         $format = array_merge($this->getCalendarFormats(), $formats)[$format];
         if ($format instanceof Closure) {
-            $format = $format($current, $other) ?? '';
+            $format = $format($this->avoidMutation(), $other) ?? '';
         }
 
         return $this->isoFormat((string) $format);

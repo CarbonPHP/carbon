@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Tests\Localization;
 
+use Carbon\Carbon;
 use PHPUnit\Framework\Attributes\Group;
 
 #[Group('localization')]
@@ -228,4 +229,13 @@ class EsUsTest extends LocalizationTestCase
         // CarbonInterval::create('P1DT3H')->forHumans(true)
         '1d 3h',
     ];
+
+    public function testLongDateFormats()
+    {
+        $date = Carbon::parse('2026-07-04 17:30:00')->locale('es_US');
+
+        $this->assertSame('4 de julio de 2026', $date->isoFormat('LL'));
+        $this->assertSame('4 de julio de 2026 5:30 p. m.', $date->isoFormat('LLL'));
+        $this->assertSame('sábado, 4 de julio de 2026 5:30 p. m.', $date->isoFormat('LLLL'));
+    }
 }

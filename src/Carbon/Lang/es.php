@@ -31,6 +31,9 @@
 
 use Carbon\CarbonInterface;
 
+// "a la 1:00" but "a las 2:00", both with 24-hour and 12-hour clocks
+$pluralArticle = static fn (CarbonInterface $current) => str_starts_with($current->isoFormat('LT'), '1:') ? '' : 's';
+
 return [
     'year' => ':count año|:count años',
     'a_year' => 'un año|:count años',
@@ -85,20 +88,20 @@ return [
         'LLLL' => 'dddd, D [de] MMMM [de] YYYY H:mm',
     ],
     'calendar' => [
-        'sameDay' => static function (CarbonInterface $current) {
-            return '[hoy a la'.($current->hour !== 1 ? 's' : '').'] LT';
+        'sameDay' => static function (CarbonInterface $current) use ($pluralArticle) {
+            return '[hoy a la'.$pluralArticle($current).'] LT';
         },
-        'nextDay' => static function (CarbonInterface $current) {
-            return '[mañana a la'.($current->hour !== 1 ? 's' : '').'] LT';
+        'nextDay' => static function (CarbonInterface $current) use ($pluralArticle) {
+            return '[mañana a la'.$pluralArticle($current).'] LT';
         },
-        'nextWeek' => static function (CarbonInterface $current) {
-            return 'dddd [a la'.($current->hour !== 1 ? 's' : '').'] LT';
+        'nextWeek' => static function (CarbonInterface $current) use ($pluralArticle) {
+            return 'dddd [a la'.$pluralArticle($current).'] LT';
         },
-        'lastDay' => static function (CarbonInterface $current) {
-            return '[ayer a la'.($current->hour !== 1 ? 's' : '').'] LT';
+        'lastDay' => static function (CarbonInterface $current) use ($pluralArticle) {
+            return '[ayer a la'.$pluralArticle($current).'] LT';
         },
-        'lastWeek' => static function (CarbonInterface $current) {
-            return '[el] dddd [pasado a la'.($current->hour !== 1 ? 's' : '').'] LT';
+        'lastWeek' => static function (CarbonInterface $current) use ($pluralArticle) {
+            return '[el] dddd [pasado a la'.$pluralArticle($current).'] LT';
         },
         'sameElse' => 'L',
     ],

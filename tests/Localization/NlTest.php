@@ -254,4 +254,18 @@ class NlTest extends LocalizationTestCase
             Carbon::parse('2015-10-03 19:00'),
         )));
     }
+
+    public function testOrdinal()
+    {
+        $expected = [
+            1 => '1ste', 2 => '2de', 8 => '8ste', 18 => '18de', 20 => '20ste', 99 => '99ste',
+            100 => '100ste', 101 => '101ste', 102 => '102de', 107 => '107de', 108 => '108ste',
+            112 => '112de', 119 => '119de', 120 => '120ste', 202 => '202de', 365 => '365ste',
+        ];
+
+        foreach ($expected as $day => $ordinal) {
+            $date = Carbon::create(2018, 1, 1)->addDays($day - 1)->locale('nl');
+            $this->assertSame($ordinal, $date->isoFormat('DDDo'));
+        }
+    }
 }

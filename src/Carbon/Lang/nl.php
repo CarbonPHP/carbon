@@ -98,7 +98,10 @@ return [
         'sameElse' => 'L',
     ],
     'ordinal' => static function ($number) {
-        return $number.(($number === 1 || $number === 8 || $number >= 20) ? 'ste' : 'de');
+        // The last two digits decide: 8ste, 18de, 20ste, 102de, 108ste, 112de, 120ste.
+        $lastDigits = $number % 100;
+
+        return $number.(($number > 0 && (\in_array($lastDigits, [0, 1, 8], true) || $lastDigits >= 20)) ? 'ste' : 'de');
     },
     'months' => ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'],
     'months_short' => ['jan.', 'feb.', 'mrt.', 'apr.', 'mei', 'jun.', 'jul.', 'aug.', 'sep.', 'okt.', 'nov.', 'dec.'],

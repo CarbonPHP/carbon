@@ -1274,6 +1274,10 @@ class IsTest extends AbstractTestCase
 
         $this->assertTrue(Carbon::hasFormat('2012-12-04 22:59.32130', 'Y-m-d H:s.vi'));
 
+        // Some ISO years have 53 weeks
+        $this->assertTrue(Carbon::hasFormat('2026-53', 'o-W'));
+        $this->assertFalse(Carbon::hasFormat('2026-54', 'o-W'));
+
         // Format failure
         $this->assertFalse(Carbon::hasFormat('', 'd m Y'));
         $this->assertFalse(Carbon::hasFormat('1975-05-01', 'd m Y'));

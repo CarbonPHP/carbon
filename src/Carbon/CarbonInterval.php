@@ -1135,6 +1135,8 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
                 case 'minute':
                 case 'minutes':
+                case 'min':
+                case 'mins':
                 case 'm':
                     $minutes += $intValue;
 
@@ -1146,6 +1148,8 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface, U
 
                 case 'second':
                 case 'seconds':
+                case 'sec':
+                case 'secs':
                 case 's':
                     $seconds += $intValue;
 

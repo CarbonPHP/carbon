@@ -277,6 +277,13 @@ class AddTest extends AbstractTestCase
         $this->assertSame(1, Carbon::createFromTime(0)->addHour()->hour);
     }
 
+    public function testAddStringWithAbbreviatedUnits()
+    {
+        $this->assertSame('10:30:00', Carbon::parse('2000-01-01 10:00')->add('30 min')->format('H:i:s'));
+        $this->assertSame('11:30:15', Carbon::parse('2000-01-01 10:00')->add('1 hour 30 min 15 sec')->format('H:i:s'));
+        $this->assertSame('09:59:15', Carbon::parse('2000-01-01 10:00')->sub('45 secs')->format('H:i:s'));
+    }
+
     public function testAddMinutesPositive()
     {
         $this->assertSame(1, Carbon::createFromTime(0, 0)->addMinutes(1)->minute);

@@ -98,6 +98,15 @@ class FromStringTest extends AbstractTestCase
         yield ['2 Years 3 Months 4 Weeks', new CarbonInterval(2, 3, 4)];
         yield ['5 Days 6 Hours 7 Minutes 8 Seconds', new CarbonInterval(0, 0, 0, 5, 6, 7, 8)];
 
+        // abbreviated units
+        yield ['1 min', new CarbonInterval(0, 0, 0, 0, 0, 1)];
+        yield ['30min', new CarbonInterval(0, 0, 0, 0, 0, 30)];
+        yield ['1 hour 30 mins', new CarbonInterval(0, 0, 0, 0, 1, 30)];
+        yield ['1.5 min', new CarbonInterval(0, 0, 0, 0, 0, 1, 30)];
+        yield ['1 sec', new CarbonInterval(0, 0, 0, 0, 0, 0, 1)];
+        yield ['2 min 45 secs', new CarbonInterval(0, 0, 0, 0, 0, 2, 45)];
+        yield ['1.5 Sec', new CarbonInterval(0, 0, 0, 0, 0, 0, 1, 500000)];
+
         // ignore invalid format; parse only [num][char-format] or [num] [char-format]
         yield ['Hello! Please add 1y2w to ...', new CarbonInterval(1, 0, 2)];
         yield ['nothing to parse :(', new CarbonInterval(0)];

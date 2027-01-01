@@ -1576,6 +1576,17 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
         }
 
         $translator = ([$this->dateClass, 'getTranslator'])();
+        $interval = $this->dateInterval;
+
+        // Languages without period syntax keep using the default translator, see localeHasPeriodSyntax()
+        if (
+            $this->localTranslator
+            && $this->localTranslator->trans('period_recurrences') !== 'period_recurrences'
+            && $this->localTranslator->trans('period_interval') !== 'period_interval'
+        ) {
+            $translator = $this->localTranslator;
+            $interval = $interval->copy()->setLocalTranslator($translator);
+        }
 
         $parts = [];
 
@@ -1589,7 +1600,7 @@ class CarbonPeriod extends DatePeriodBase implements Countable, JsonSerializable
             $parts[] = $this->translate('period_recurrences', [], $this->carbonRecurrences, $translator);
         }
 
-        $parts[] = $this->translate('period_interval', [':interval' => $this->dateInterval->forHumans([
+        $parts[] = $this->translate('period_interval', [':interval' => $interval->forHumans([
             'join' => true,
         ])], null, $translator);
 

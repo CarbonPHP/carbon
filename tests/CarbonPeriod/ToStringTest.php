@@ -100,6 +100,37 @@ class ToStringTest extends AbstractTestCase
         );
     }
 
+    public function testToStringUsesLocaleOfThePeriod()
+    {
+        $periodClass = static::$periodClass;
+        $period = $periodClass::create(
+            Carbon::parse('2015-09-30 12:50'),
+            CarbonInterval::days(3)->hours(5),
+            Carbon::parse('2015-10-03 19:00'),
+        )->locale('fr');
+
+        $this->assertSame(
+            'Tous les 3 jours et 5 heures de 2015-09-30 12:50:00 à 2015-10-03 19:00:00',
+            $period->toString(),
+        );
+        $this->assertSame(
+            '4 fois tous les 2 jours de 2012-07-01',
+            (string) $periodClass::create('R4/2012-07-01/P2D')->locale('fr'),
+        );
+        $this->assertSame('en', $periodClass::getLocale());
+    }
+
+    public function testToStringWithLocaleWithoutPeriodSyntax()
+    {
+        $periodClass = static::$periodClass;
+
+        $this->assertFalse(Carbon::localeHasPeriodSyntax('ru'));
+        $this->assertSame(
+            'Every 1 day from 2015-09-30 to 2015-10-03',
+            $periodClass::create('2015-09-30', '2015-10-03')->locale('ru')->toString(),
+        );
+    }
+
     #[DataProvider('dataForToIso8601String')]
     public function testToIso8601String($period, $expected)
     {
